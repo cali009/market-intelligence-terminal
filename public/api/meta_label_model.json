@@ -2,106 +2,106 @@
   "metrics": {
     "model_id": "ML_META_ENSEMBLE_V1",
     "model_architecture": "Ensemble (L2-Logistic Regression + Constrained Random Forest)",
-    "train_auc": 0.576,
-    "validation_auc": 0.5256,
+    "train_auc": 0.5758,
+    "validation_auc": 0.5242,
     "test_auc": 0.4995,
     "brier_score": 0.2475,
     "total_training_samples": 33585,
     "top_features": [
       {
         "feature_name": "sma200_slope",
-        "importance_weight": 0.1177,
+        "importance_weight": 0.1187,
         "directional_impact": "NEGATIVE"
       },
       {
         "feature_name": "dist_sma200",
-        "importance_weight": 0.1129,
+        "importance_weight": 0.1133,
         "directional_impact": "POSITIVE"
       },
       {
         "feature_name": "prox_52w",
-        "importance_weight": 0.0969,
+        "importance_weight": 0.0975,
         "directional_impact": "NEGATIVE"
       },
       {
         "feature_name": "dist_sma50",
-        "importance_weight": 0.0945,
+        "importance_weight": 0.0952,
         "directional_impact": "NEGATIVE"
       },
       {
         "feature_name": "mom_3m",
-        "importance_weight": 0.0763,
+        "importance_weight": 0.0765,
         "directional_impact": "NEGATIVE"
       },
       {
-        "feature_name": "atr_pct",
-        "importance_weight": 0.0721,
+        "feature_name": "mom_1m",
+        "importance_weight": 0.0718,
         "directional_impact": "POSITIVE"
       },
       {
-        "feature_name": "mom_1m",
-        "importance_weight": 0.0719,
+        "feature_name": "atr_pct",
+        "importance_weight": 0.0706,
         "directional_impact": "POSITIVE"
       },
       {
         "feature_name": "macro_regime_score",
-        "importance_weight": 0.0684,
+        "importance_weight": 0.0687,
         "directional_impact": "NEGATIVE"
       },
       {
         "feature_name": "mom_12_1m",
-        "importance_weight": 0.0609,
+        "importance_weight": 0.061,
         "directional_impact": "POSITIVE"
       },
       {
         "feature_name": "bb_bandwidth",
-        "importance_weight": 0.0514,
+        "importance_weight": 0.0508,
         "directional_impact": "NEGATIVE"
       },
       {
         "feature_name": "mom_6m",
-        "importance_weight": 0.045,
+        "importance_weight": 0.0454,
         "directional_impact": "NEGATIVE"
       },
       {
         "feature_name": "rvol_20",
-        "importance_weight": 0.0306,
+        "importance_weight": 0.0307,
         "directional_impact": "NEGATIVE"
       },
       {
         "feature_name": "rsi_14",
-        "importance_weight": 0.0245,
+        "importance_weight": 0.0246,
         "directional_impact": "POSITIVE"
       },
       {
         "feature_name": "fractal_dimension",
-        "importance_weight": 0.0244,
+        "importance_weight": 0.024,
         "directional_impact": "NEGATIVE"
       },
       {
         "feature_name": "cmf_20",
-        "importance_weight": 0.0222,
+        "importance_weight": 0.0218,
         "directional_impact": "POSITIVE"
       },
       {
         "feature_name": "hurst_exponent",
-        "importance_weight": 0.0113,
+        "importance_weight": 0.0114,
         "directional_impact": "NEGATIVE"
       },
       {
         "feature_name": "amihud_illiquidity",
-        "importance_weight": 0.0112,
-        "directional_impact": "POSITIVE"
-      },
-      {
-        "feature_name": "valuation_score",
-        "importance_weight": 0.0046,
+        "importance_weight": 0.0109,
         "directional_impact": "POSITIVE"
       },
       {
         "feature_name": "quality_score",
-        "importance_weight": 0.0032,
+        "importance_weight": 0.0041,
         "directional_impact": "POSITIVE"
+      },
+      {
+        "feature_name": "valuation_score",
+        "importance_weight": 0.0033,
+        "directional_impact": "NEGATIVE"
       },
       {
         "feature_name": "yield_spread_10y_2y",
@@ -109,7 +109,7 @@
         "directional_impact": "POSITIVE"
       }
     ],
-    "calibrated_at": "2026-11-27T20:23:10.366292+00:00"
+    "calibrated_at": "2026-11-29T06:52:24.994677+00:00"
   },
   "disclaimers": [
     "Machine learning meta-labeling models generate statistical decision-support probabilities for risk management and trade filtering.",

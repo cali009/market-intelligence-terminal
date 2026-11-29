@@ -1,6 +1,6 @@
 {
-  "as_of_date": "2026-11-27",
-  "generated_at": "2026-11-27T20:25:06.859737+00:00",
+  "as_of_date": "2026-11-29",
+  "generated_at": "2026-11-29T06:56:34.542431+00:00",
   "us_matrix": {
     "market": "US",
     "benchmark_symbol": "SPY",
@@ -12,7 +12,7 @@
       "BEARISH",
       "CRISIS"
     ],
-    "sample_sessions_count": 510,
+    "sample_sessions_count": 511,
     "rows": [
       {
         "from_state": "STRONG_BULL",
@@ -53,14 +53,14 @@
       {
         "from_state": "HIGH_VOLATILITY",
         "probabilities": {
-          "STRONG_BULL": 0.0049,
-          "WEAK_BULL": 0.1756,
-          "CONSOLIDATION": 0.1024,
-          "HIGH_VOLATILITY": 0.6098,
-          "BEARISH": 0.0537,
-          "CRISIS": 0.0537
+          "STRONG_BULL": 0.0048,
+          "WEAK_BULL": 0.1714,
+          "CONSOLIDATION": 0.1238,
+          "HIGH_VOLATILITY": 0.5952,
+          "BEARISH": 0.0524,
+          "CRISIS": 0.0524
         },
-        "expected_duration_days": 2.6
+        "expected_duration_days": 2.5
       },
       {
         "from_state": "BEARISH",
@@ -88,15 +88,15 @@
       }
     ],
     "stationary_distribution": {
-      "STRONG_BULL": 0.5458,
-      "WEAK_BULL": 0.283,
-      "CONSOLIDATION": 0.0448,
-      "HIGH_VOLATILITY": 0.0854,
-      "BEARISH": 0.0266,
-      "CRISIS": 0.0143
+      "STRONG_BULL": 0.5427,
+      "WEAK_BULL": 0.2812,
+      "CONSOLIDATION": 0.0511,
+      "HIGH_VOLATILITY": 0.0847,
+      "BEARISH": 0.0262,
+      "CRISIS": 0.0141
     },
-    "current_state": "HIGH_VOLATILITY",
-    "current_filtered_probability": 0.82
+    "current_state": "CONSOLIDATION",
+    "current_filtered_probability": 0.75
   },
   "ca_matrix": {
     "market": "CA",
@@ -109,7 +109,7 @@
       "BEARISH",
       "CRISIS"
     ],
-    "sample_sessions_count": 502,
+    "sample_sessions_count": 503,
     "rows": [
       {
         "from_state": "STRONG_BULL",
@@ -150,14 +150,14 @@
       {
         "from_state": "HIGH_VOLATILITY",
         "probabilities": {
-          "STRONG_BULL": 0.0048,
-          "WEAK_BULL": 0.3143,
-          "CONSOLIDATION": 0.0048,
-          "HIGH_VOLATILITY": 0.619,
-          "BEARISH": 0.0048,
-          "CRISIS": 0.0524
+          "STRONG_BULL": 0.0047,
+          "WEAK_BULL": 0.3302,
+          "CONSOLIDATION": 0.0047,
+          "HIGH_VOLATILITY": 0.6047,
+          "BEARISH": 0.0047,
+          "CRISIS": 0.0512
         },
-        "expected_duration_days": 2.6
+        "expected_duration_days": 2.5
       },
       {
         "from_state": "BEARISH",
@@ -185,54 +185,54 @@
       }
     ],
     "stationary_distribution": {
-      "STRONG_BULL": 0.5126,
-      "WEAK_BULL": 0.3743,
-      "CONSOLIDATION": 0.006,
-      "HIGH_VOLATILITY": 0.0869,
-      "BEARISH": 0.006,
-      "CRISIS": 0.0143
+      "STRONG_BULL": 0.5149,
+      "WEAK_BULL": 0.3764,
+      "CONSOLIDATION": 0.0058,
+      "HIGH_VOLATILITY": 0.0835,
+      "BEARISH": 0.0058,
+      "CRISIS": 0.0136
     },
-    "current_state": "HIGH_VOLATILITY",
-    "current_filtered_probability": 0.82
+    "current_state": "WEAK_BULL",
+    "current_filtered_probability": 0.78
   },
   "us_forward_projections": [
     {
       "horizon_days": 1,
       "projected_distribution": {
-        "STRONG_BULL": 0.0049,
-        "WEAK_BULL": 0.1756,
-        "CONSOLIDATION": 0.1024,
-        "HIGH_VOLATILITY": 0.6097,
-        "BEARISH": 0.0537,
-        "CRISIS": 0.0537
+        "STRONG_BULL": 0.0091,
+        "WEAK_BULL": 0.0545,
+        "CONSOLIDATION": 0.7273,
+        "HIGH_VOLATILITY": 0.1909,
+        "BEARISH": 0.0091,
+        "CRISIS": 0.0091
       },
-      "adverse_hazard_rate": 0.7171,
-      "hazard_tier": "SEVERE_HAZARD"
+      "adverse_hazard_rate": 0.2091,
+      "hazard_tier": "MODERATE_HAZARD"
     },
     {
       "horizon_days": 5,
       "projected_distribution": {
-        "STRONG_BULL": 0.2109,
-        "WEAK_BULL": 0.2788,
-        "CONSOLIDATION": 0.1409,
-        "HIGH_VOLATILITY": 0.2348,
-        "BEARISH": 0.0846,
-        "CRISIS": 0.05
+        "STRONG_BULL": 0.1342,
+        "WEAK_BULL": 0.2196,
+        "CONSOLIDATION": 0.2946,
+        "HIGH_VOLATILITY": 0.2556,
+        "BEARISH": 0.0562,
+        "CRISIS": 0.0398
       },
-      "adverse_hazard_rate": 0.3694,
+      "adverse_hazard_rate": 0.3516,
       "hazard_tier": "ELEVATED_HAZARD"
     },
     {
       "horizon_days": 20,
       "projected_distribution": {
-        "STRONG_BULL": 0.5021,
-        "WEAK_BULL": 0.2816,
-        "CONSOLIDATION": 0.0585,
-        "HIGH_VOLATILITY": 0.1025,
-        "BEARISH": 0.0371,
-        "CRISIS": 0.0182
+        "STRONG_BULL": 0.4788,
+        "WEAK_BULL": 0.2782,
+        "CONSOLIDATION": 0.0742,
+        "HIGH_VOLATILITY": 0.1094,
+        "BEARISH": 0.0398,
+        "CRISIS": 0.0196
       },
-      "adverse_hazard_rate": 0.1578,
+      "adverse_hazard_rate": 0.1688,
       "hazard_tier": "MODERATE_HAZARD"
     }
   ],
@@ -240,52 +240,52 @@
     {
       "horizon_days": 1,
       "projected_distribution": {
-        "STRONG_BULL": 0.0048,
-        "WEAK_BULL": 0.3143,
-        "CONSOLIDATION": 0.0048,
-        "HIGH_VOLATILITY": 0.6189,
-        "BEARISH": 0.0048,
-        "CRISIS": 0.0524
+        "STRONG_BULL": 0.1927,
+        "WEAK_BULL": 0.741,
+        "CONSOLIDATION": 0.001,
+        "HIGH_VOLATILITY": 0.0632,
+        "BEARISH": 0.001,
+        "CRISIS": 0.001
       },
-      "adverse_hazard_rate": 0.6761,
-      "hazard_tier": "SEVERE_HAZARD"
+      "adverse_hazard_rate": 0.0652,
+      "hazard_tier": "LOW_HAZARD"
     },
     {
       "horizon_days": 5,
       "projected_distribution": {
-        "STRONG_BULL": 0.2819,
-        "WEAK_BULL": 0.4515,
-        "CONSOLIDATION": 0.0116,
-        "HIGH_VOLATILITY": 0.1987,
-        "BEARISH": 0.0116,
-        "CRISIS": 0.0447
+        "STRONG_BULL": 0.4539,
+        "WEAK_BULL": 0.4314,
+        "CONSOLIDATION": 0.0041,
+        "HIGH_VOLATILITY": 0.0943,
+        "BEARISH": 0.0041,
+        "CRISIS": 0.0123
       },
-      "adverse_hazard_rate": 0.255,
-      "hazard_tier": "ELEVATED_HAZARD"
+      "adverse_hazard_rate": 0.1106,
+      "hazard_tier": "LOW_HAZARD"
     },
     {
       "horizon_days": 20,
       "projected_distribution": {
-        "STRONG_BULL": 0.5075,
-        "WEAK_BULL": 0.376,
-        "CONSOLIDATION": 0.0063,
-        "HIGH_VOLATILITY": 0.089,
-        "BEARISH": 0.0063,
-        "CRISIS": 0.0149
+        "STRONG_BULL": 0.5148,
+        "WEAK_BULL": 0.3768,
+        "CONSOLIDATION": 0.0057,
+        "HIGH_VOLATILITY": 0.0836,
+        "BEARISH": 0.0057,
+        "CRISIS": 0.0135
       },
-      "adverse_hazard_rate": 0.1102,
+      "adverse_hazard_rate": 0.1028,
       "hazard_tier": "LOW_HAZARD"
     }
   ],
   "cross_border_divergence": {
-    "us_regime": "HIGH_VOLATILITY",
-    "ca_regime": "HIGH_VOLATILITY",
+    "us_regime": "CONSOLIDATION",
+    "ca_regime": "WEAK_BULL",
     "us_yield_spread_10y_2y": 0.45,
     "ca_yield_spread_10y_2y": 0.56,
     "yield_spread_divergence_bps": -11.0,
     "cad_usd_rate": 1.4136,
     "cad_usd_20d_velocity_pct": 1.95,
-    "regime_synchronization_score": 1.0,
+    "regime_synchronization_score": 0.65,
     "macro_divergence_posture": "SYNCHRONIZED_EXPANSION"
   },
   "disclaimers": [

@@ -1,16 +1,16 @@
 {
   "as_of_date": "2026-09-25",
   "total_securities_monitored": 19,
-  "normal_equilibrium_count": 3,
-  "elevated_caution_count": 5,
+  "normal_equilibrium_count": 2,
+  "elevated_caution_count": 6,
   "defensive_de_risk_count": 11,
   "immediate_invalidation_count": 0,
-  "average_size_multiplier": 0.64,
+  "average_size_multiplier": 0.63,
   "profiles": [
     {
       "symbol": "AAPL",
-      "risk_posture": "NORMAL_EQUILIBRIUM",
-      "position_size_multiplier": 1.0,
+      "risk_posture": "ELEVATED_CAUTION",
+      "position_size_multiplier": 0.75,
       "hurst_flip_alert": false,
       "hurst_exponent": 0.491,
       "conformal_stop_price": 130.25,
@@ -20,9 +20,9 @@
       "cross_border_parity_stretch": false,
       "basis_spread_bps": null,
       "basis_zscore": null,
-      "shap_detractor_drag_pts": 0.0,
-      "primary_risk_driver": "Stable Quantitative Fingerprint",
-      "actionable_mitigation": "All idiosyncratic bounds intact; nominal position sizing permitted under risk framework.",
+      "shap_detractor_drag_pts": -3.84,
+      "primary_risk_driver": "TreeSHAP Factor Detractor Drag (-3.84 pts)",
+      "actionable_mitigation": "Minor basis disparity or factor detractor identified; 25% exposure haircut recommended under risk rules.",
       "as_of_date": "2026-09-25"
     },
     {
@@ -38,7 +38,7 @@
       "cross_border_parity_stretch": false,
       "basis_spread_bps": null,
       "basis_zscore": null,
-      "shap_detractor_drag_pts": -3.69,
+      "shap_detractor_drag_pts": -3.75,
       "primary_risk_driver": "Hurst Memory Flip (H=0.401)",
       "actionable_mitigation": "Idiosyncratic memory flip or volatility expansion active; 50% exposure haircut recommended by systematic risk budget.",
       "as_of_date": "2026-09-25"
@@ -56,8 +56,8 @@
       "cross_border_parity_stretch": false,
       "basis_spread_bps": null,
       "basis_zscore": null,
-      "shap_detractor_drag_pts": -19.79,
-      "primary_risk_driver": "TreeSHAP Factor Detractor Drag (-19.79 pts)",
+      "shap_detractor_drag_pts": -27.22,
+      "primary_risk_driver": "TreeSHAP Factor Detractor Drag (-27.22 pts)",
       "actionable_mitigation": "Minor basis disparity or factor detractor identified; 25% exposure haircut recommended under risk rules.",
       "as_of_date": "2026-09-25"
     },
@@ -74,8 +74,8 @@
       "cross_border_parity_stretch": false,
       "basis_spread_bps": null,
       "basis_zscore": null,
-      "shap_detractor_drag_pts": -10.72,
-      "primary_risk_driver": "TreeSHAP Factor Detractor Drag (-10.72 pts)",
+      "shap_detractor_drag_pts": -3.75,
+      "primary_risk_driver": "TreeSHAP Factor Detractor Drag (-3.75 pts)",
       "actionable_mitigation": "Minor basis disparity or factor detractor identified; 25% exposure haircut recommended under risk rules.",
       "as_of_date": "2026-09-25"
     },
@@ -92,7 +92,7 @@
       "cross_border_parity_stretch": false,
       "basis_spread_bps": null,
       "basis_zscore": null,
-      "shap_detractor_drag_pts": -17.77,
+      "shap_detractor_drag_pts": -26.03,
       "primary_risk_driver": "Hurst Memory Flip (H=0.444)",
       "actionable_mitigation": "Idiosyncratic memory flip or volatility expansion active; 50% exposure haircut recommended by systematic risk budget.",
       "as_of_date": "2026-09-25"
@@ -110,8 +110,8 @@
       "cross_border_parity_stretch": false,
       "basis_spread_bps": null,
       "basis_zscore": null,
-      "shap_detractor_drag_pts": -12.41,
-      "primary_risk_driver": "TreeSHAP Factor Detractor Drag (-12.41 pts)",
+      "shap_detractor_drag_pts": -10.07,
+      "primary_risk_driver": "TreeSHAP Factor Detractor Drag (-10.07 pts)",
       "actionable_mitigation": "Minor basis disparity or factor detractor identified; 25% exposure haircut recommended under risk rules.",
       "as_of_date": "2026-09-25"
     },
@@ -128,7 +128,7 @@
       "cross_border_parity_stretch": false,
       "basis_spread_bps": null,
       "basis_zscore": null,
-      "shap_detractor_drag_pts": -5.61,
+      "shap_detractor_drag_pts": -2.97,
       "primary_risk_driver": "Hurst Memory Flip (H=0.427)",
       "actionable_mitigation": "Idiosyncratic memory flip or volatility expansion active; 50% exposure haircut recommended by systematic risk budget.",
       "as_of_date": "2026-09-25"
@@ -146,7 +146,7 @@
       "cross_border_parity_stretch": false,
       "basis_spread_bps": null,
       "basis_zscore": null,
-      "shap_detractor_drag_pts": -11.5,
+      "shap_detractor_drag_pts": -9.5,
       "primary_risk_driver": "Hurst Memory Flip (H=0.421)",
       "actionable_mitigation": "Idiosyncratic memory flip or volatility expansion active; 50% exposure haircut recommended by systematic risk budget.",
       "as_of_date": "2026-09-25"
@@ -164,7 +164,7 @@
       "cross_border_parity_stretch": false,
       "basis_spread_bps": null,
       "basis_zscore": null,
-      "shap_detractor_drag_pts": -12.55,
+      "shap_detractor_drag_pts": -10.84,
       "primary_risk_driver": "Hurst Memory Flip (H=0.443)",
       "actionable_mitigation": "Idiosyncratic memory flip or volatility expansion active; 50% exposure haircut recommended by systematic risk budget.",
       "as_of_date": "2026-09-25"
@@ -182,7 +182,7 @@
       "cross_border_parity_stretch": false,
       "basis_spread_bps": -0.6,
       "basis_zscore": -0.24,
-      "shap_detractor_drag_pts": -12.9,
+      "shap_detractor_drag_pts": -9.24,
       "primary_risk_driver": "Hurst Memory Flip (H=0.432)",
       "actionable_mitigation": "Idiosyncratic memory flip or volatility expansion active; 50% exposure haircut recommended by systematic risk budget.",
       "as_of_date": "2026-09-25"
@@ -200,8 +200,8 @@
       "cross_border_parity_stretch": false,
       "basis_spread_bps": -2.5,
       "basis_zscore": -0.55,
-      "shap_detractor_drag_pts": -3.75,
-      "primary_risk_driver": "TreeSHAP Factor Detractor Drag (-3.75 pts)",
+      "shap_detractor_drag_pts": -3.25,
+      "primary_risk_driver": "TreeSHAP Factor Detractor Drag (-3.25 pts)",
       "actionable_mitigation": "Minor basis disparity or factor detractor identified; 25% exposure haircut recommended under risk rules.",
       "as_of_date": "2026-09-25"
     },
@@ -218,8 +218,8 @@
       "cross_border_parity_stretch": false,
       "basis_spread_bps": 1.8,
       "basis_zscore": -0.14,
-      "shap_detractor_drag_pts": -4.25,
-      "primary_risk_driver": "TreeSHAP Factor Detractor Drag (-4.25 pts)",
+      "shap_detractor_drag_pts": -3.77,
+      "primary_risk_driver": "TreeSHAP Factor Detractor Drag (-3.77 pts)",
       "actionable_mitigation": "Minor basis disparity or factor detractor identified; 25% exposure haircut recommended under risk rules.",
       "as_of_date": "2026-09-25"
     },
@@ -236,7 +236,7 @@
       "cross_border_parity_stretch": false,
       "basis_spread_bps": -0.5,
       "basis_zscore": -0.31,
-      "shap_detractor_drag_pts": -11.16,
+      "shap_detractor_drag_pts": 0.0,
       "primary_risk_driver": "Hurst Memory Flip (H=0.439)",
       "actionable_mitigation": "Idiosyncratic memory flip or volatility expansion active; 50% exposure haircut recommended by systematic risk budget.",
       "as_of_date": "2026-09-25"
@@ -254,7 +254,7 @@
       "cross_border_parity_stretch": false,
       "basis_spread_bps": 1.2,
       "basis_zscore": 0.02,
-      "shap_detractor_drag_pts": -0.07,
+      "shap_detractor_drag_pts": 0.0,
       "primary_risk_driver": "Stable Quantitative Fingerprint",
       "actionable_mitigation": "All idiosyncratic bounds intact; nominal position sizing permitted under risk framework.",
       "as_of_date": "2026-09-25"
@@ -272,7 +272,7 @@
       "cross_border_parity_stretch": false,
       "basis_spread_bps": 16.2,
       "basis_zscore": 1.09,
-      "shap_detractor_drag_pts": -4.3,
+      "shap_detractor_drag_pts": -2.97,
       "primary_risk_driver": "Hurst Memory Flip (H=0.445)",
       "actionable_mitigation": "Idiosyncratic memory flip or volatility expansion active; 50% exposure haircut recommended by systematic risk budget.",
       "as_of_date": "2026-09-25"
@@ -290,7 +290,7 @@
       "cross_border_parity_stretch": false,
       "basis_spread_bps": 2.5,
       "basis_zscore": -0.13,
-      "shap_detractor_drag_pts": -12.59,
+      "shap_detractor_drag_pts": -10.19,
       "primary_risk_driver": "Hurst Memory Flip (H=0.397)",
       "actionable_mitigation": "Idiosyncratic memory flip or volatility expansion active; 50% exposure haircut recommended by systematic risk budget.",
       "as_of_date": "2026-09-25"
@@ -308,7 +308,7 @@
       "cross_border_parity_stretch": false,
       "basis_spread_bps": -2.8,
       "basis_zscore": -0.45,
-      "shap_detractor_drag_pts": 0.0,
+      "shap_detractor_drag_pts": -0.46,
       "primary_risk_driver": "Hurst Memory Flip (H=0.435)",
       "actionable_mitigation": "Idiosyncratic memory flip or volatility expansion active; 50% exposure haircut recommended by systematic risk budget.",
       "as_of_date": "2026-09-25"
@@ -326,7 +326,7 @@
       "cross_border_parity_stretch": false,
       "basis_spread_bps": -9.1,
       "basis_zscore": -1.08,
-      "shap_detractor_drag_pts": 0.0,
+      "shap_detractor_drag_pts": -0.46,
       "primary_risk_driver": "Stable Quantitative Fingerprint",
       "actionable_mitigation": "All idiosyncratic bounds intact; nominal position sizing permitted under risk framework.",
       "as_of_date": "2026-09-25"
@@ -344,7 +344,7 @@
       "cross_border_parity_stretch": false,
       "basis_spread_bps": null,
       "basis_zscore": null,
-      "shap_detractor_drag_pts": -5.88,
+      "shap_detractor_drag_pts": -3.79,
       "primary_risk_driver": "Hurst Memory Flip (H=0.41)",
       "actionable_mitigation": "Idiosyncratic memory flip or volatility expansion active; 50% exposure haircut recommended by systematic risk budget.",
       "as_of_date": "2026-09-25"

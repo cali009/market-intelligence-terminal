@@ -1,371 +1,371 @@
 {
-  "as_of_date": "2026-11-27",
-  "generated_at": "2026-11-27T20:25:52.752807+00:00",
+  "as_of_date": "2026-11-29",
+  "generated_at": "2026-11-29T06:57:42.518394+00:00",
   "total_capital": 100000.0,
   "evaluation_horizon": "1_YEAR_TRAILING (252 Trading Days)",
   "benchmarks": {
     "BLENDED_CROSS_BORDER": {
       "benchmark_name": "Blended US/CA (50% SPY / 50% XIU)",
-      "portfolio_return_pct": 8.57,
-      "benchmark_return_pct": 9.04,
-      "active_return_pct": -0.47,
-      "tracking_error_pct": 6.88,
-      "information_ratio": -0.07,
-      "factor_return_contribution_pct": -3.0,
-      "specific_alpha_pct": 2.53,
+      "portfolio_return_pct": 8.66,
+      "benchmark_return_pct": 9.3,
+      "active_return_pct": -0.64,
+      "tracking_error_pct": 6.84,
+      "information_ratio": -0.09,
+      "factor_return_contribution_pct": -3.05,
+      "specific_alpha_pct": 2.41,
       "factor_tilts": {
         "market_beta": {
           "factor_key": "market_beta",
           "factor_name": "Market Beta",
-          "portfolio_exposure": 0.8102,
+          "portfolio_exposure": 0.8117,
           "benchmark_exposure": 0.9984,
-          "active_tilt": -0.1882,
+          "active_tilt": -0.1866,
           "tilt_direction": "UNDERWEIGHT",
-          "factor_return_1y_pct": 9.04,
-          "pnl_contribution_pct": -1.7
+          "factor_return_1y_pct": 9.3,
+          "pnl_contribution_pct": -1.74
         },
         "size_smb": {
           "factor_key": "size_smb",
           "factor_name": "Size (SMB)",
-          "portfolio_exposure": -0.0223,
+          "portfolio_exposure": -0.023,
           "benchmark_exposure": -0.0002,
-          "active_tilt": -0.022,
+          "active_tilt": -0.0227,
           "tilt_direction": "NEUTRAL",
-          "factor_return_1y_pct": -8.03,
+          "factor_return_1y_pct": -7.71,
           "pnl_contribution_pct": 0.18
         },
         "value_hml": {
           "factor_key": "value_hml",
           "factor_name": "Value (HML)",
-          "portfolio_exposure": -0.1251,
+          "portfolio_exposure": -0.1239,
           "benchmark_exposure": 0.0002,
-          "active_tilt": -0.1253,
+          "active_tilt": -0.1241,
           "tilt_direction": "UNDERWEIGHT",
-          "factor_return_1y_pct": -0.87,
-          "pnl_contribution_pct": 0.11
+          "factor_return_1y_pct": -1.09,
+          "pnl_contribution_pct": 0.14
         },
         "momentum_umd": {
           "factor_key": "momentum_umd",
           "factor_name": "Momentum (UMD)",
-          "portfolio_exposure": 0.0412,
+          "portfolio_exposure": 0.0414,
           "benchmark_exposure": 0.0002,
-          "active_tilt": 0.041,
+          "active_tilt": 0.0412,
           "tilt_direction": "NEUTRAL",
-          "factor_return_1y_pct": 16.49,
-          "pnl_contribution_pct": 0.68
-        },
-        "quality_rmw": {
-          "factor_key": "quality_rmw",
-          "factor_name": "Quality (RMW)",
-          "portfolio_exposure": -0.1288,
-          "benchmark_exposure": -0.0003,
-          "active_tilt": -0.1285,
-          "tilt_direction": "UNDERWEIGHT",
-          "factor_return_1y_pct": 1.44,
-          "pnl_contribution_pct": -0.18
-        },
-        "low_volatility_bab": {
-          "factor_key": "low_volatility_bab",
-          "factor_name": "Low Volatility (BAB)",
-          "portfolio_exposure": 0.2179,
-          "benchmark_exposure": -0.0005,
-          "active_tilt": 0.2184,
-          "tilt_direction": "OVERWEIGHT",
-          "factor_return_1y_pct": -7.76,
-          "pnl_contribution_pct": -1.69
-        },
-        "liquidity_illiq": {
-          "factor_key": "liquidity_illiq",
-          "factor_name": "Liquidity (ILLIQ)",
-          "portfolio_exposure": 0.0868,
-          "benchmark_exposure": 0.0005,
-          "active_tilt": 0.0863,
-          "tilt_direction": "OVERWEIGHT",
-          "factor_return_1y_pct": -9.53,
-          "pnl_contribution_pct": -0.82
-        },
-        "cad_usd_fx_beta": {
-          "factor_key": "cad_usd_fx_beta",
-          "factor_name": "CAD/USD FX Beta",
-          "portfolio_exposure": -0.0501,
-          "benchmark_exposure": -0.0006,
-          "active_tilt": -0.0495,
-          "tilt_direction": "NEUTRAL",
-          "factor_return_1y_pct": 0.54,
-          "pnl_contribution_pct": -0.03
-        },
-        "crude_oil_beta": {
-          "factor_key": "crude_oil_beta",
-          "factor_name": "Crude Oil Beta",
-          "portfolio_exposure": 0.0642,
-          "benchmark_exposure": -0.0004,
-          "active_tilt": 0.0647,
-          "tilt_direction": "OVERWEIGHT",
-          "factor_return_1y_pct": 5.26,
-          "pnl_contribution_pct": 0.34
-        },
-        "yield_curve_beta": {
-          "factor_key": "yield_curve_beta",
-          "factor_name": "Yield Curve Beta",
-          "portfolio_exposure": 0.0338,
-          "benchmark_exposure": 0.0001,
-          "active_tilt": 0.0337,
-          "tilt_direction": "NEUTRAL",
-          "factor_return_1y_pct": 3.77,
-          "pnl_contribution_pct": 0.13
-        }
-      }
-    },
-    "US_SP500_CORE": {
-      "benchmark_name": "US Core Equities (100% SPY)",
-      "portfolio_return_pct": 8.57,
-      "benchmark_return_pct": 8.77,
-      "active_return_pct": -0.2,
-      "tracking_error_pct": 10.6,
-      "information_ratio": -0.02,
-      "factor_return_contribution_pct": -2.74,
-      "specific_alpha_pct": 2.54,
-      "factor_tilts": {
-        "market_beta": {
-          "factor_key": "market_beta",
-          "factor_name": "Market Beta",
-          "portfolio_exposure": 0.8102,
-          "benchmark_exposure": 0.9987,
-          "active_tilt": -0.1885,
-          "tilt_direction": "UNDERWEIGHT",
-          "factor_return_1y_pct": 9.04,
-          "pnl_contribution_pct": -1.7
-        },
-        "size_smb": {
-          "factor_key": "size_smb",
-          "factor_name": "Size (SMB)",
-          "portfolio_exposure": -0.0223,
-          "benchmark_exposure": 0.0,
-          "active_tilt": -0.0223,
-          "tilt_direction": "NEUTRAL",
-          "factor_return_1y_pct": -8.03,
-          "pnl_contribution_pct": 0.18
-        },
-        "value_hml": {
-          "factor_key": "value_hml",
-          "factor_name": "Value (HML)",
-          "portfolio_exposure": -0.1251,
-          "benchmark_exposure": 0.0001,
-          "active_tilt": -0.1252,
-          "tilt_direction": "UNDERWEIGHT",
-          "factor_return_1y_pct": -0.87,
-          "pnl_contribution_pct": 0.11
-        },
-        "momentum_umd": {
-          "factor_key": "momentum_umd",
-          "factor_name": "Momentum (UMD)",
-          "portfolio_exposure": 0.0412,
-          "benchmark_exposure": 0.0001,
-          "active_tilt": 0.0411,
-          "tilt_direction": "NEUTRAL",
-          "factor_return_1y_pct": 16.49,
-          "pnl_contribution_pct": 0.68
-        },
-        "quality_rmw": {
-          "factor_key": "quality_rmw",
-          "factor_name": "Quality (RMW)",
-          "portfolio_exposure": -0.1288,
-          "benchmark_exposure": 0.0004,
-          "active_tilt": -0.1292,
-          "tilt_direction": "UNDERWEIGHT",
-          "factor_return_1y_pct": 1.44,
-          "pnl_contribution_pct": -0.19
-        },
-        "low_volatility_bab": {
-          "factor_key": "low_volatility_bab",
-          "factor_name": "Low Volatility (BAB)",
-          "portfolio_exposure": 0.2179,
-          "benchmark_exposure": -0.0006,
-          "active_tilt": 0.2185,
-          "tilt_direction": "OVERWEIGHT",
-          "factor_return_1y_pct": -7.76,
-          "pnl_contribution_pct": -1.7
-        },
-        "liquidity_illiq": {
-          "factor_key": "liquidity_illiq",
-          "factor_name": "Liquidity (ILLIQ)",
-          "portfolio_exposure": 0.0868,
-          "benchmark_exposure": -0.0003,
-          "active_tilt": 0.087,
-          "tilt_direction": "OVERWEIGHT",
-          "factor_return_1y_pct": -9.53,
-          "pnl_contribution_pct": -0.83
-        },
-        "cad_usd_fx_beta": {
-          "factor_key": "cad_usd_fx_beta",
-          "factor_name": "CAD/USD FX Beta",
-          "portfolio_exposure": -0.0501,
-          "benchmark_exposure": -0.4985,
-          "active_tilt": 0.4484,
-          "tilt_direction": "OVERWEIGHT",
-          "factor_return_1y_pct": 0.54,
-          "pnl_contribution_pct": 0.24
-        },
-        "crude_oil_beta": {
-          "factor_key": "crude_oil_beta",
-          "factor_name": "Crude Oil Beta",
-          "portfolio_exposure": 0.0642,
-          "benchmark_exposure": -0.0003,
-          "active_tilt": 0.0646,
-          "tilt_direction": "OVERWEIGHT",
-          "factor_return_1y_pct": 5.26,
-          "pnl_contribution_pct": 0.34
-        },
-        "yield_curve_beta": {
-          "factor_key": "yield_curve_beta",
-          "factor_name": "Yield Curve Beta",
-          "portfolio_exposure": 0.0338,
-          "benchmark_exposure": 0.0001,
-          "active_tilt": 0.0337,
-          "tilt_direction": "NEUTRAL",
-          "factor_return_1y_pct": 3.77,
-          "pnl_contribution_pct": 0.13
-        }
-      }
-    },
-    "CA_TSX60_CORE": {
-      "benchmark_name": "Canadian Large-Cap Core (100% XIU)",
-      "portfolio_return_pct": 8.57,
-      "benchmark_return_pct": 9.31,
-      "active_return_pct": -0.74,
-      "tracking_error_pct": 6.78,
-      "information_ratio": -0.11,
-      "factor_return_contribution_pct": -3.26,
-      "specific_alpha_pct": 2.52,
-      "factor_tilts": {
-        "market_beta": {
-          "factor_key": "market_beta",
-          "factor_name": "Market Beta",
-          "portfolio_exposure": 0.8102,
-          "benchmark_exposure": 0.9981,
-          "active_tilt": -0.1879,
-          "tilt_direction": "UNDERWEIGHT",
-          "factor_return_1y_pct": 9.04,
-          "pnl_contribution_pct": -1.7
-        },
-        "size_smb": {
-          "factor_key": "size_smb",
-          "factor_name": "Size (SMB)",
-          "portfolio_exposure": -0.0223,
-          "benchmark_exposure": -0.0005,
-          "active_tilt": -0.0218,
-          "tilt_direction": "NEUTRAL",
-          "factor_return_1y_pct": -8.03,
-          "pnl_contribution_pct": 0.17
-        },
-        "value_hml": {
-          "factor_key": "value_hml",
-          "factor_name": "Value (HML)",
-          "portfolio_exposure": -0.1251,
-          "benchmark_exposure": 0.0003,
-          "active_tilt": -0.1254,
-          "tilt_direction": "UNDERWEIGHT",
-          "factor_return_1y_pct": -0.87,
-          "pnl_contribution_pct": 0.11
-        },
-        "momentum_umd": {
-          "factor_key": "momentum_umd",
-          "factor_name": "Momentum (UMD)",
-          "portfolio_exposure": 0.0412,
-          "benchmark_exposure": 0.0003,
-          "active_tilt": 0.0409,
-          "tilt_direction": "NEUTRAL",
-          "factor_return_1y_pct": 16.49,
+          "factor_return_1y_pct": 16.25,
           "pnl_contribution_pct": 0.67
         },
         "quality_rmw": {
           "factor_key": "quality_rmw",
           "factor_name": "Quality (RMW)",
-          "portfolio_exposure": -0.1288,
-          "benchmark_exposure": -0.001,
-          "active_tilt": -0.1278,
+          "portfolio_exposure": -0.1285,
+          "benchmark_exposure": -0.0003,
+          "active_tilt": -0.1282,
           "tilt_direction": "UNDERWEIGHT",
-          "factor_return_1y_pct": 1.44,
-          "pnl_contribution_pct": -0.18
+          "factor_return_1y_pct": 1.09,
+          "pnl_contribution_pct": -0.14
         },
         "low_volatility_bab": {
           "factor_key": "low_volatility_bab",
           "factor_name": "Low Volatility (BAB)",
-          "portfolio_exposure": 0.2179,
-          "benchmark_exposure": -0.0004,
-          "active_tilt": 0.2183,
+          "portfolio_exposure": 0.2165,
+          "benchmark_exposure": -0.0005,
+          "active_tilt": 0.217,
           "tilt_direction": "OVERWEIGHT",
-          "factor_return_1y_pct": -7.76,
-          "pnl_contribution_pct": -1.69
+          "factor_return_1y_pct": -8.11,
+          "pnl_contribution_pct": -1.76
         },
         "liquidity_illiq": {
           "factor_key": "liquidity_illiq",
           "factor_name": "Liquidity (ILLIQ)",
-          "portfolio_exposure": 0.0868,
-          "benchmark_exposure": 0.0012,
-          "active_tilt": 0.0856,
+          "portfolio_exposure": 0.0864,
+          "benchmark_exposure": 0.0005,
+          "active_tilt": 0.0859,
           "tilt_direction": "OVERWEIGHT",
-          "factor_return_1y_pct": -9.53,
+          "factor_return_1y_pct": -9.55,
           "pnl_contribution_pct": -0.82
         },
         "cad_usd_fx_beta": {
           "factor_key": "cad_usd_fx_beta",
           "factor_name": "CAD/USD FX Beta",
-          "portfolio_exposure": -0.0501,
-          "benchmark_exposure": 0.4973,
-          "active_tilt": -0.5475,
-          "tilt_direction": "UNDERWEIGHT",
-          "factor_return_1y_pct": 0.54,
-          "pnl_contribution_pct": -0.3
+          "portfolio_exposure": -0.047,
+          "benchmark_exposure": -0.0006,
+          "active_tilt": -0.0464,
+          "tilt_direction": "NEUTRAL",
+          "factor_return_1y_pct": 0.45,
+          "pnl_contribution_pct": -0.02
         },
         "crude_oil_beta": {
           "factor_key": "crude_oil_beta",
           "factor_name": "Crude Oil Beta",
-          "portfolio_exposure": 0.0642,
-          "benchmark_exposure": -0.0005,
-          "active_tilt": 0.0647,
+          "portfolio_exposure": 0.0632,
+          "benchmark_exposure": -0.0004,
+          "active_tilt": 0.0636,
           "tilt_direction": "OVERWEIGHT",
-          "factor_return_1y_pct": 5.26,
-          "pnl_contribution_pct": 0.34
+          "factor_return_1y_pct": 5.16,
+          "pnl_contribution_pct": 0.33
         },
         "yield_curve_beta": {
           "factor_key": "yield_curve_beta",
           "factor_name": "Yield Curve Beta",
-          "portfolio_exposure": 0.0338,
+          "portfolio_exposure": 0.0324,
           "benchmark_exposure": 0.0001,
-          "active_tilt": 0.0336,
+          "active_tilt": 0.0323,
           "tilt_direction": "NEUTRAL",
-          "factor_return_1y_pct": 3.77,
-          "pnl_contribution_pct": 0.13
+          "factor_return_1y_pct": 3.62,
+          "pnl_contribution_pct": 0.12
+        }
+      }
+    },
+    "US_SP500_CORE": {
+      "benchmark_name": "US Core Equities (100% SPY)",
+      "portfolio_return_pct": 8.66,
+      "benchmark_return_pct": 9.08,
+      "active_return_pct": -0.42,
+      "tracking_error_pct": 10.58,
+      "information_ratio": -0.04,
+      "factor_return_contribution_pct": -2.84,
+      "specific_alpha_pct": 2.42,
+      "factor_tilts": {
+        "market_beta": {
+          "factor_key": "market_beta",
+          "factor_name": "Market Beta",
+          "portfolio_exposure": 0.8117,
+          "benchmark_exposure": 0.9987,
+          "active_tilt": -0.1869,
+          "tilt_direction": "UNDERWEIGHT",
+          "factor_return_1y_pct": 9.3,
+          "pnl_contribution_pct": -1.74
+        },
+        "size_smb": {
+          "factor_key": "size_smb",
+          "factor_name": "Size (SMB)",
+          "portfolio_exposure": -0.023,
+          "benchmark_exposure": 0.0,
+          "active_tilt": -0.023,
+          "tilt_direction": "NEUTRAL",
+          "factor_return_1y_pct": -7.71,
+          "pnl_contribution_pct": 0.18
+        },
+        "value_hml": {
+          "factor_key": "value_hml",
+          "factor_name": "Value (HML)",
+          "portfolio_exposure": -0.1239,
+          "benchmark_exposure": 0.0001,
+          "active_tilt": -0.124,
+          "tilt_direction": "UNDERWEIGHT",
+          "factor_return_1y_pct": -1.09,
+          "pnl_contribution_pct": 0.14
+        },
+        "momentum_umd": {
+          "factor_key": "momentum_umd",
+          "factor_name": "Momentum (UMD)",
+          "portfolio_exposure": 0.0414,
+          "benchmark_exposure": 0.0001,
+          "active_tilt": 0.0413,
+          "tilt_direction": "NEUTRAL",
+          "factor_return_1y_pct": 16.25,
+          "pnl_contribution_pct": 0.67
+        },
+        "quality_rmw": {
+          "factor_key": "quality_rmw",
+          "factor_name": "Quality (RMW)",
+          "portfolio_exposure": -0.1285,
+          "benchmark_exposure": 0.0004,
+          "active_tilt": -0.1289,
+          "tilt_direction": "UNDERWEIGHT",
+          "factor_return_1y_pct": 1.09,
+          "pnl_contribution_pct": -0.14
+        },
+        "low_volatility_bab": {
+          "factor_key": "low_volatility_bab",
+          "factor_name": "Low Volatility (BAB)",
+          "portfolio_exposure": 0.2165,
+          "benchmark_exposure": -0.0006,
+          "active_tilt": 0.2171,
+          "tilt_direction": "OVERWEIGHT",
+          "factor_return_1y_pct": -8.11,
+          "pnl_contribution_pct": -1.76
+        },
+        "liquidity_illiq": {
+          "factor_key": "liquidity_illiq",
+          "factor_name": "Liquidity (ILLIQ)",
+          "portfolio_exposure": 0.0864,
+          "benchmark_exposure": -0.0003,
+          "active_tilt": 0.0866,
+          "tilt_direction": "OVERWEIGHT",
+          "factor_return_1y_pct": -9.55,
+          "pnl_contribution_pct": -0.83
+        },
+        "cad_usd_fx_beta": {
+          "factor_key": "cad_usd_fx_beta",
+          "factor_name": "CAD/USD FX Beta",
+          "portfolio_exposure": -0.047,
+          "benchmark_exposure": -0.4985,
+          "active_tilt": 0.4516,
+          "tilt_direction": "OVERWEIGHT",
+          "factor_return_1y_pct": 0.45,
+          "pnl_contribution_pct": 0.2
+        },
+        "crude_oil_beta": {
+          "factor_key": "crude_oil_beta",
+          "factor_name": "Crude Oil Beta",
+          "portfolio_exposure": 0.0632,
+          "benchmark_exposure": -0.0003,
+          "active_tilt": 0.0635,
+          "tilt_direction": "OVERWEIGHT",
+          "factor_return_1y_pct": 5.16,
+          "pnl_contribution_pct": 0.33
+        },
+        "yield_curve_beta": {
+          "factor_key": "yield_curve_beta",
+          "factor_name": "Yield Curve Beta",
+          "portfolio_exposure": 0.0324,
+          "benchmark_exposure": 0.0001,
+          "active_tilt": 0.0323,
+          "tilt_direction": "NEUTRAL",
+          "factor_return_1y_pct": 3.62,
+          "pnl_contribution_pct": 0.12
+        }
+      }
+    },
+    "CA_TSX60_CORE": {
+      "benchmark_name": "Canadian Large-Cap Core (100% XIU)",
+      "portfolio_return_pct": 8.66,
+      "benchmark_return_pct": 9.52,
+      "active_return_pct": -0.86,
+      "tracking_error_pct": 6.74,
+      "information_ratio": -0.13,
+      "factor_return_contribution_pct": -3.27,
+      "specific_alpha_pct": 2.4,
+      "factor_tilts": {
+        "market_beta": {
+          "factor_key": "market_beta",
+          "factor_name": "Market Beta",
+          "portfolio_exposure": 0.8117,
+          "benchmark_exposure": 0.9981,
+          "active_tilt": -0.1864,
+          "tilt_direction": "UNDERWEIGHT",
+          "factor_return_1y_pct": 9.3,
+          "pnl_contribution_pct": -1.73
+        },
+        "size_smb": {
+          "factor_key": "size_smb",
+          "factor_name": "Size (SMB)",
+          "portfolio_exposure": -0.023,
+          "benchmark_exposure": -0.0005,
+          "active_tilt": -0.0225,
+          "tilt_direction": "NEUTRAL",
+          "factor_return_1y_pct": -7.71,
+          "pnl_contribution_pct": 0.17
+        },
+        "value_hml": {
+          "factor_key": "value_hml",
+          "factor_name": "Value (HML)",
+          "portfolio_exposure": -0.1239,
+          "benchmark_exposure": 0.0003,
+          "active_tilt": -0.1241,
+          "tilt_direction": "UNDERWEIGHT",
+          "factor_return_1y_pct": -1.09,
+          "pnl_contribution_pct": 0.14
+        },
+        "momentum_umd": {
+          "factor_key": "momentum_umd",
+          "factor_name": "Momentum (UMD)",
+          "portfolio_exposure": 0.0414,
+          "benchmark_exposure": 0.0003,
+          "active_tilt": 0.0411,
+          "tilt_direction": "NEUTRAL",
+          "factor_return_1y_pct": 16.25,
+          "pnl_contribution_pct": 0.67
+        },
+        "quality_rmw": {
+          "factor_key": "quality_rmw",
+          "factor_name": "Quality (RMW)",
+          "portfolio_exposure": -0.1285,
+          "benchmark_exposure": -0.001,
+          "active_tilt": -0.1275,
+          "tilt_direction": "UNDERWEIGHT",
+          "factor_return_1y_pct": 1.09,
+          "pnl_contribution_pct": -0.14
+        },
+        "low_volatility_bab": {
+          "factor_key": "low_volatility_bab",
+          "factor_name": "Low Volatility (BAB)",
+          "portfolio_exposure": 0.2165,
+          "benchmark_exposure": -0.0004,
+          "active_tilt": 0.2169,
+          "tilt_direction": "OVERWEIGHT",
+          "factor_return_1y_pct": -8.11,
+          "pnl_contribution_pct": -1.76
+        },
+        "liquidity_illiq": {
+          "factor_key": "liquidity_illiq",
+          "factor_name": "Liquidity (ILLIQ)",
+          "portfolio_exposure": 0.0864,
+          "benchmark_exposure": 0.0012,
+          "active_tilt": 0.0852,
+          "tilt_direction": "OVERWEIGHT",
+          "factor_return_1y_pct": -9.55,
+          "pnl_contribution_pct": -0.81
+        },
+        "cad_usd_fx_beta": {
+          "factor_key": "cad_usd_fx_beta",
+          "factor_name": "CAD/USD FX Beta",
+          "portfolio_exposure": -0.047,
+          "benchmark_exposure": 0.4973,
+          "active_tilt": -0.5443,
+          "tilt_direction": "UNDERWEIGHT",
+          "factor_return_1y_pct": 0.45,
+          "pnl_contribution_pct": -0.24
+        },
+        "crude_oil_beta": {
+          "factor_key": "crude_oil_beta",
+          "factor_name": "Crude Oil Beta",
+          "portfolio_exposure": 0.0632,
+          "benchmark_exposure": -0.0005,
+          "active_tilt": 0.0637,
+          "tilt_direction": "OVERWEIGHT",
+          "factor_return_1y_pct": 5.16,
+          "pnl_contribution_pct": 0.33
+        },
+        "yield_curve_beta": {
+          "factor_key": "yield_curve_beta",
+          "factor_name": "Yield Curve Beta",
+          "portfolio_exposure": 0.0324,
+          "benchmark_exposure": 0.0001,
+          "active_tilt": 0.0323,
+          "tilt_direction": "NEUTRAL",
+          "factor_return_1y_pct": 3.62,
+          "pnl_contribution_pct": 0.12
         }
       }
     }
   },
   "top_positive_factors": [
-    "Momentum (UMD) (+0.68%)",
-    "Crude Oil Beta (+0.34%)",
+    "Momentum (UMD) (+0.67%)",
+    "Crude Oil Beta (+0.33%)",
     "Size (SMB) (+0.18%)"
   ],
   "top_negative_factors": [
     "Liquidity (ILLIQ) (-0.82%)",
-    "Low Volatility (BAB) (-1.69%)",
-    "Market Beta (-1.70%)"
+    "Market Beta (-1.74%)",
+    "Low Volatility (BAB) (-1.76%)"
   ],
   "unintentional_biases": [
     {
       "factor_key": "market_beta",
       "factor_name": "Market Beta",
-      "active_tilt": -0.1882,
+      "active_tilt": -0.1866,
       "bias_type": "UNDEREXPOSURE",
-      "pnl_impact_pct": -1.7,
+      "pnl_impact_pct": -1.74,
       "observation": "Active tilt of -0.19 relative to balanced benchmark."
     },
     {
       "factor_key": "low_volatility_bab",
       "factor_name": "Low Volatility (BAB)",
-      "active_tilt": 0.2184,
+      "active_tilt": 0.217,
       "bias_type": "OVEREXPOSURE",
-      "pnl_impact_pct": -1.69,
+      "pnl_impact_pct": -1.76,
       "observation": "Active tilt of +0.22 relative to balanced benchmark."
     }
   ],

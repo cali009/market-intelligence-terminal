@@ -52,6 +52,28 @@ def run_pipeline():
     vix_latest = volatility_index_engine.latest()
     print(f"    Synced {vix_rows} ^VIX closes; latest {vix_latest['close']:.2f} on {vix_latest['trading_date']}.")
 
+    # Step 2.6: Sovereign Benchmark Yields (US Treasury.gov, Bank of Canada Valet)
+    # The regime rate input was `0.45 if country == "US" else 0.55` -- two typed-in
+    # constants. Both overstated the observed 2Y/10Y slope by roughly 2x. This step
+    # populates the observed curve that now replaces them; regime classification
+    # raises rather than defaulting if it is missing, so it must run before Step 5.
+    print("\n>>> STEP 2.6: Ingesting Sovereign Benchmark Yields (2Y/10Y)...")
+    from src.data.sovereign_yields import sovereign_yield_engine
+    yield_counts = sovereign_yield_engine.sync()
+    for jur in ("US", "CA"):
+        rec = sovereign_yield_engine.latest_spread(jur)
+        if rec:
+            print(
+                f"    {jur}: 2Y {rec['yield_2y_pct']:.2f} / 10Y {rec['yield_10y_pct']:.2f} "
+                f"-> {rec['spread_2y10y_bps']:+.0f} bps as of {rec['as_of']} ({rec['source']})"
+            )
+        else:
+            raise RuntimeError(
+                f"Sovereign yield sync wrote {yield_counts.get(jur, 0)} {jur} rows but no "
+                "complete 2Y/10Y pair is readable. Refusing to continue: regime "
+                "classification would otherwise fail later with a less obvious error."
+            )
+
     # Step 3: Bar Ingestion & Data Quality Gate
     print("\n>>> STEP 3: Ingesting Daily OHLCV Price Bars (Dual-Market)...")
     securities = db.execute_query("SELECT security_id, symbol, exchange FROM security WHERE is_active = 1;")

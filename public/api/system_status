@@ -1,41 +1,41 @@
 {
-  "generated_at": "2026-11-28T00:01:10.317547+00:00",
-  "last_pipeline_run": "2026-11-28 00:01:09 EST",
+  "generated_at": "2026-11-29T06:56:27.927761+00:00",
+  "last_pipeline_run": "2026-11-29T06:56:27.424689+00:00",
   "last_pipeline_run_note": "Most recent generated_at across the written feed files.",
   "data": {
-    "bars": 203078,
+    "bars": 203079,
     "symbols": 163,
     "first_date": "2021-11-26",
     "last_date": "2026-11-27",
-    "age_hours": 24.0,
-    "age_label": "CURRENT",
-    "age_reason": "No completed session since the 2026-11-27 close as of 2026-11-27 19:01 EST. Data is current; the next close has not happened yet.",
+    "age_hours": 54.9,
+    "age_label": "CLOSED_MARKET",
+    "age_reason": "No session since the 2026-11-27 close -- the market is shut for the weekend. This is the most recent close that exists.",
     "market_closed": true,
     "holiday_modelled": true,
     "market_detail": {
       "us": {
         "badge": "CLOSED_MARKET",
-        "state": "AFTER_HOURS",
+        "state": "CLOSED_WEEKEND",
         "holiday": null,
-        "local_time": "2026-11-27 19:01 EST",
+        "local_time": "2026-11-29 01:56 EST",
         "sessions_completed_since_last_bar": 0,
         "weekdays_unverified": 0,
-        "reason": "No completed session since the 2026-11-27 close as of 2026-11-27 19:01 EST. Data is current; the next close has not happened yet."
+        "reason": "No session since the 2026-11-27 close -- the market is shut for the weekend. This is the most recent close that exists."
       },
       "ca": {
         "badge": "CLOSED_MARKET",
-        "state": "AFTER_HOURS",
+        "state": "CLOSED_WEEKEND",
         "holiday": null,
-        "local_time": "2026-11-27 19:01 EST",
+        "local_time": "2026-11-29 01:56 EST",
         "sessions_completed_since_last_bar": 0,
         "weekdays_unverified": 0,
-        "reason": "No completed session since the 2026-11-27 close as of 2026-11-27 19:01 EST. Data is current; the next close has not happened yet."
+        "reason": "No session since the 2026-11-27 close -- the market is shut for the weekend. This is the most recent close that exists."
       }
     },
     "survivorship_biased": true,
     "universe_note": "The universe is 163 currently listed large-cap symbols. It is survivorship-biased: delisted and acquired constituents are absent, so statistics computed across it are optimistically biased."
   },
-  "feeds_written": 38,
+  "feeds_written": 39,
   "feed_files": [
     "ai_deep_read.json",
     "alerts.json",
@@ -51,6 +51,7 @@
     "factor_attribution.json",
     "factor_risk.json",
     "feed_health.json",
+    "forward_paper.json",
     "fundamentals_coverage.json",
     "idiosyncratic_risk_matrix.json",
     "journal.json",

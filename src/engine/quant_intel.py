@@ -49,6 +49,29 @@ def _latest_vix_level() -> float:
     return float(row["close"])
 
 
+def _latest_yield_spread(country: str) -> Dict[str, Any]:
+    """The most recent observed sovereign 2Y/10Y spread for one market.
+
+    This replaces `yield_spread_10y_2y = 0.45 if country == "US" else 0.55`, two
+    typed-in constants that never changed. Measured on 2026-11-27 the observed
+    spreads were US +0.25 (Treasury.gov) and CA +0.41 (Bank of Canada Valet), so
+    both constants overstated the slope by roughly a factor of two, in the same
+    direction, forever.
+
+    Raises rather than defaulting, for the same reason _latest_vix_level does:
+    classifying a regime against a rate that was never observed is worse than
+    failing. Run scripts/run_daily_pipeline.py to populate the series.
+    """
+    from src.data.sovereign_yields import sovereign_yield_engine
+    rec = sovereign_yield_engine.latest_spread(country)
+    if not rec:
+        raise RuntimeError(
+            f"No observed {country} sovereign 2Y/10Y pair is stored. Run the "
+            "daily pipeline to sync sovereign yields before classifying regimes."
+        )
+    return rec
+
+
 @dataclass
 class Layer1Regime:
     trend_type: str           # "Bull", "Bear", "Sideways", "Volatile"
@@ -303,18 +326,25 @@ class QuantIntelEngine:
         )
         df = pd.DataFrame(bars)
         m = TechnicalAnalysisEngine.get_latest_feature_snapshot(df)
-        # HONESTY OVERHAUL (Phase 3): the volatility input was previously omitted,
-        # so classify_regime fell back to its 16.0 default. It is now read from the
-        # stored ^VIX series. For Canadian symbols this is the US index used as a
-        # proxy, because ^VIXC is not available from the data source.
+        # Volatility input for BOTH consumers below: classify_regime and the
+        # volatility/liquidity labels. HONESTY OVERHAUL (Phase 3) made
+        # classify_regime read the stored ^VIX series; the labels kept a typed-in
+        # 16.0 / 15.5 for several more phases, so the dashboard published
+        # "Medium (15-25)" while the stored close was 26.80 -- a High reading.
+        # Both now use the same observed number.
+        #
+        # For Canadian symbols this is the US index used as a proxy, because
+        # ^VIXC is not available from the data source. That is recorded in
+        # top_drivers rather than hidden.
         vix_level = _latest_vix_level()
+        yield_rec = _latest_yield_spread(country)
         reg_out = regime_classifier.classify_regime(
             index_close=m["close"],
             index_sma50=m["sma_50"] or m["close"],
             index_sma200=m["sma_200"] or m["close"],
             index_sma200_slope=m["sma_200_slope_20d"] or 0.0,
             vix_level=vix_level,
-            yield_spread_10y_2y=0.45 if country == "US" else 0.55,
+            yield_spread_10y_2y=yield_rec["spread_2y10y_pct"],
         )
 
         close = m["close"]
@@ -332,8 +362,10 @@ class QuantIntelEngine:
         else:
             trend_type = "Volatile"
 
-        # Volatility regime (VIX ~ 16 in US)
-        vix_est = 16.0 if country == "US" else 15.5
+        # Volatility regime, from the observed ^VIX close. This used to be
+        # `16.0 if country == "US" else 15.5` -- two typed-in constants that
+        # reported "Medium (15-25)" while the stored close was 26.80, i.e. High.
+        vix_est = vix_level
         if vix_est < 15.0:
             vol_regime = "Low (VIX < 15)"
         elif vix_est <= 25.0:
@@ -349,6 +381,24 @@ class QuantIntelEngine:
 
         # Rate context (Fed / BoC policy rates currently paused / early cutting phase)
         rate_context = "Paused"
+
+        # Provenance for the two inputs that were typed-in constants until now,
+        # so the card says where each number came from instead of implying it
+        # was measured by this function.
+        input_provenance = [
+            "Volatility input: ^VIX close {:.2f}".format(vix_est)
+            + (
+                " (US index used as the Canadian proxy; ^VIXC is unavailable)"
+                if country != "US"
+                else ""
+            ),
+            "Rate input: {} 2Y/10Y spread {:+.0f} bps observed {} ({})".format(
+                country,
+                yield_rec["spread_2y10y_bps"],
+                yield_rec["as_of"],
+                yield_rec["source"],
+            ),
+        ]
 
         # Regime Fit for Long equities
         if trend_type == "Bull" and liquidity_env == "Risk-ON":
@@ -397,7 +447,7 @@ class QuantIntelEngine:
             regime_fit=regime_fit,
             status=status,
             conviction_weight=reg_out.regime_multiplier,
-            top_drivers=reg_out.top_drivers,
+            top_drivers=list(reg_out.top_drivers) + input_provenance,
             adverse_hazard_rate_5d=hazard_5d,
             adverse_hazard_rate_20d=hazard_20d,
             expected_regime_duration_days=exp_duration,
