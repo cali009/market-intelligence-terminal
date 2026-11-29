@@ -53,9 +53,24 @@ git branch -M main
 # the reconcile step below still guards the remote; nothing is auto-fixed.
 # ---------------------------------------------------------------------------
 if [ -f scripts/git_health_check.sh ]; then
-    DIRTY=$(git status --porcelain 2>/dev/null | grep -v '^??' | grep -v -E '\.db-(wal|shm)$' | wc -l | tr -d ' ')
-    if [ "$DIRTY" = "0" ]; then
-        bash scripts/git_health_check.sh --fix >/dev/null 2>&1 || true
+    # Dirtiness must be measured against the REMOTE, not against local HEAD. After a revert
+    # HEAD points at an old commit, so every file changed since then shows as modified --
+    # hundreds of them -- and gating on that skips the repair in precisely the situation it
+    # exists for. That was the first version of this block, and it never fired once.
+    #
+    # Comparing against origin/main asks the question that actually matters: does the
+    # working tree hold edits that are not already on the remote? If it does not, restoring
+    # tracked files from the remote's HEAD discards nothing.
+    git fetch origin main --quiet 2>/dev/null || true
+    if git rev-parse origin/main >/dev/null 2>&1; then
+        UNPUSHED_EDITS=$(git diff --name-only origin/main 2>/dev/null \
+            | grep -v -E '\.db-(wal|shm)$' | wc -l | tr -d ' ')
+        if [ "$UNPUSHED_EDITS" = "0" ]; then
+            bash scripts/git_health_check.sh --fix >/dev/null 2>&1 || true
+        else
+            echo ">>> Skipping auto-repair: $UNPUSHED_EDITS file(s) differ from origin/main."
+            echo "    Commit or stash them first; the reconcile step below still guards the remote."
+        fi
     fi
 fi
 

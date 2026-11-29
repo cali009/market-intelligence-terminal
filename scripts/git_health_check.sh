@@ -121,11 +121,26 @@ if git merge-base --is-ancestor "$LOCAL_SHA" "$REMOTE_SHA"; then
     # The working tree is part of the damage: tracked files were rolled back to stale
     # contents alongside HEAD, which is how already-shipped fixes silently disappear.
     # Restoring both is what makes the repair complete.
-    if [ "$DIRTY" != "0" ]; then
-        echo ">>> $DIRTY tracked file(s) differ from HEAD; they will be overwritten by the"
-        echo "    stale-to-current restore. Listing them so the loss is not silent:"
-        git status --porcelain | head -20 | sed 's/^/        /'
-        [ "$DIRTY" -gt 20 ] && echo "        ... and $((DIRTY - 20)) more"
+    # Refuse to repair over uncommitted work. The repair restores tracked files from the
+    # remote's HEAD, which destroys anything not yet committed -- and after a revert almost
+    # every file looks modified relative to the reverted HEAD, so it is easy to lose real
+    # edits without noticing. This cost work during the session that added it.
+    #
+    # Measured against origin/main, not HEAD, for the same reason the push script does: a
+    # revert makes HEAD a useless reference. Files that already match the remote are safe to
+    # restore; files that do not are uncommitted work.
+    REAL_EDITS=$(git diff --name-only "$REMOTE_SHA" 2>/dev/null \
+        | grep -v -E '\.db-(wal|shm)$' | wc -l | tr -d ' ')
+    if [ "$REAL_EDITS" != "0" ] && [ "${FORCE_FIX:-0}" != "1" ]; then
+        echo ""
+        echo "!!! REFUSING TO REPAIR: $REAL_EDITS tracked file(s) differ from origin/main."
+        echo "    Repairing would overwrite them. Commit or stash first, or re-run with"
+        echo "    FORCE_FIX=1 if you are certain that work is disposable."
+        echo ""
+        git diff --name-only "$REMOTE_SHA" 2>/dev/null | head -20 | sed 's/^/        /'
+        [ "$REAL_EDITS" -gt 20 ] && echo "        ... and $((REAL_EDITS - 20)) more"
+        echo ""
+        exit 1
     fi
     git reset --mixed origin/main >/dev/null 2>&1 || fail "git reset failed; nothing was changed."
     git checkout HEAD -- . 2>/dev/null || true
