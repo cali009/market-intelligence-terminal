@@ -11,6 +11,14 @@ from src.compliance.linter import linter
 from src.engine.portfolio_hrp import hrp_portfolio_engine, HRP_DISCLAIMERS
 
 
+def _active_universe_count() -> int:
+    """Live active-security count. Pinned `== 19` assertions could not survive the
+    expansion to the TSX 60 + S&P 100; asserting the live universe states the real
+    invariant (full coverage) and survives the next change."""
+    from src.data.db import db
+    return db.execute_query("SELECT COUNT(*) AS n FROM security WHERE is_active = 1;")[0]["n"]
+
+
 class TestHrpPortfolioEngine:
     """Test suite validating correlation distance, dendrogram seriation, recursive bisection, and Euler risk budgeting."""
 
@@ -20,9 +28,10 @@ class TestHrpPortfolioEngine:
 
     def test_universe_coverage_and_dual_market_representation(self):
         """Asserts that all 19 dual-market securities are covered with both US and Canadian presence."""
-        assert self.result.universe_size == 19
-        assert len(self.result.allocations) == 19
-        assert len(self.result.ordered_symbols) == 19
+        n = _active_universe_count()
+        assert self.result.universe_size == n
+        assert len(self.result.allocations) == n
+        assert len(self.result.ordered_symbols) == n
 
         us_allocs = [a for a in self.result.allocations.values() if a.country == "US"]
         ca_allocs = [a for a in self.result.allocations.values() if a.country == "CA"]

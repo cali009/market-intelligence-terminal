@@ -150,12 +150,149 @@ def build_sleeve(bundle: dict) -> Optional[dict]:
     }
 
 
+def compute_metrics(sleeve: dict) -> dict:
+    """Derive a metrics block for the sleeve from its own curve and pooled trades.
+
+    The sleeve needs real metrics: gate 2 reads `deflated_sharpe_ratio`, gate 8 reads
+    `expectancy_r`, and the dashboard renders from this block. Building it from the
+    sleeve's own equity curve and ledger keeps every figure traceable to something
+    computed rather than copied from a constituent.
+
+    Two deliberate choices:
+
+    1. `deflated_sharpe_ratio` is None. A DSR requires the trial count and the variance of
+       trial Sharpes across the search that produced the strategy. The sleeve is a derived
+       combination of strategies selected after seeing their results, so no honest DSR
+       exists for it. Publishing a number would be fabrication.
+
+    2. Annualisation uses the curve's MEASURED observation frequency, not 252. This equity
+       curve is sampled roughly every other trading day (616 points over 4.79 years), so
+       assuming 252 observations a year inflates Sharpe by about sqrt(2) and CAGR by about
+       2x. The frequency is measured from the curve's own dates.
+    """
+    import math
+    from datetime import date
+
+    curve = sleeve["equity_curve"]
+    trades = sleeve["all_trades"]
+    initial = float(sleeve["config"]["initial_capital_usd"])
+
+    eq = [p["portfolio_equity"] for p in curve]
+    final = eq[-1]
+    dates = [p["date"] for p in curve]
+    years = (date.fromisoformat(dates[-1]) - date.fromisoformat(dates[0])).days / 365.25
+
+    rets = [eq[i] / eq[i - 1] - 1.0 for i in range(1, len(eq))]
+    # Observed sampling frequency, measured rather than assumed.
+    obs_per_year = len(rets) / years if years > 0 else 252.0
+
+    def _mean(xs):
+        return sum(xs) / len(xs) if xs else 0.0
+
+    def _sd(xs):
+        if len(xs) < 2:
+            return 0.0
+        m = _mean(xs)
+        return math.sqrt(sum((x - m) ** 2 for x in xs) / (len(xs) - 1))
+
+    mu, sd = _mean(rets), _sd(rets)
+    sharpe = (mu / sd * math.sqrt(obs_per_year)) if sd > 0 else 0.0
+    downside = [r for r in rets if r < 0]
+    dsd = _sd(downside) if len(downside) > 1 else 0.0
+    sortino = (mu / dsd * math.sqrt(obs_per_year)) if dsd > 0 else 0.0
+
+    peak, mdd, peak_i, dd_start, dd_len, worst_len = eq[0], 0.0, 0, 0, 0, 0
+    for i, e in enumerate(eq):
+        if e > peak:
+            peak, peak_i = e, i
+            if dd_len:
+                worst_len = max(worst_len, dd_len)
+            dd_len = 0
+        else:
+            dd_len = i - peak_i
+            mdd = max(mdd, 1.0 - e / peak)
+    worst_len = max(worst_len, dd_len)
+
+    cagr = ((final / initial) ** (1.0 / years) - 1.0) * 100.0 if years > 0 and final > 0 else 0.0
+
+    rs = [t["r_multiple"] for t in trades if t.get("r_multiple") is not None]
+    wins = [r for r in rs if r > 0]
+    losses = [r for r in rs if r <= 0]
+    gross_win = sum(t["gross_pnl_usd"] for t in trades if t.get("gross_pnl_usd", 0) > 0)
+    gross_loss = abs(sum(t["gross_pnl_usd"] for t in trades if t.get("gross_pnl_usd", 0) < 0))
+    net = sum(t["net_pnl_usd"] for t in trades if t.get("net_pnl_usd") is not None)
+    gross = sum(t["gross_pnl_usd"] for t in trades if t.get("gross_pnl_usd") is not None)
+
+    streak = worst_streak = 0
+    for r in rs:
+        streak = streak + 1 if r <= 0 else 0
+        worst_streak = max(worst_streak, streak)
+
+    holds = [t["holding_days"] for t in trades if t.get("holding_days") is not None]
+
+    def _bench(key):
+        pts = [(p["date"], p[key]) for p in curve if p.get(key)]
+        if len(pts) < 2:
+            return None
+        return round((pts[-1][1] / pts[0][1] - 1.0) * 100.0, 2)
+
+    total_net_pct = round((final / initial - 1.0) * 100.0, 2)
+    spy = _bench("benchmark_price_spy")
+    xiu = _bench("benchmark_price_xiu")
+    blended = round((spy + xiu) / 2.0, 2) if spy is not None and xiu is not None else None
+
+    m3 = _mean(rets)
+    s3 = _sd(rets)
+    skew = (_mean([(r - m3) ** 3 for r in rets]) / s3 ** 3) if s3 > 0 else 0.0
+    kurt = (_mean([(r - m3) ** 4 for r in rets]) / s3 ** 4) if s3 > 0 else 0.0
+
+    return {
+        "initial_capital_usd": initial,
+        "final_equity_usd": round(final, 2),
+        "total_net_return_pct": total_net_pct,
+        "total_gross_return_pct": round((gross / initial) * 100.0, 2),
+        "fee_drag_total_usd": round(gross - net, 2),
+        "cagr_pct": round(cagr, 2),
+        "benchmark_spy_return_pct": spy,
+        "benchmark_xiu_return_pct": xiu,
+        "blended_benchmark_return_pct": blended,
+        "alpha_vs_blended_pct": round(total_net_pct - blended, 2) if blended is not None else None,
+        "sharpe_ratio": round(sharpe, 2),
+        "sortino_ratio": round(sortino, 2),
+        "calmar_ratio": round(cagr / (mdd * 100.0), 2) if mdd > 0 else None,
+        "max_drawdown_pct": round(mdd * 100.0, 2),
+        "max_drawdown_duration_days": worst_len,
+        "total_trades": len(trades),
+        "win_rate_pct": round(len(wins) / len(rs) * 100.0, 1) if rs else 0.0,
+        "profit_factor": round(gross_win / gross_loss, 2) if gross_loss > 0 else None,
+        "avg_win_r": round(_mean(wins), 2) if wins else 0.0,
+        "avg_loss_r": round(_mean(losses), 2) if losses else 0.0,
+        "expectancy_r": round(_mean(rs), 4) if rs else None,
+        "avg_holding_days": round(_mean(holds), 1) if holds else 0.0,
+        "longest_losing_streak": worst_streak,
+        "skewness": round(skew, 2),
+        "kurtosis": round(kurt, 2),
+        # No honest DSR exists for a combination whose constituents were picked after
+        # seeing their results. Publishing one would be fabrication.
+        "deflated_sharpe_ratio": None,
+        "num_trials_tested": None,
+        "observations_per_year_measured": round(obs_per_year, 1),
+        "metrics_note": (
+            "Derived from the sleeve's own equity curve and pooled ledger. Risk-adjusted "
+            "figures are annualised at the curve's measured sampling frequency of "
+            f"{obs_per_year:.1f} observations/year, not 252, because the curve is sampled "
+            "roughly every other trading day."
+        ),
+    }
+
+
 def main() -> None:
     path = FEEDS / "backtests.json"
     bundle = json.load(open(path))
     sleeve = build_sleeve(bundle)
     if sleeve is None:
         raise SystemExit("could not build the sleeve from the current backtests.json")
+    sleeve["metrics"] = compute_metrics(sleeve)
     bundle["strategies"][SLEEVE_ID] = sleeve
     json.dump(bundle, open(path, "w"), indent=2)
 

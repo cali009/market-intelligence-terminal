@@ -21,6 +21,14 @@ from src.compliance.linter import linter
 from src.models.schemas import SHAPValidationFeed, SymbolSHAPAttribution
 
 
+def _active_universe_count() -> int:
+    """Live active-security count. Pinned `== 19` assertions could not survive the
+    expansion to the TSX 60 + S&P 100; asserting the live universe states the real
+    invariant (full coverage) and survives the next change."""
+    from src.data.db import db
+    return db.execute_query("SELECT COUNT(*) AS n FROM security WHERE is_active = 1;")[0]["n"]
+
+
 def test_shap_additivity_guarantee():
     """Verify that exact TreeSHAP additivity holds with zero tolerance across all securities."""
     feed = shap_engine.generate_feed()
@@ -93,9 +101,9 @@ def test_feed_generation_and_export():
     with open("data/feeds/shap_attributions.json", "r") as f:
         disk_feed = json.load(f)
 
-    assert disk_feed["total_securities_scored"] == 19
+    assert disk_feed["total_securities_scored"] == _active_universe_count()
     assert disk_feed["base_value"] > 0
-    assert len(disk_feed["symbol_attributions"]) == 19
+    assert len(disk_feed["symbol_attributions"]) == _active_universe_count()
     assert len(disk_feed["global_feature_importance"]) >= 8
 
 
