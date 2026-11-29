@@ -48,10 +48,26 @@ git branch -M main
 # because git_health_check.sh only moves local forward when the remote strictly
 # contains it -- it refuses whenever local holds a commit the remote does not.
 #
-# It is skipped when the working tree has uncommitted tracked changes, since the
-# repair restores tracked files from HEAD and would discard them. In that case
-# the reconcile step below still guards the remote; nothing is auto-fixed.
+# Uncommitted work is not a reason to skip it either. A rollback is byte-for-byte
+# indistinguishable from uncommitted edits, so the repair copies everything that
+# differs from the remote into .git/pre_repair_<timestamp>/ first and repairs
+# regardless. Nothing is discarded; anything worth keeping is in that directory.
 # ---------------------------------------------------------------------------
+
+# A revert to any commit older than the one that added the repair script removes
+# the repair script too, which leaves nothing able to repair. Observed directly:
+# rolling back to 85fc7d6 deleted scripts/git_health_check.sh and the push then
+# failed at the reconcile step with no repair attempted. Recover it from the
+# remote before relying on it.
+if [ ! -f scripts/git_health_check.sh ]; then
+    git fetch -q origin main 2>/dev/null || true
+    if git show origin/main:scripts/git_health_check.sh > scripts/git_health_check.sh 2>/dev/null; then
+        echo ">>> Recovered scripts/git_health_check.sh from the remote."
+    else
+        rm -f scripts/git_health_check.sh
+        echo ">>> Could not recover scripts/git_health_check.sh; continuing without auto-repair."
+    fi
+fi
 # git_health_check.sh decides whether a repair is needed and whether one is safe. It exits 0
 # and prints nothing when local already matches the remote, so a normal push stays quiet; it
 # repairs silently when local has merely been rolled back; and it refuses -- listing what it
