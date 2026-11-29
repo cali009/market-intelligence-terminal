@@ -144,14 +144,27 @@ class TestPortfolioBayesianEngine:
         # strictly positive cost is not an invariant: when the prior already satisfies the
         # constraints the optimizer turnover is nil and so is the cost. The old `> 0.0`
         # assertion failed for that legitimate case.
+        # The dollar figure is the same quantity as the bps figure expressed against
+        # capital, so the two must agree in sign -- one cannot be zero while the other is
+        # positive. Asserting that pair is what catches a units bug, which a lone `> 0.0`
+        # on either field cannot.
         assert res.total_transaction_cost_bps >= 0.0
+        assert res.total_transaction_cost_dollars >= 0.0
         if res.total_one_way_turnover_pct == 0.0:
             assert res.total_transaction_cost_bps == 0.0, (
                 "transaction cost charged despite zero turnover")
+            assert res.total_transaction_cost_dollars == 0.0, (
+                "dollar transaction cost charged despite zero turnover")
         else:
             assert res.total_transaction_cost_bps > 0.0, (
                 "turnover occurred but no transaction cost was charged")
-        assert res.total_transaction_cost_dollars > 0.0
+            assert res.total_transaction_cost_dollars > 0.0, (
+                "turnover occurred but no dollar transaction cost was charged")
+            implied_bps = (res.total_transaction_cost_dollars / res.total_capital) * 10000.0
+            assert abs(implied_bps - res.total_transaction_cost_bps) < 1.0, (
+                f"cost in bps ({res.total_transaction_cost_bps}) disagrees with cost in "
+                f"dollars ({res.total_transaction_cost_dollars}) over capital "
+                f"{res.total_capital}: implied {implied_bps:.2f} bps")
 
     def test_turnover_frontier_monotonicity(self):
         """Asserts that efficient turnover frontier shows non-decreasing active share as turnover limits widen."""
