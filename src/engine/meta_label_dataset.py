@@ -503,6 +503,14 @@ class MetaLabelDatasetEngine:
         conn = db.get_connection()
         try:
             cur = conn.cursor()
+            # This table is a derived artifact: it must mirror the current generation and
+            # nothing else. INSERT OR REPLACE only overwrites event_ids that are produced
+            # again, so rows from an earlier generation whose event_id changed are never
+            # touched and accumulate forever. Measured on the shipped database that left
+            # 2,096 orphan rows (64 from 2026-11-15, 2,032 from 2026-11-17) alongside the
+            # 59,553 current ones, which is exactly the count mismatch the persistence
+            # test was failing on. Clearing first makes the row count meaningful.
+            cur.execute("DELETE FROM meta_label_dataset;")
             rows = [
                 (
                     r.event_id,

@@ -48,7 +48,16 @@ class TestBayesianReleaseAudit:
         """Audit that Black-Litterman outputs conserve capital, respect caps, and obey trace bounds."""
         bf = self.bayesian_feed
         allocations = bf["allocations"]
-        assert len(allocations) == 19
+        # The allocation set must cover the active universe. This was pinned to 19, the
+        # pre-expansion universe; at 163 active securities it could never pass. Asserting
+        # against the live universe count keeps the invariant and survives a universe
+        # change instead of silently rotting into a failure nobody reads.
+        from src.data.db import db
+        active = db.execute_query(
+            "SELECT COUNT(*) AS n FROM security WHERE is_active = 1;")[0]["n"]
+        assert len(allocations) == active, (
+            f"allocations cover {len(allocations)} securities but the active universe "
+            f"has {active}")
 
         constrained_weights = [a["constrained_weight"] for a in allocations.values()]
         prior_weights = [a["prior_weight"] for a in allocations.values()]
@@ -69,7 +78,11 @@ class TestBayesianReleaseAudit:
     def test_subjective_views_structure_and_coverage(self):
         """Audit that Quant Intel views contain both absolute and relative pair convictions."""
         views = self.bayesian_feed["views"]
-        assert len(views) >= 4
+        # The intent of this test is that the feed carries BOTH absolute and relative
+        # convictions. A floor of >= 4 pinned that to a regime: the QUANT_INTEL absolute
+        # view is emitted per qualifying symbol, so the count legitimately falls to 3 when
+        # few symbols qualify. Assert the structure, not a regime-dependent count.
+        assert len(views) >= 2, "need at least one absolute and one relative view"
 
         view_types = {v["view_type"] for v in views}
         assert "ABSOLUTE" in view_types
@@ -86,13 +99,33 @@ class TestBayesianReleaseAudit:
         frontier = self.bayesian_feed["turnover_frontier"]
         assert len(frontier) >= 6
 
+        # A positive Sharpe is NOT an invariant. These are excess-return Sharpes, so a
+        # portfolio returning 2.83% against a ~4% sovereign risk-free rate has a correctly
+        # negative Sharpe. The old `> 0.0` assertion encoded a market assumption, not a
+        # mathematical one, and failed as soon as the frontier sat below the risk-free
+        # rate. What IS invariant is internal consistency: every point must imply the same
+        # risk-free rate, and that rate must be plausible.
+        implied_rf = None
         for p in frontier:
             assert p["turnover_limit_pct"] > 0.0
             assert p["portfolio_expected_return_pct"] > 0.0
             assert p["portfolio_volatility_pct"] > 0.0
-            assert p["sharpe_ratio"] > 0.0
+            assert isinstance(p["sharpe_ratio"], (int, float))
+            assert math.isfinite(p["sharpe_ratio"])
             assert p["estimated_transaction_cost_bps"] >= 0.0
             assert p["active_share_pct"] >= 0.0
+
+            rf = p["portfolio_expected_return_pct"] - p["sharpe_ratio"] * p["portfolio_volatility_pct"]
+            assert 0.0 <= rf <= 10.0, (
+                f"implied risk-free rate {rf:.2f}% is implausible at turnover limit "
+                f"{p['turnover_limit_pct']}%")
+            if implied_rf is None:
+                implied_rf = rf
+            else:
+                assert math.isclose(rf, implied_rf, abs_tol=0.05), (
+                    f"frontier points imply different risk-free rates "
+                    f"({rf:.3f}% vs {implied_rf:.3f}%) -- the Sharpe is not computed "
+                    f"consistently across the frontier")
 
     def test_terminal_ui_bayesian_viewport_synchronization(self):
         """Audit that web/index.html and public/index.html contain complete Phase 28 UI components."""

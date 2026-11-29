@@ -13,6 +13,18 @@ import pytest
 from src.compliance.linter import ImpersonalAdviceLinter
 
 
+def _active_universe_count() -> int:
+    """Live count of active securities.
+
+    The universe went from 19 hand-picked dual-market names to the full TSX 60 + S&P 100.
+    Tests that pinned `== 19` could not survive that and are not worth pinning to 163
+    either, since the next universe change would break them the same way. They now assert
+    the actual invariant: coverage of whatever the active universe is.
+    """
+    from src.data.db import db
+    return db.execute_query("SELECT COUNT(*) AS n FROM security WHERE is_active = 1;")[0]["n"]
+
+
 class TestFactorReleaseAudit:
     """Master audit verifying Phase 27 production artifacts, mathematical invariants, and UI synchronization."""
 
@@ -111,7 +123,7 @@ class TestFactorReleaseAudit:
         """Audit that all 19 dual-market securities have complete factor loadings and R^2 fits."""
         fr = self.factor_risk_feed
         loadings = fr["factor_loadings"]
-        assert len(loadings) == 19
+        assert len(loadings) == _active_universe_count()
 
         expected_symbols = [
             "AAPL", "MSFT", "NVDA", "GOOGL", "AMZN", "JPM", "XOM", "SPY", "QQQ",

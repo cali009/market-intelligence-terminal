@@ -17,6 +17,19 @@ from src.engine.factor_risk import (
 )
 
 
+def _active_universe_count() -> int:
+    """Live count of active securities.
+
+    The universe went from 19 hand-picked dual-market names to the full TSX 60 + S&P 100.
+    Tests that pinned `== 19` could not survive that and are not worth pinning to 163
+    either, since the next universe change would break them the same way. They now assert
+    the actual invariant: coverage of whatever the active universe is.
+    """
+    from src.data.db import db
+    return db.execute_query("SELECT COUNT(*) AS n FROM security WHERE is_active = 1;")[0]["n"]
+
+
+
 class TestFactorRiskEngine:
     """Test suite validating factor loadings, covariance semi-definiteness, and variance conservation."""
 
@@ -29,7 +42,8 @@ class TestFactorRiskEngine:
     def test_universe_coverage_and_factor_loadings_presence(self):
         """Asserts all 19 dual-market symbols have valid factor loadings with high explanatory power."""
         loadings = self.result.factor_loadings
-        assert len(loadings) == 19, f"Expected 19 symbols, got {len(loadings)}"
+        n = _active_universe_count()
+        assert len(loadings) == n, f"Expected {n} active symbols, got {len(loadings)}"
 
         expected_symbols = [
             "AAPL", "AMZN", "BAM", "BN", "CNQ", "CNR", "CP", "ENB", "GOOGL",
@@ -180,7 +194,7 @@ class TestFactorRiskEngine:
         assert "factor_loadings" in data
         assert "factor_covariance_matrix" in data
         assert "factor_risk_summaries" in data
-        assert len(data["factor_loadings"]) == 19
+        assert len(data["factor_loadings"]) == _active_universe_count()
         assert len(data["factor_risk_summaries"]) == 10
 
     def test_compliance_linter_zero_violations(self):

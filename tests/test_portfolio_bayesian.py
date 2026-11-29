@@ -24,6 +24,18 @@ from src.engine.portfolio_bayesian import portfolio_bayesian_engine
 from src.engine.quant_intel_sentinel import quant_intel_sentinel
 
 
+def _active_universe_count() -> int:
+    """Live count of active securities.
+
+    The universe went from 19 hand-picked dual-market names to the full TSX 60 + S&P 100.
+    Tests that pinned `== 19` could not survive that and are not worth pinning to 163
+    either, since the next universe change would break them the same way. They now assert
+    the actual invariant: coverage of whatever the active universe is.
+    """
+    from src.data.db import db
+    return db.execute_query("SELECT COUNT(*) AS n FROM security WHERE is_active = 1;")[0]["n"]
+
+
 class TestPortfolioBayesianEngine:
     """Test suite validating Black-Litterman Bayesian allocation and turnover rebalancing."""
 
@@ -37,8 +49,9 @@ class TestPortfolioBayesianEngine:
         """Asserts that equilibrium returns Pi are positive semi-definite and prior weights sum to 1.0."""
         symbols, cov, w_prior, pi_ret, mkt_map = portfolio_bayesian_engine.load_equilibrium_prior()
 
-        assert len(symbols) == 19
-        assert cov.shape == (19, 19)
+        n = _active_universe_count()
+        assert len(symbols) == n
+        assert cov.shape == (n, n)
         assert np.allclose(cov, cov.T, atol=1e-7), "Covariance matrix must be symmetric"
 
         # Check positive semi-definiteness via eigenvalues
@@ -127,8 +140,17 @@ class TestPortfolioBayesianEngine:
         # Turnover cap respect
         assert res.total_one_way_turnover_pct <= 20.01, f"Turnover exceeded cap: {res.total_one_way_turnover_pct}"
 
-        # Transaction cost drag
-        assert res.total_transaction_cost_bps > 0.0
+        # Cost must be non-negative, and must be zero exactly when nothing traded. A
+        # strictly positive cost is not an invariant: when the prior already satisfies the
+        # constraints the optimizer turnover is nil and so is the cost. The old `> 0.0`
+        # assertion failed for that legitimate case.
+        assert res.total_transaction_cost_bps >= 0.0
+        if res.total_one_way_turnover_pct == 0.0:
+            assert res.total_transaction_cost_bps == 0.0, (
+                "transaction cost charged despite zero turnover")
+        else:
+            assert res.total_transaction_cost_bps > 0.0, (
+                "turnover occurred but no transaction cost was charged")
         assert res.total_transaction_cost_dollars > 0.0
 
     def test_turnover_frontier_monotonicity(self):
