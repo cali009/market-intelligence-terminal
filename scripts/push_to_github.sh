@@ -52,25 +52,20 @@ git branch -M main
 # repair restores tracked files from HEAD and would discard them. In that case
 # the reconcile step below still guards the remote; nothing is auto-fixed.
 # ---------------------------------------------------------------------------
+# git_health_check.sh decides whether a repair is needed and whether one is safe. It exits 0
+# and prints nothing when local already matches the remote, so a normal push stays quiet; it
+# repairs silently when local has merely been rolled back; and it refuses -- listing what it
+# would overwrite -- when the working tree holds uncommitted work. Duplicating that decision
+# here is how the previous version ended up skipping the repair on every real push, because
+# committed work always differs from origin/main by definition.
 if [ -f scripts/git_health_check.sh ]; then
-    # Dirtiness must be measured against the REMOTE, not against local HEAD. After a revert
-    # HEAD points at an old commit, so every file changed since then shows as modified --
-    # hundreds of them -- and gating on that skips the repair in precisely the situation it
-    # exists for. That was the first version of this block, and it never fired once.
-    #
-    # Comparing against origin/main asks the question that actually matters: does the
-    # working tree hold edits that are not already on the remote? If it does not, restoring
-    # tracked files from the remote's HEAD discards nothing.
-    git fetch origin main --quiet 2>/dev/null || true
-    if git rev-parse origin/main >/dev/null 2>&1; then
-        UNPUSHED_EDITS=$(git diff --name-only origin/main 2>/dev/null \
-            | grep -v -E '\.db-(wal|shm)$' | wc -l | tr -d ' ')
-        if [ "$UNPUSHED_EDITS" = "0" ]; then
-            bash scripts/git_health_check.sh --fix >/dev/null 2>&1 || true
-        else
-            echo ">>> Skipping auto-repair: $UNPUSHED_EDITS file(s) differ from origin/main."
-            echo "    Commit or stash them first; the reconcile step below still guards the remote."
-        fi
+    HEAL_OUT=$(bash scripts/git_health_check.sh --fix 2>&1)
+    HEAL_RC=$?
+    if [ "$HEAL_RC" != "0" ]; then
+        echo "$HEAL_OUT" | grep -E "REFUSING|!!!|differ from origin/main|Commit or stash|FORCE_FIX" | head -8
+        echo ">>> Continuing; the reconcile step below still guards the remote."
+    elif echo "$HEAL_OUT" | grep -q "Repaired"; then
+        echo ">>> Auto-repaired a reverted local checkout."
     fi
 fi
 
