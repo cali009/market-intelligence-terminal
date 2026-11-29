@@ -39,6 +39,27 @@ git remote add origin "$REPO_URL"
 git branch -M main
 
 # ---------------------------------------------------------------------------
+# Self-heal a reverted local checkout before doing anything else.
+#
+# This workspace's .git has reset itself to an older commit eight times in one
+# session, each time dropping the remote list and rolling tracked files back to
+# stale content. The reconcile step below would catch it and refuse to push, but
+# that leaves the operator to notice and repair by hand. Repairing here is safe
+# because git_health_check.sh only moves local forward when the remote strictly
+# contains it -- it refuses whenever local holds a commit the remote does not.
+#
+# It is skipped when the working tree has uncommitted tracked changes, since the
+# repair restores tracked files from HEAD and would discard them. In that case
+# the reconcile step below still guards the remote; nothing is auto-fixed.
+# ---------------------------------------------------------------------------
+if [ -f scripts/git_health_check.sh ]; then
+    DIRTY=$(git status --porcelain 2>/dev/null | grep -v '^??' | grep -v -E '\.db-(wal|shm)$' | wc -l | tr -d ' ')
+    if [ "$DIRTY" = "0" ]; then
+        bash scripts/git_health_check.sh --fix >/dev/null 2>&1 || true
+    fi
+fi
+
+# ---------------------------------------------------------------------------
 # Reconcile with the remote BEFORE pushing. This is the step that prevents a
 # reverted local checkout from clobbering newer remote history.
 # ---------------------------------------------------------------------------
