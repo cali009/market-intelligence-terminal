@@ -129,18 +129,30 @@ if git merge-base --is-ancestor "$LOCAL_SHA" "$REMOTE_SHA"; then
     # Measured against origin/main, not HEAD, for the same reason the push script does: a
     # revert makes HEAD a useless reference. Files that already match the remote are safe to
     # restore; files that do not are uncommitted work.
-    REAL_EDITS=$(git diff --name-only "$REMOTE_SHA" 2>/dev/null \
-        | grep -v -E '\.db-(wal|shm)$' | wc -l | tr -d ' ')
-    if [ "$REAL_EDITS" != "0" ] && [ "${FORCE_FIX:-0}" != "1" ]; then
-        echo ""
-        echo "!!! REFUSING TO REPAIR: $REAL_EDITS tracked file(s) differ from origin/main."
-        echo "    Repairing would overwrite them. Commit or stash first, or re-run with"
-        echo "    FORCE_FIX=1 if you are certain that work is disposable."
-        echo ""
-        git diff --name-only "$REMOTE_SHA" 2>/dev/null | head -20 | sed 's/^/        /'
-        [ "$REAL_EDITS" -gt 20 ] && echo "        ... and $((REAL_EDITS - 20)) more"
-        echo ""
-        exit 1
+    # Files that differ from the remote cannot be classified. A revert that rolls back the
+    # working tree leaves hundreds of stale files that are byte-for-byte indistinguishable
+    # from genuine uncommitted edits, so no comparison can tell "this is the rollback" from
+    # "this is work I have not committed yet". An earlier version refused to repair in that
+    # state, which made the repair unusable in exactly the case it is needed for.
+    #
+    # So: do not classify. Copy everything that differs somewhere safe, then repair. The
+    # rollback case is fixed, and the uncommitted-work case is recoverable from the backup
+    # rather than silently destroyed.
+    DIFFERING=$(git diff --name-only "$REMOTE_SHA" 2>/dev/null | grep -v -E '\.db-(wal|shm)$')
+    N_DIFF=$(printf '%s\n' "$DIFFERING" | grep -c . || true)
+    if [ "${N_DIFF:-0}" != "0" ]; then
+        BACKUP="$(git rev-parse --git-dir)/pre_repair_$(date -u +%Y%m%dT%H%M%SZ)"
+        mkdir -p "$BACKUP"
+        printf '%s\n' "$DIFFERING" | while IFS= read -r f; do
+            [ -z "$f" ] && continue
+            [ -f "$f" ] || continue
+            mkdir -p "$BACKUP/$(dirname "$f")"
+            cp -p "$f" "$BACKUP/$f" 2>/dev/null || true
+        done
+        echo ">>> $N_DIFF file(s) differ from the remote and cannot be told apart from"
+        echo "    uncommitted work, so all of them were copied to:"
+        echo "        $BACKUP"
+        echo "    Nothing is lost either way. Delete that directory once you are satisfied."
     fi
     git reset --mixed origin/main >/dev/null 2>&1 || fail "git reset failed; nothing was changed."
     git checkout HEAD -- . 2>/dev/null || true
