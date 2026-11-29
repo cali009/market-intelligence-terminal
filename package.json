@@ -1,0 +1,12 @@
+{
+  "name": "market-intelligence-terminal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dev tooling for the market intelligence terminal. Runtime is Python; the only Node dependency is jsdom, used by scripts/page_load_selfcheck.mjs to drive honesty check 10.",
+  "scripts": {
+    "selfcheck": "node scripts/page_load_selfcheck.mjs"
+  },
+  "devDependencies": {
+    "jsdom": "^29.1.1"
+  }
+}

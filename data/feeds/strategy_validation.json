@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T00:02:25.540251+00:00",
+  "generated_at": "2026-11-29T01:09:25.380194+00:00",
   "as_of_date": "2026-11-26",
   "source_of_truth": "Computed by src/engine/strategy_validation.py from the walk-forward trade ledger in backtests.json and the FDR table in cpcv_validation.json. No figure on this panel is hard-coded.",
   "validation_criteria": {
@@ -40,11 +40,15 @@
     ]
   },
   "forward_record": {
-    "exists": false,
-    "entries": 0,
-    "timestamped_entries": 0,
-    "months_covered": 0,
-    "reason": "No forward log file exists. No strategy has any forward paper record."
+    "exists": true,
+    "entries": 124,
+    "timestamped_entries": 124,
+    "untimestamped_excluded": 0,
+    "months_covered": 1,
+    "months": [
+      "2026-11"
+    ],
+    "reason": "124 timestamped forward entries across 1 month(s)."
   },
   "strategies": [
     {
@@ -129,8 +133,8 @@
           "name": "Forward paper record",
           "requirement": "\u2265 3 months of genuine timestamped forward paper record, degrading \u2264 40% vs backtest",
           "passed": false,
-          "observed": "0 forward trades, 0 month(s)",
-          "detail": "No forward paper record exists for any strategy. No forward log file exists. No strategy has any forward paper record.",
+          "observed": "0 forward trades for this strategy",
+          "detail": "The forward log holds no entries for this strategy.",
           "symbol": "\u274c"
         }
       ]
@@ -217,8 +221,8 @@
           "name": "Forward paper record",
           "requirement": "\u2265 3 months of genuine timestamped forward paper record, degrading \u2264 40% vs backtest",
           "passed": false,
-          "observed": "0 forward trades, 0 month(s)",
-          "detail": "No forward paper record exists for any strategy. No forward log file exists. No strategy has any forward paper record.",
+          "observed": "0 forward trades for this strategy",
+          "detail": "The forward log holds no entries for this strategy.",
           "symbol": "\u274c"
         }
       ]
@@ -305,8 +309,8 @@
           "name": "Forward paper record",
           "requirement": "\u2265 3 months of genuine timestamped forward paper record, degrading \u2264 40% vs backtest",
           "passed": false,
-          "observed": "0 forward trades, 0 month(s)",
-          "detail": "No forward paper record exists for any strategy. No forward log file exists. No strategy has any forward paper record.",
+          "observed": "0 forward trades for this strategy",
+          "detail": "The forward log holds no entries for this strategy.",
           "symbol": "\u274c"
         }
       ]
@@ -393,8 +397,8 @@
           "name": "Forward paper record",
           "requirement": "\u2265 3 months of genuine timestamped forward paper record, degrading \u2264 40% vs backtest",
           "passed": false,
-          "observed": "0 forward trades, 0 month(s)",
-          "detail": "No forward paper record exists for any strategy. No forward log file exists. No strategy has any forward paper record.",
+          "observed": "0 forward trades for this strategy",
+          "detail": "The forward log holds no entries for this strategy.",
           "symbol": "\u274c"
         }
       ]
@@ -481,8 +485,8 @@
           "name": "Forward paper record",
           "requirement": "\u2265 3 months of genuine timestamped forward paper record, degrading \u2264 40% vs backtest",
           "passed": false,
-          "observed": "0 forward trades, 0 month(s)",
-          "detail": "No forward paper record exists for any strategy. No forward log file exists. No strategy has any forward paper record.",
+          "observed": "12 forward trade(s) over 1 month(s)",
+          "detail": "Fewer than 3 months of forward record.",
           "symbol": "\u274c"
         }
       ]
@@ -569,8 +573,8 @@
           "name": "Forward paper record",
           "requirement": "\u2265 3 months of genuine timestamped forward paper record, degrading \u2264 40% vs backtest",
           "passed": false,
-          "observed": "0 forward trades, 0 month(s)",
-          "detail": "No forward paper record exists for any strategy. No forward log file exists. No strategy has any forward paper record.",
+          "observed": "12 forward trade(s) over 1 month(s)",
+          "detail": "Fewer than 3 months of forward record.",
           "symbol": "\u274c"
         }
       ]
@@ -657,8 +661,8 @@
           "name": "Forward paper record",
           "requirement": "\u2265 3 months of genuine timestamped forward paper record, degrading \u2264 40% vs backtest",
           "passed": false,
-          "observed": "0 forward trades, 0 month(s)",
-          "detail": "No forward paper record exists for any strategy. No forward log file exists. No strategy has any forward paper record.",
+          "observed": "100 forward trade(s) over 1 month(s)",
+          "detail": "Fewer than 3 months of forward record.",
           "symbol": "\u274c"
         }
       ]
@@ -745,8 +749,8 @@
           "name": "Forward paper record",
           "requirement": "\u2265 3 months of genuine timestamped forward paper record, degrading \u2264 40% vs backtest",
           "passed": false,
-          "observed": "0 forward trades, 0 month(s)",
-          "detail": "No forward paper record exists for any strategy. No forward log file exists. No strategy has any forward paper record.",
+          "observed": "0 forward trades for this strategy",
+          "detail": "The forward log holds no entries for this strategy.",
           "symbol": "\u274c"
         }
       ]
@@ -833,8 +837,8 @@
           "name": "Forward paper record",
           "requirement": "\u2265 3 months of genuine timestamped forward paper record, degrading \u2264 40% vs backtest",
           "passed": false,
-          "observed": "0 forward trades, 0 month(s)",
-          "detail": "No forward paper record exists for any strategy. No forward log file exists. No strategy has any forward paper record.",
+          "observed": "0 forward trades for this strategy",
+          "detail": "The forward log holds no entries for this strategy.",
           "symbol": "\u274c"
         }
       ]
