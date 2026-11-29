@@ -197,6 +197,29 @@ class PortfolioStressEngine:
             "cvar_99_10d_dollars": round((cvar_99_10d_pct / 100.0) * total_capital, 2),
         }
 
+    @staticmethod
+    def _load_market_betas() -> Dict[str, float]:
+        """Market beta per security, read from the published factor-risk feed.
+
+        Read rather than recomputed: the feed already holds loadings for the whole active
+        universe and recomputing them here would duplicate a multi-minute job inside a
+        stress test. Returns an empty map if the feed is absent, in which case callers
+        fall back to a unit beta rather than to an invented constant.
+        """
+        path = DATA_DIR / "feeds" / "factor_risk.json"
+        if not path.exists():
+            return {}
+        try:
+            data = json.loads(path.read_text())
+        except (json.JSONDecodeError, OSError):
+            return {}
+        out = {}
+        for sym, ld in (data.get("factor_loadings") or {}).items():
+            beta = (ld or {}).get("market_beta")
+            if isinstance(beta, (int, float)) and math.isfinite(beta):
+                out[sym] = float(beta)
+        return out
+
     def simulate_scenarios(
         self,
         allocations: Dict[str, Any],
@@ -210,9 +233,42 @@ class PortfolioStressEngine:
         results: Dict[str, ScenarioImpact] = {}
         symbols = list(allocations.keys())
         n = len(symbols)
+        betas = self._load_market_betas()
 
         for s_id, s_data in scenarios_def.items():
-            shocks = s_data["asset_shocks"]
+            named = s_data["asset_shocks"]
+            bench = float(s_data["benchmark_return_pct"])
+
+            # Every security in the portfolio needs a shock. The scenario tables only cover
+            # the original hand-picked names, so at 163 securities the old code took
+            # `shocks.get(sym, -20.0)` and silently applied a fabricated flat -20% to the
+            # ~144 names it had never heard of -- in every scenario, including ones where
+            # the market rose. That invented number then drove the published portfolio
+            # return, and made best_asset whichever unshocked name happened to sort last.
+            #
+            # Unlisted names are now modelled as beta x the scenario's benchmark return:
+            # the security's own measured market beta applied to the one number the
+            # scenario actually asserts. It is a single-factor approximation and is labelled
+            # as such below, but it is derived from data rather than invented.
+            shocks: Dict[str, float] = {}
+            named_n = modelled_n = clamped_n = 0
+            for sym in symbols:
+                if sym in named:
+                    shocks[sym] = float(named[sym])
+                    named_n += 1
+                else:
+                    raw = betas.get(sym, 1.0) * bench
+                    # A long position cannot lose more than 100% of itself, but beta x
+                    # benchmark can: at a -43% scenario any beta above 2.33 implies
+                    # wiping out more than the entire holding (measured: FM modelled to
+                    # -97.9%, and a slightly higher beta would pass -100%). Clamp at the
+                    # limit a long position actually has, and count it so the clamp is
+                    # visible rather than silent.
+                    if raw < -100.0:
+                        raw = -100.0
+                        clamped_n += 1
+                    shocks[sym] = round(raw, 2)
+                    modelled_n += 1
             port_ret = 0.0
             ew_ret = 0.0
 
@@ -249,6 +305,17 @@ class PortfolioStressEngine:
                 worst_asset_return_pct=round(worst_val, 2),
                 best_asset=best_sym,
                 best_asset_return_pct=round(best_val, 2),
+                named_shock_count=named_n,
+                modelled_shock_count=modelled_n,
+                shock_provenance=(
+                    "%d of %d securities use a hand-written historical shock from the "
+                    "scenario table; the other %d are modelled as market_beta x the "
+                    "scenario benchmark return (%.1f%%), a single-factor approximation. "
+                    "Modelled figures are estimates, not observed crisis returns.%s"
+                    % (named_n, len(symbols), modelled_n, bench,
+                       (" %d modelled shock(s) were clamped at -100%%, the most a long "
+                        "position can lose." % clamped_n) if clamped_n else "")
+                ),
             )
 
         return results

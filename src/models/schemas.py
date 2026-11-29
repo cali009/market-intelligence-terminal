@@ -1358,6 +1358,12 @@ class ScenarioImpact(BaseModel):
     worst_asset_return_pct: float
     best_asset: str
     best_asset_return_pct: float
+    # Provenance for the shock map. The scenario tables carry hand-written shocks for a
+    # small set of names; everything else is modelled from its own market beta, and a
+    # reader must be able to tell which is which.
+    named_shock_count: Optional[int] = None
+    modelled_shock_count: Optional[int] = None
+    shock_provenance: Optional[str] = None
 
     def to_dict(self) -> Dict[str, Any]:
         return self.model_dump()
