@@ -5,7 +5,7 @@
   "currency": "USD",
   "name": "Microsoft Corporation",
   "as_of_date": "2026-12-06",
-  "generated_at": "2026-12-06T04:36:11.351676+00:00",
+  "generated_at": "2026-12-06T19:53:44.794149+00:00",
   "latest_metrics": {
     "trading_date": "2026-12-04",
     "open": 457.95001220703125,
@@ -356,7 +356,7 @@
     "amihud_illiquidity": 0.001,
     "dominant_cycle_bars": 14,
     "gjr_garch_gamma": 0.08,
-    "last_updated": "2026-12-06T04:36:12.543775+00:00"
+    "last_updated": "2026-12-06T19:54:44.679189+00:00"
   },
   "conformal_bounds": {
     "symbol": "MSFT",
@@ -373,7 +373,7 @@
     "adapted_alpha": 0.095,
     "volatility_expansion_warning": false,
     "invalidation_status": "BOUNDS_INTACT",
-    "calibrated_at": "2026-12-06T04:36:12.559405+00:00"
+    "calibrated_at": "2026-12-06T19:54:44.688932+00:00"
   },
   "cross_border_parity": null,
   "shap_attribution": {
@@ -1578,18 +1578,18 @@
     "country": "US",
     "currency": "USD",
     "as_of_date": "2026-12-06",
-    "generated_at": "2026-12-06T04:36:12.580349+00:00",
+    "generated_at": "2026-12-06T19:54:44.701946+00:00",
     "conviction_grade": "C",
     "aligned_layers_count": 3,
-    "formatted_card": "TICKER: MSFT\nREGIME: CONSOLIDATION (VIX: Medium | Risk-OFF | Rates: Paused | 20d Adverse Hazard: 15.4%)\nPATTERN TYPE: Archetype A: Mega-Cap Tech (Gamma-Momentum) \u2014 Momentum (Pullback Continuation)\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nSIGNAL SUMMARY:\n  Technical:    BEARISH \u2014 Breakdown below moving average cluster; negative CMF (-0.27) and deteriorating price structure.\n  Fundamental:  10.0/10 \u2014 ROIC 28.2%, Debt/Equity 0.07, operating margin 46.8%; robust institutional quality balance sheet.\n  Sentiment:    +0.30 (BULLISH) \u2014 MSFT SEC Form 8-K Filing \u2014 Regulation FD Disclosure (Investor Presentation / Update)\n  Historical:   55.4% Win Rate (10 sample size, E[R]: +0.44R)\n  Regime fit:   NO\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nTRADE PLAN:\n  Entry zone:     $454.02 \u2013 $460.83\n  Entry trigger:  Price stabilizes above support zone ($405.99) with 15m candle close above $454.02 and volume > 1.2x 20d average.\n  Stop loss:      $401.90 (11.5% below entry)\n  Target 1 (T1):  $516.56 | Est. 6 days | Take 40% (Stop to BE)\n  Target 2 (T2):  $584.32 | Est. 24 days | Take 40%\n  Target 3 (T3):  $672.92 | Est. 45 days | Runner 20%\n  Risk/Reward:    1 : 2.32\n  Position size:  9 shares on $100,000 portfolio risking 1% ($469.08)\n  Execution:      not measurable \u2014 this platform holds end-of-day prices only, with no order book, quote feed or fill record\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nCONVICTION GRADE: C-Grade\nTRADE THESIS: MSFT exhibits high structural confluence with Momentum (Pullback Continuation) aligning above ascending moving averages. In the current CONSOLIDATION macro context (20d adverse hazard: 15.4%), measured support at $405.99 offers asymmetric risk/reward into upper channel resistance.\nINVALIDATION: A daily closing price below $401.90 or two consecutive closes back below $405.99 immediately invalidates the trade.",
+    "formatted_card": "TICKER: MSFT\nREGIME: CONSOLIDATION (VIX: Medium | Risk-OFF | Rates: Paused | Market Trend: Pullback | 20d Adverse Hazard: 15.4%)\nPATTERN TYPE: Archetype A: Mega-Cap Tech (Gamma-Momentum) \u2014 Momentum (Pullback Continuation)\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nSIGNAL SUMMARY:\n  Technical:    BEARISH \u2014 Breakdown below moving average cluster; negative CMF (-0.27) and deteriorating price structure.\n  Fundamental:  10.0/10 \u2014 ROIC 28.2%, Debt/Equity 0.07, operating margin 46.8%; robust institutional quality balance sheet.\n  Sentiment:    +0.30 (BULLISH) \u2014 MSFT SEC Form 8-K Filing \u2014 Regulation FD Disclosure (Investor Presentation / Update)\n  Historical:   55.4% Win Rate (10 sample size, E[R]: +0.44R)\n  Regime fit:   PARTIAL\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nTRADE PLAN:\n  Entry zone:     $454.02 \u2013 $460.83\n  Entry trigger:  Price stabilizes above support zone ($405.99) with 15m candle close above $454.02 and volume > 1.2x 20d average.\n  Stop loss:      $401.90 (11.5% below entry)\n  Target 1 (T1):  $516.56 | Est. 6 days | Take 40% (Stop to BE)\n  Target 2 (T2):  $584.32 | Est. 24 days | Take 40%\n  Target 3 (T3):  $672.92 | Est. 45 days | Runner 20%\n  Risk/Reward:    1 : 2.32\n  Position size:  9 shares on $100,000 portfolio risking 1% ($469.08)\n  Execution:      not measurable \u2014 this platform holds end-of-day prices only, with no order book, quote feed or fill record\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nCONVICTION GRADE: C-Grade\nTRADE THESIS: MSFT exhibits high structural confluence with Momentum (Pullback Continuation) aligning above ascending moving averages. In the current CONSOLIDATION macro context (20d adverse hazard: 15.4%), measured support at $405.99 offers asymmetric risk/reward into upper channel resistance.\nINVALIDATION: A daily closing price below $401.90 or two consecutive closes back below $405.99 immediately invalidates the trade.",
     "layer_1_regime": {
-      "trend_type": "Volatile",
+      "trend_type": "Pullback",
       "volatility_regime": "Medium (15\u201325)",
       "liquidity_env": "Risk-OFF",
       "rate_context": "Paused",
       "regime_state": "CONSOLIDATION",
-      "regime_fit": "NO",
-      "status": "BEARISH",
+      "regime_fit": "PARTIAL",
+      "status": "NEUTRAL",
       "conviction_weight": 0.85,
       "top_drivers": [
         "Index below 200-day moving average (structural downtrend)",
@@ -1601,7 +1601,9 @@
       "adverse_hazard_rate_20d": 0.1543,
       "expected_regime_duration_days": 3.4,
       "hazard_tier": "MODERATE_HAZARD",
-      "cross_border_macro_divergence_posture": "SYNCHRONIZED_EXPANSION"
+      "cross_border_macro_divergence_posture": "SYNCHRONIZED_EXPANSION",
+      "trend_type_rationale": "Benchmark 0.9% below a rising 200-day average (dip inside an intact long-term uptrend)",
+      "trend_type_depth_pct": -0.8943
     },
     "layer_2_fingerprint": {
       "symbol": "MSFT",
@@ -1709,7 +1711,7 @@
       "action": "GATED_EXCLUDE",
       "size_multiplier": 0.0,
       "primary_driver": "mom_1m (-0.19, impact -)",
-      "calibrated_at": "2026-12-06T04:36:12.946164+00:00"
+      "calibrated_at": "2026-12-06T19:54:44.967723+00:00"
     }
   },
   "disclaimers": {

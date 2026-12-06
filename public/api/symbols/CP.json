@@ -5,7 +5,7 @@
   "currency": "CAD",
   "name": "Canadian Pacific Kansas City",
   "as_of_date": "2026-12-06",
-  "generated_at": "2026-12-06T04:36:11.351676+00:00",
+  "generated_at": "2026-12-06T19:53:44.794149+00:00",
   "latest_metrics": {
     "trading_date": "2026-12-04",
     "open": 137.41000366210938,
@@ -351,7 +351,7 @@
     "amihud_illiquidity": 0.001,
     "dominant_cycle_bars": 18,
     "gjr_garch_gamma": 0.16,
-    "last_updated": "2026-12-06T04:36:22.392553+00:00"
+    "last_updated": "2026-12-06T19:54:52.847496+00:00"
   },
   "conformal_bounds": {
     "symbol": "CP",
@@ -368,7 +368,7 @@
     "adapted_alpha": 0.25,
     "volatility_expansion_warning": false,
     "invalidation_status": "BOUNDS_INTACT",
-    "calibrated_at": "2026-12-06T04:36:22.408579+00:00"
+    "calibrated_at": "2026-12-06T19:54:52.857170+00:00"
   },
   "cross_border_parity": {
     "tsx_symbol": "CP",
@@ -1782,10 +1782,10 @@
     "country": "CA",
     "currency": "CAD",
     "as_of_date": "2026-12-06",
-    "generated_at": "2026-12-06T04:36:22.597835+00:00",
+    "generated_at": "2026-12-06T19:54:53.117108+00:00",
     "conviction_grade": "SKIP",
     "aligned_layers_count": 3,
-    "formatted_card": "TICKER: CP\nREGIME: WEAK_BULL (VIX: Medium | Risk-ON | Rates: Paused | 20d Adverse Hazard: 10.2%)\nPATTERN TYPE: Archetype E: Defensive Yield & Sovereign Benchmark \u2014 Mean-Reversion\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nSIGNAL SUMMARY:\n  Technical:    BULLISH \u2014 Stacked MAs (Bullish Stack), RSI 65.1 equilibrium, price structure holding above key support.\n  Fundamental:  4.5/10 \u2014 Fundamental score 4.5/10 requires strict technical confirmation gate before entry.\n  Sentiment:    +0.40 (BULLISH) \u2014 CP SEC Form 8-K Filing \u2014 Other Events of Substantial Importance\n  Historical:   50.8% Win Rate (10 sample size, E[R]: +0.28R)\n  Regime fit:   YES\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nTRADE PLAN:\n  Entry zone:     $136.04 \u2013 $138.08\n  Entry trigger:  Bullish rejection hammer wick at lower support ($136.04) with RSI recovering above 35.\n  Stop loss:      $131.93 (3.0% below entry)\n  Target 1 (T1):  $143.44 | Est. 6 days | Take 40% (Stop to BE)\n  Target 2 (T2):  $150.27 | Est. 24 days | Take 40%\n  Target 3 (T3):  $153.30 | Est. 45 days | Runner 20%\n  Risk/Reward:    1 : 2.94\n  Position size:  0 shares on $100,000 portfolio risking 1% ($0.00)\n  Execution:      not measurable \u2014 this platform holds end-of-day prices only, with no order book, quote feed or fill record\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nCONVICTION GRADE: SKIP-Grade\nTRADE THESIS: CP exhibits high structural confluence with Mean-Reversion aligning above ascending moving averages. In the current WEAK_BULL macro context (20d adverse hazard: 10.2%), measured support at $136.04 offers asymmetric risk/reward into upper channel resistance.\nINVALIDATION: A daily closing price below $131.93 or two consecutive closes back below $136.04 immediately invalidates the trade.",
+    "formatted_card": "TICKER: CP\nREGIME: WEAK_BULL (VIX: Medium | Risk-ON | Rates: Paused | Market Trend: Bull | 20d Adverse Hazard: 10.2%)\nPATTERN TYPE: Archetype E: Defensive Yield & Sovereign Benchmark \u2014 Mean-Reversion\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nSIGNAL SUMMARY:\n  Technical:    BULLISH \u2014 Stacked MAs (Bullish Stack), RSI 65.1 equilibrium, price structure holding above key support.\n  Fundamental:  4.5/10 \u2014 Fundamental score 4.5/10 requires strict technical confirmation gate before entry.\n  Sentiment:    +0.40 (BULLISH) \u2014 CP SEC Form 8-K Filing \u2014 Other Events of Substantial Importance\n  Historical:   50.8% Win Rate (10 sample size, E[R]: +0.28R)\n  Regime fit:   YES\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nTRADE PLAN:\n  Entry zone:     $136.04 \u2013 $138.08\n  Entry trigger:  Bullish rejection hammer wick at lower support ($136.04) with RSI recovering above 35.\n  Stop loss:      $131.93 (3.0% below entry)\n  Target 1 (T1):  $143.44 | Est. 6 days | Take 40% (Stop to BE)\n  Target 2 (T2):  $150.27 | Est. 24 days | Take 40%\n  Target 3 (T3):  $153.30 | Est. 45 days | Runner 20%\n  Risk/Reward:    1 : 2.94\n  Position size:  0 shares on $100,000 portfolio risking 1% ($0.00)\n  Execution:      not measurable \u2014 this platform holds end-of-day prices only, with no order book, quote feed or fill record\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nCONVICTION GRADE: SKIP-Grade\nTRADE THESIS: CP exhibits high structural confluence with Mean-Reversion aligning above ascending moving averages. In the current WEAK_BULL macro context (20d adverse hazard: 10.2%), measured support at $136.04 offers asymmetric risk/reward into upper channel resistance.\nINVALIDATION: A daily closing price below $131.93 or two consecutive closes back below $136.04 immediately invalidates the trade.",
     "layer_1_regime": {
       "trend_type": "Bull",
       "volatility_regime": "Medium (15\u201325)",
@@ -1805,7 +1805,9 @@
       "adverse_hazard_rate_20d": 0.1019,
       "expected_regime_duration_days": 4.0,
       "hazard_tier": "LOW_HAZARD",
-      "cross_border_macro_divergence_posture": "SYNCHRONIZED_EXPANSION"
+      "cross_border_macro_divergence_posture": "SYNCHRONIZED_EXPANSION",
+      "trend_type_rationale": "Benchmark 2.4% above a rising 200-day average (uptrend intact, not extended)",
+      "trend_type_depth_pct": 2.3564
     },
     "layer_2_fingerprint": {
       "symbol": "CP",
@@ -1913,7 +1915,7 @@
       "action": "GATED_EXCLUDE",
       "size_multiplier": 0.0,
       "primary_driver": "prox_52w (-0.01, impact -)",
-      "calibrated_at": "2026-12-06T04:36:22.959093+00:00"
+      "calibrated_at": "2026-12-06T19:54:53.382661+00:00"
     }
   },
   "disclaimers": {

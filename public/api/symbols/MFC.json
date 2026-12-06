@@ -5,7 +5,7 @@
   "currency": "CAD",
   "name": "Manulife Financial Corporation",
   "as_of_date": "2026-12-06",
-  "generated_at": "2026-12-06T04:36:11.351676+00:00",
+  "generated_at": "2026-12-06T19:53:44.794149+00:00",
   "latest_metrics": {
     "trading_date": "2026-12-04",
     "open": 60.880001068115234,
@@ -364,7 +364,7 @@
     "amihud_illiquidity": 0.001,
     "dominant_cycle_bars": 20,
     "gjr_garch_gamma": 0.22,
-    "last_updated": "2026-12-06T04:37:26.521041+00:00"
+    "last_updated": "2026-12-06T19:55:41.341077+00:00"
   },
   "conformal_bounds": {
     "symbol": "MFC",
@@ -381,7 +381,7 @@
     "adapted_alpha": 0.19,
     "volatility_expansion_warning": false,
     "invalidation_status": "BOUNDS_INTACT",
-    "calibrated_at": "2026-12-06T04:37:26.546372+00:00"
+    "calibrated_at": "2026-12-06T19:55:41.351122+00:00"
   },
   "cross_border_parity": null,
   "shap_attribution": {
@@ -1484,10 +1484,10 @@
     "country": "CA",
     "currency": "CAD",
     "as_of_date": "2026-12-06",
-    "generated_at": "2026-12-06T04:37:26.572805+00:00",
+    "generated_at": "2026-12-06T19:55:41.364660+00:00",
     "conviction_grade": "SKIP",
     "aligned_layers_count": 2,
-    "formatted_card": "TICKER: MFC\nREGIME: WEAK_BULL (VIX: Medium | Risk-ON | Rates: Paused | 20d Adverse Hazard: 10.2%)\nPATTERN TYPE: Archetype B: Natural Resources & Energy (Cycle Mean-Reversion) \u2014 Earnings-Driven\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nSIGNAL SUMMARY:\n  Technical:    BEARISH \u2014 Breakdown below moving average cluster; negative CMF (-0.13) and deteriorating price structure.\n  Fundamental:  6.0/10 \u2014 Stable financial quality (Score 6.0/10); P/E N/Ax balanced by operational cash flow.\n  Sentiment:    0.00 (NEUTRAL) \u2014 Routine regulatory reporting schedule; no material catalyst in last 30 days.\n  Historical:   58.2% Win Rate (10 sample size, E[R]: +0.48R)\n  Regime fit:   YES\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nTRADE PLAN:\n  Entry zone:     $60.62 \u2013 $61.53\n  Entry trigger:  Price holds structural pivot ($59.62) followed by volume-backed expansion above $60.62.\n  Stop loss:      $58.89 (2.9% below entry)\n  Target 1 (T1):  $62.70 | Est. 6 days | Take 40% (Stop to BE)\n  Target 2 (T2):  $64.94 | Est. 24 days | Take 40%\n  Target 3 (T3):  $67.89 | Est. 45 days | Runner 20%\n  Risk/Reward:    1 : 2.32\n  Position size:  0 shares on $100,000 portfolio risking 1% ($0.00)\n  Execution:      not measurable \u2014 this platform holds end-of-day prices only, with no order book, quote feed or fill record\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nCONVICTION GRADE: SKIP-Grade\nTRADE THESIS: MFC exhibits high structural confluence with Earnings-Driven aligning above ascending moving averages. In the current WEAK_BULL macro context (20d adverse hazard: 10.2%), measured support at $59.62 offers asymmetric risk/reward into upper channel resistance.\nINVALIDATION: A daily closing price below $58.89 or two consecutive closes back below $59.62 immediately invalidates the trade.",
+    "formatted_card": "TICKER: MFC\nREGIME: WEAK_BULL (VIX: Medium | Risk-ON | Rates: Paused | Market Trend: Bull | 20d Adverse Hazard: 10.2%)\nPATTERN TYPE: Archetype B: Natural Resources & Energy (Cycle Mean-Reversion) \u2014 Earnings-Driven\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nSIGNAL SUMMARY:\n  Technical:    BEARISH \u2014 Breakdown below moving average cluster; negative CMF (-0.13) and deteriorating price structure.\n  Fundamental:  6.0/10 \u2014 Stable financial quality (Score 6.0/10); P/E N/Ax balanced by operational cash flow.\n  Sentiment:    0.00 (NEUTRAL) \u2014 Routine regulatory reporting schedule; no material catalyst in last 30 days.\n  Historical:   58.2% Win Rate (10 sample size, E[R]: +0.48R)\n  Regime fit:   YES\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nTRADE PLAN:\n  Entry zone:     $60.62 \u2013 $61.53\n  Entry trigger:  Price holds structural pivot ($59.62) followed by volume-backed expansion above $60.62.\n  Stop loss:      $58.89 (2.9% below entry)\n  Target 1 (T1):  $62.70 | Est. 6 days | Take 40% (Stop to BE)\n  Target 2 (T2):  $64.94 | Est. 24 days | Take 40%\n  Target 3 (T3):  $67.89 | Est. 45 days | Runner 20%\n  Risk/Reward:    1 : 2.32\n  Position size:  0 shares on $100,000 portfolio risking 1% ($0.00)\n  Execution:      not measurable \u2014 this platform holds end-of-day prices only, with no order book, quote feed or fill record\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nCONVICTION GRADE: SKIP-Grade\nTRADE THESIS: MFC exhibits high structural confluence with Earnings-Driven aligning above ascending moving averages. In the current WEAK_BULL macro context (20d adverse hazard: 10.2%), measured support at $59.62 offers asymmetric risk/reward into upper channel resistance.\nINVALIDATION: A daily closing price below $58.89 or two consecutive closes back below $59.62 immediately invalidates the trade.",
     "layer_1_regime": {
       "trend_type": "Bull",
       "volatility_regime": "Medium (15\u201325)",
@@ -1507,7 +1507,9 @@
       "adverse_hazard_rate_20d": 0.1019,
       "expected_regime_duration_days": 4.0,
       "hazard_tier": "LOW_HAZARD",
-      "cross_border_macro_divergence_posture": "SYNCHRONIZED_EXPANSION"
+      "cross_border_macro_divergence_posture": "SYNCHRONIZED_EXPANSION",
+      "trend_type_rationale": "Benchmark 2.4% above a rising 200-day average (uptrend intact, not extended)",
+      "trend_type_depth_pct": 2.3564
     },
     "layer_2_fingerprint": {
       "symbol": "MFC",
@@ -1615,7 +1617,7 @@
       "action": "GATED_EXCLUDE",
       "size_multiplier": 0.0,
       "primary_driver": "bb_bandwidth (+5.00, impact +)",
-      "calibrated_at": "2026-12-06T04:37:26.975930+00:00"
+      "calibrated_at": "2026-12-06T19:55:41.666325+00:00"
     }
   },
   "disclaimers": {

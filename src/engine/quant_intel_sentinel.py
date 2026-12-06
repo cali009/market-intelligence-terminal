@@ -20,6 +20,7 @@ from src.data.db import db
 from src.compliance.linter import linter
 from src.models.schemas import AlertRecord
 from src.engine.quant_intel_memory import quant_intel_memory_ledger
+from src.engine.trend_type import NON_UPTREND_TREND_TYPES
 
 # --------------------------------------------------------------------------------------
 # Predicate 28 -- PRE_TRADE_RISK_BREACH thresholds (Phase 34.5)
@@ -146,7 +147,15 @@ class QuantIntelSentinel:
                 )
 
         # 3. PREDICATE: REGIME_DOWNGRADE (Macro shift to BEARISH / CRISIS / HIGH_VOLATILITY)
-        if regime and (getattr(regime, "regime_fit", "YES") == "NO" or getattr(regime, "trend_type", "Bull") in ("Bear", "Volatile")):
+        # STEP 2: "Volatile" was a catch-all bucket for the two mixed
+        # structural states; its structural successors are "Fading" (price
+        # above a falling 200-day average) and "Pullback" (price below a
+        # rising one). The set of trend states that downgrade a long setup is
+        # therefore unchanged.
+        if regime and (
+            getattr(regime, "regime_fit", "YES") == "NO"
+            or getattr(regime, "trend_type", "Bull") in NON_UPTREND_TREND_TYPES
+        ):
             headline = f"{symbol}: Macro Regime Mismatch Triggered ({regime.regime_state})"
             body = (
                 f"Macro environment shifted to {regime.regime_state} with liquidity environment at {regime.liquidity_env}. "

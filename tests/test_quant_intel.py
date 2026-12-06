@@ -12,15 +12,55 @@ from src.engine.quant_intel import quant_intel_engine, QuantIntelDossier
 def test_quant_intel_layer1_regime():
     """Verify Layer 1 properly classifies macro regime, trend, vol, and rate context."""
     l1_us = quant_intel_engine.evaluate_layer1_regime("US")
-    assert l1_us.trend_type in ("Bull", "Bear", "Sideways", "Volatile")
+    # Step 2 replaced the old four-value vocabulary ("Bull", "Bear",
+    # "Sideways", "Volatile") with the validated structural taxonomy.
+    assert l1_us.trend_type in ("Bull", "Overextended", "Fading", "Pullback", "Bear")
     assert any(k in l1_us.volatility_regime for k in ("Low", "Medium", "High"))
     assert l1_us.liquidity_env in ("Risk-ON", "Risk-OFF")
     assert l1_us.regime_fit in ("YES", "PARTIAL", "NO")
     assert l1_us.status in ("BULLISH", "NEUTRAL", "BEARISH")
 
+    # The market trend label must carry the measured inputs it came from, so a
+    # reader can see WHY the benchmark is in this state without recomputing it.
+    assert l1_us.trend_type_rationale
+    assert "200-day average" in l1_us.trend_type_rationale
+    assert isinstance(l1_us.trend_type_depth_pct, float)
+
     l1_ca = quant_intel_engine.evaluate_layer1_regime("CA")
     assert l1_ca.regime_state is not None
     assert l1_ca.regime_fit in ("YES", "PARTIAL", "NO")
+    assert l1_ca.trend_type in ("Bull", "Overextended", "Fading", "Pullback", "Bear")
+
+
+def test_quant_intel_layer1_regime_trend_labels_match_the_benchmark_state():
+    """The published trend label must agree with the benchmark's own 200-day state.
+
+    `trend_type` is a MARKET label computed on the benchmark, so it has to be
+    reproducible from the benchmark's close, 200-day average and 200-day slope
+    rather than from the security being scored.
+    """
+    from src.data.db import db
+    from src.engine.technicals import TechnicalAnalysisEngine
+    from src.engine.trend_type import trend_type_classifier
+    import pandas as pd
+
+    for symbol, exchange in (("SPY", "AMEX"), ("XIU", "TSX")):
+        rows = db.execute_query(
+            "SELECT security_id FROM security WHERE symbol = ? AND exchange = ?;",
+            (symbol, exchange),
+        )
+        assert rows, f"{symbol} must be present in the universe"
+        bars = db.execute_query(
+            "SELECT trading_date, open, high, low, close, volume, adjusted_close "
+            "FROM bar_1d WHERE security_id = ? ORDER BY trading_date ASC;",
+            (rows[0]["security_id"],),
+        )
+        m = TechnicalAnalysisEngine.get_latest_feature_snapshot(pd.DataFrame(bars))
+        expected = trend_type_classifier.classify(
+            m["close"], m["sma_200"] or m["close"], m["sma_200_slope_20d"] or 0.0
+        ).trend_type
+        country = "US" if symbol == "SPY" else "CA"
+        assert quant_intel_engine.evaluate_layer1_regime(country).trend_type == expected
 
 
 def test_quant_intel_layer2_fingerprint():
@@ -369,3 +409,38 @@ def test_quant_intel_sentinel_alert_record_conversion():
 
 
 
+def test_quant_intel_layer1_raises_when_the_benchmark_is_missing():
+    """A missing benchmark must raise, not publish an unmeasured bullish regime.
+
+    Layer 1 classifies the MARKET, and the market is measured on the country
+    benchmark. When the benchmark is not in the database there is nothing to
+    measure, so the engine raises -- the same rule the volatility and sovereign
+    yield inputs already follow.
+
+    This pins a removal: the fallback used to return trend_type="Bull" with
+    regime_state="STRONG_BULL", regime_fit="YES", status="BULLISH" and a
+    conviction weight of 1.05, plus the driver "Benchmark trading comfortably
+    above ascending 200 SMA". That published a bullish claim about a market
+    that had never been observed, and the conviction weight fed straight into
+    position sizing.
+    """
+    import src.engine.quant_intel as qi_mod
+
+    real_execute_query = qi_mod.db.execute_query
+
+    def fake_execute_query(sql, params=None):
+        # Only the benchmark lookup is intercepted; everything else is real.
+        if "FROM security WHERE symbol = ? AND exchange = ?" in sql:
+            return []
+        return real_execute_query(sql, params)
+
+    qi_mod.db.execute_query = fake_execute_query
+    try:
+        with pytest.raises(RuntimeError) as exc:
+            qi_mod.quant_intel_engine.evaluate_layer1_regime("US")
+    finally:
+        qi_mod.db.execute_query = real_execute_query
+
+    message = str(exc.value)
+    assert "SPY" in message, "the error must name the missing benchmark"
+    assert "seed_index_universe" in message, "the error must say how to fix it"

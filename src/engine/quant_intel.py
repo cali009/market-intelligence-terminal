@@ -22,6 +22,12 @@ import pandas as pd
 
 from src.data.db import db
 from src.engine.regime import regime_classifier
+from src.engine.trend_type import (
+    trend_type_classifier,
+    BULLISH_TREND_TYPES,
+    NEUTRAL_TREND_TYPES,
+    NON_UPTREND_TREND_TYPES,
+)
 from src.engine.asset_fingerprint import asset_fingerprint_engine
 from src.engine.technicals import TechnicalAnalysisEngine
 from src.engine.fundamentals import FundamentalAnalysisEngine
@@ -81,7 +87,7 @@ def _latest_yield_spread(country: str) -> Dict[str, Any]:
 
 @dataclass
 class Layer1Regime:
-    trend_type: str           # "Bull", "Bear", "Sideways", "Volatile"
+    trend_type: str           # "Bull", "Overextended", "Fading", "Pullback", "Bear"
     volatility_regime: str    # "Low (VIX < 15)", "Medium (15–25)", "High (>25)"
     liquidity_env: str        # "Risk-ON", "Risk-OFF"
     rate_context: str         # "Rising", "Falling", "Paused"
@@ -95,6 +101,10 @@ class Layer1Regime:
     expected_regime_duration_days: float = 0.0
     hazard_tier: str = "LOW_HAZARD"
     cross_border_macro_divergence_posture: str = "SYNCHRONIZED_EXPANSION"
+    # Step 2: the measured inputs behind the market trend label, so a reader
+    # can see WHY the benchmark is in this state without recomputing it.
+    trend_type_rationale: str = ""
+    trend_type_depth_pct: float = 0.0
 
 
 @dataclass
@@ -313,17 +323,26 @@ class QuantIntelEngine:
             (bench_sym, bench_exch)
         )
         if not sec_rows:
-            # Fallback default
-            return Layer1Regime(
-                trend_type="Bull",
-                volatility_regime="Medium (15–25)",
-                liquidity_env="Risk-ON",
-                rate_context="Paused",
-                regime_state="STRONG_BULL",
-                regime_fit="YES",
-                status="BULLISH",
-                conviction_weight=1.05,
-                top_drivers=["Benchmark trading comfortably above ascending 200 SMA"]
+            # No benchmark means no market to classify. This raises rather than
+            # returning a default, for the same reason _latest_vix_level and
+            # _latest_yield_spread do: a regime label that was never measured is
+            # worse than no regime at all. The previous fallback returned
+            # trend_type="Bull" / STRONG_BULL / YES / BULLISH with a conviction
+            # weight of 1.05 and the driver "Benchmark trading comfortably above
+            # ascending 200 SMA" -- a bullish claim about a market that had not
+            # been observed, which is exactly the class of fabricated state the
+            # rest of this module refuses to publish.
+            #
+            # This is not the path taken when the platform is populated: SPY and
+            # XIU are seeded (scripts/seed_index_universe.py) and their bars are
+            # ingested by the daily pipeline. Callers that must survive a
+            # partially seeded universe already handle the exception --
+            # edge_exporter catches it per ticker and omits the dossier rather
+            # than publishing an unmeasured one.
+            raise RuntimeError(
+                f"No {country} benchmark ({bench_sym} on {bench_exch}) is stored. "
+                "Run scripts/seed_index_universe.py and scripts/run_daily_pipeline.py "
+                "to populate the benchmark before classifying the market regime."
             )
 
         sec_id = sec_rows[0]["security_id"]
@@ -355,19 +374,21 @@ class QuantIntelEngine:
         )
 
         close = m["close"]
-        sma50 = m["sma_50"] or close
         sma200 = m["sma_200"] or close
         slope200 = m["sma_200_slope_20d"] or 0.0
 
-        # Trend type
-        if close > sma200 and slope200 >= 0:
-            trend_type = "Bull"
-        elif close < sma200 and slope200 < 0:
-            trend_type = "Bear"
-        elif abs(close - sma50) / sma50 < 0.02:
-            trend_type = "Sideways"
-        else:
-            trend_type = "Volatile"
+        # Market trend type. STEP 2 replaced the old four-value rule, which had
+        # two defects: "Volatile" was a catch-all that mixed two OPPOSITE
+        # structural states (price above a falling 200-day average, and price
+        # below a rising one), and "Sideways" was an unvalidated proximity rule
+        # (within 2% of the 50-day average) that overrode the trend state
+        # without any measured justification. The new rule is a total,
+        # deterministic partition of (price vs 200-day average) x (slope of the
+        # 200-day average) with one validated depth overlay. The decision table
+        # and the evidence behind every threshold live in
+        # src/engine/trend_type.py and docs/trend_type_taxonomy_validation.md.
+        trend = trend_type_classifier.classify(close, sma200, slope200)
+        trend_type = trend.trend_type
 
         # Volatility regime, from the observed ^VIX close. This used to be
         # `16.0 if country == "US" else 15.5` -- two typed-in constants that
@@ -381,7 +402,7 @@ class QuantIntelEngine:
             vol_regime = "High (>25)"
 
         # Liquidity environment
-        if trend_type in ("Bull", "Sideways") and vix_est <= 25.0:
+        if trend_type in BULLISH_TREND_TYPES and vix_est <= 25.0:
             liquidity_env = "Risk-ON"
         else:
             liquidity_env = "Risk-OFF"
@@ -407,11 +428,18 @@ class QuantIntelEngine:
             ),
         ]
 
-        # Regime Fit for Long equities
-        if trend_type == "Bull" and liquidity_env == "Risk-ON":
+        # Regime Fit for Long equities.
+        # STEP 2: the old rule keyed the PARTIAL/NEUTRAL bucket off "Sideways",
+        # a proximity rule that no longer exists. It now keys off "Pullback" --
+        # price below a RISING 200-day average -- which is the state where the
+        # long-term uptrend is still intact but the market has not resolved
+        # which way. "Fading" and "Bear" are NOT a fit for long equities:
+        # Fading measured the worst forward returns of any label at the
+        # benchmark, and Bear is an established downtrend.
+        if trend_type in BULLISH_TREND_TYPES and liquidity_env == "Risk-ON":
             regime_fit = "YES"
             status = "BULLISH"
-        elif trend_type == "Sideways":
+        elif trend_type in NEUTRAL_TREND_TYPES:
             regime_fit = "PARTIAL"
             status = "NEUTRAL"
         else:
@@ -460,6 +488,8 @@ class QuantIntelEngine:
             expected_regime_duration_days=exp_duration,
             hazard_tier=hazard_tier,
             cross_border_macro_divergence_posture=macro_posture,
+            trend_type_rationale=trend.rationale,
+            trend_type_depth_pct=round(trend.depth_pct, 4),
         )
 
     def evaluate_layer2_fingerprint(
@@ -904,8 +934,12 @@ class QuantIntelEngine:
         raw_stop_dist = atr14 * 1.5
         clamped_stop_dist = max(atr14 * 0.5, min(atr14 * 3.0, raw_stop_dist))
 
-        # Widen stop if Regime is Volatile or Bear
-        if regime.trend_type in ("Bear", "Volatile") or "High" in regime.volatility_regime:
+        # Widen stop if the market trend is not an intact uptrend.
+        # STEP 2: the old catch-all "Volatile" bucket is gone; its two
+        # structural successors are "Fading" (price above a falling 200-day
+        # average) and "Pullback" (price below a rising one), so the
+        # risk-off set that widens stops is unchanged in substance.
+        if regime.trend_type in NON_UPTREND_TREND_TYPES or "High" in regime.volatility_regime:
             clamped_stop_dist *= 1.25
 
         # Adjust stop accordingly if false breakout rate for this ticker is elevated
@@ -1087,7 +1121,7 @@ class QuantIntelEngine:
         hazard_info = f" | 20d Adverse Hazard: {regime.adverse_hazard_rate_20d * 100.0:.1f}%" if getattr(regime, "adverse_hazard_rate_20d", None) is not None else ""
 
         card = f"""TICKER: {symbol}
-REGIME: {regime.regime_state} (VIX: {regime.volatility_regime.split()[0]} | {regime.liquidity_env} | Rates: {regime.rate_context}{hazard_info})
+REGIME: {regime.regime_state} (VIX: {regime.volatility_regime.split()[0]} | {regime.liquidity_env} | Rates: {regime.rate_context} | Market Trend: {regime.trend_type}{hazard_info})
 PATTERN TYPE: {fingerprint.archetype_label} — {fingerprint.dominant_pattern}
 ─────────────────────────────────
 SIGNAL SUMMARY:

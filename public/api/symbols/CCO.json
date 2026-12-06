@@ -5,7 +5,7 @@
   "currency": "CAD",
   "name": "Cameco Corporation",
   "as_of_date": "2026-12-06",
-  "generated_at": "2026-12-06T04:36:11.351676+00:00",
+  "generated_at": "2026-12-06T19:53:44.794149+00:00",
   "latest_metrics": {
     "trading_date": "2026-12-04",
     "open": 94.80999755859375,
@@ -366,7 +366,7 @@
     "amihud_illiquidity": 0.0043,
     "dominant_cycle_bars": 28,
     "gjr_garch_gamma": 0.22,
-    "last_updated": "2026-12-06T04:37:14.742079+00:00"
+    "last_updated": "2026-12-06T19:55:32.609742+00:00"
   },
   "conformal_bounds": {
     "symbol": "CCO",
@@ -383,7 +383,7 @@
     "adapted_alpha": 0.165,
     "volatility_expansion_warning": false,
     "invalidation_status": "BOUNDS_INTACT",
-    "calibrated_at": "2026-12-06T04:37:14.757164+00:00"
+    "calibrated_at": "2026-12-06T19:55:32.620096+00:00"
   },
   "cross_border_parity": null,
   "shap_attribution": {
@@ -1468,10 +1468,10 @@
     "country": "CA",
     "currency": "CAD",
     "as_of_date": "2026-12-06",
-    "generated_at": "2026-12-06T04:37:14.777475+00:00",
+    "generated_at": "2026-12-06T19:55:32.633678+00:00",
     "conviction_grade": "SKIP",
     "aligned_layers_count": 2,
-    "formatted_card": "TICKER: CCO\nREGIME: WEAK_BULL (VIX: Medium | Risk-ON | Rates: Paused | 20d Adverse Hazard: 10.2%)\nPATTERN TYPE: Archetype B: Natural Resources & Energy (Cycle Mean-Reversion) \u2014 News-Reactive\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nSIGNAL SUMMARY:\n  Technical:    BEARISH \u2014 Breakdown below moving average cluster; negative CMF (-0.15) and deteriorating price structure.\n  Fundamental:  6.0/10 \u2014 Stable financial quality (Score 6.0/10); P/E N/Ax balanced by operational cash flow.\n  Sentiment:    0.00 (NEUTRAL) \u2014 Routine regulatory reporting schedule; no material catalyst in last 30 days.\n  Historical:   58.2% Win Rate (10 sample size, E[R]: +0.48R)\n  Regime fit:   YES\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nTRADE PLAN:\n  Entry zone:     $93.32 \u2013 $94.72\n  Entry trigger:  Price holds structural pivot ($92.52) followed by volume-backed expansion above $93.32.\n  Stop loss:      $87.39 (6.3% below entry)\n  Target 1 (T1):  $107.55 | Est. 6 days | Take 40% (Stop to BE)\n  Target 2 (T2):  $108.35 | Est. 24 days | Take 40%\n  Target 3 (T3):  $120.37 | Est. 45 days | Runner 20%\n  Risk/Reward:    1 : 2.88\n  Position size:  0 shares on $100,000 portfolio risking 1% ($0.00)\n  Execution:      not measurable \u2014 this platform holds end-of-day prices only, with no order book, quote feed or fill record\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nCONVICTION GRADE: SKIP-Grade\nTRADE THESIS: CCO exhibits high structural confluence with News-Reactive aligning above ascending moving averages. In the current WEAK_BULL macro context (20d adverse hazard: 10.2%), measured support at $92.52 offers asymmetric risk/reward into upper channel resistance.\nINVALIDATION: A daily closing price below $87.39 or two consecutive closes back below $92.52 immediately invalidates the trade.",
+    "formatted_card": "TICKER: CCO\nREGIME: WEAK_BULL (VIX: Medium | Risk-ON | Rates: Paused | Market Trend: Bull | 20d Adverse Hazard: 10.2%)\nPATTERN TYPE: Archetype B: Natural Resources & Energy (Cycle Mean-Reversion) \u2014 News-Reactive\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nSIGNAL SUMMARY:\n  Technical:    BEARISH \u2014 Breakdown below moving average cluster; negative CMF (-0.15) and deteriorating price structure.\n  Fundamental:  6.0/10 \u2014 Stable financial quality (Score 6.0/10); P/E N/Ax balanced by operational cash flow.\n  Sentiment:    0.00 (NEUTRAL) \u2014 Routine regulatory reporting schedule; no material catalyst in last 30 days.\n  Historical:   58.2% Win Rate (10 sample size, E[R]: +0.48R)\n  Regime fit:   YES\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nTRADE PLAN:\n  Entry zone:     $93.32 \u2013 $94.72\n  Entry trigger:  Price holds structural pivot ($92.52) followed by volume-backed expansion above $93.32.\n  Stop loss:      $87.39 (6.3% below entry)\n  Target 1 (T1):  $107.55 | Est. 6 days | Take 40% (Stop to BE)\n  Target 2 (T2):  $108.35 | Est. 24 days | Take 40%\n  Target 3 (T3):  $120.37 | Est. 45 days | Runner 20%\n  Risk/Reward:    1 : 2.88\n  Position size:  0 shares on $100,000 portfolio risking 1% ($0.00)\n  Execution:      not measurable \u2014 this platform holds end-of-day prices only, with no order book, quote feed or fill record\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nCONVICTION GRADE: SKIP-Grade\nTRADE THESIS: CCO exhibits high structural confluence with News-Reactive aligning above ascending moving averages. In the current WEAK_BULL macro context (20d adverse hazard: 10.2%), measured support at $92.52 offers asymmetric risk/reward into upper channel resistance.\nINVALIDATION: A daily closing price below $87.39 or two consecutive closes back below $92.52 immediately invalidates the trade.",
     "layer_1_regime": {
       "trend_type": "Bull",
       "volatility_regime": "Medium (15\u201325)",
@@ -1491,7 +1491,9 @@
       "adverse_hazard_rate_20d": 0.1019,
       "expected_regime_duration_days": 4.0,
       "hazard_tier": "LOW_HAZARD",
-      "cross_border_macro_divergence_posture": "SYNCHRONIZED_EXPANSION"
+      "cross_border_macro_divergence_posture": "SYNCHRONIZED_EXPANSION",
+      "trend_type_rationale": "Benchmark 2.4% above a rising 200-day average (uptrend intact, not extended)",
+      "trend_type_depth_pct": 2.3564
     },
     "layer_2_fingerprint": {
       "symbol": "CCO",
@@ -1599,7 +1601,7 @@
       "action": "HIGH_CONVICTION_PROCEED",
       "size_multiplier": 1.0,
       "primary_driver": "prox_52w (-0.49, impact +)",
-      "calibrated_at": "2026-12-06T04:37:15.145716+00:00"
+      "calibrated_at": "2026-12-06T19:55:32.919078+00:00"
     }
   },
   "disclaimers": {

@@ -5,7 +5,7 @@
   "currency": "CAD",
   "name": "Cenovus Energy Inc.",
   "as_of_date": "2026-12-06",
-  "generated_at": "2026-12-06T04:36:11.351676+00:00",
+  "generated_at": "2026-12-06T19:53:44.794149+00:00",
   "latest_metrics": {
     "trading_date": "2026-12-04",
     "open": 40.58000183105469,
@@ -366,7 +366,7 @@
     "amihud_illiquidity": 0.0014,
     "dominant_cycle_bars": 14,
     "gjr_garch_gamma": 0.22,
-    "last_updated": "2026-12-06T04:37:17.293560+00:00"
+    "last_updated": "2026-12-06T19:55:34.436812+00:00"
   },
   "conformal_bounds": {
     "symbol": "CVE",
@@ -383,7 +383,7 @@
     "adapted_alpha": 0.225,
     "volatility_expansion_warning": false,
     "invalidation_status": "BOUNDS_INTACT",
-    "calibrated_at": "2026-12-06T04:37:17.309448+00:00"
+    "calibrated_at": "2026-12-06T19:55:34.447020+00:00"
   },
   "cross_border_parity": null,
   "shap_attribution": {
@@ -1474,10 +1474,10 @@
     "country": "CA",
     "currency": "CAD",
     "as_of_date": "2026-12-06",
-    "generated_at": "2026-12-06T04:37:17.330693+00:00",
+    "generated_at": "2026-12-06T19:55:34.461226+00:00",
     "conviction_grade": "SKIP",
     "aligned_layers_count": 1,
-    "formatted_card": "TICKER: CVE\nREGIME: WEAK_BULL (VIX: Medium | Risk-ON | Rates: Paused | 20d Adverse Hazard: 10.2%)\nPATTERN TYPE: Archetype B: Natural Resources & Energy (Cycle Mean-Reversion) \u2014 Mean-Reversion\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nSIGNAL SUMMARY:\n  Technical:    NEUTRAL \u2014 Consolidation near moving averages; RSI 47.2 with RVOL at 0.67x awaiting directional catalyst.\n  Fundamental:  6.0/10 \u2014 Stable financial quality (Score 6.0/10); P/E N/Ax balanced by operational cash flow.\n  Sentiment:    0.00 (NEUTRAL) \u2014 Routine regulatory reporting schedule; no material catalyst in last 30 days.\n  Historical:   50.8% Win Rate (10 sample size, E[R]: +0.28R)\n  Regime fit:   YES\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nTRADE PLAN:\n  Entry zone:     $40.88 \u2013 $41.49\n  Entry trigger:  Bullish rejection hammer wick at lower support ($39.58) with RSI recovering above 35.\n  Stop loss:      $39.24 (4.0% below entry)\n  Target 1 (T1):  $42.85 | Est. 6 days | Take 40% (Stop to BE)\n  Target 2 (T2):  $44.98 | Est. 24 days | Take 40%\n  Target 3 (T3):  $47.77 | Est. 45 days | Runner 20%\n  Risk/Reward:    1 : 2.32\n  Position size:  0 shares on $100,000 portfolio risking 1% ($0.00)\n  Execution:      not measurable \u2014 this platform holds end-of-day prices only, with no order book, quote feed or fill record\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nCONVICTION GRADE: SKIP-Grade\nTRADE THESIS: CVE exhibits high structural confluence with Mean-Reversion aligning above ascending moving averages. In the current WEAK_BULL macro context (20d adverse hazard: 10.2%), measured support at $39.58 offers asymmetric risk/reward into upper channel resistance.\nINVALIDATION: A daily closing price below $39.24 or two consecutive closes back below $39.58 immediately invalidates the trade.",
+    "formatted_card": "TICKER: CVE\nREGIME: WEAK_BULL (VIX: Medium | Risk-ON | Rates: Paused | Market Trend: Bull | 20d Adverse Hazard: 10.2%)\nPATTERN TYPE: Archetype B: Natural Resources & Energy (Cycle Mean-Reversion) \u2014 Mean-Reversion\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nSIGNAL SUMMARY:\n  Technical:    NEUTRAL \u2014 Consolidation near moving averages; RSI 47.2 with RVOL at 0.67x awaiting directional catalyst.\n  Fundamental:  6.0/10 \u2014 Stable financial quality (Score 6.0/10); P/E N/Ax balanced by operational cash flow.\n  Sentiment:    0.00 (NEUTRAL) \u2014 Routine regulatory reporting schedule; no material catalyst in last 30 days.\n  Historical:   50.8% Win Rate (10 sample size, E[R]: +0.28R)\n  Regime fit:   YES\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nTRADE PLAN:\n  Entry zone:     $40.88 \u2013 $41.49\n  Entry trigger:  Bullish rejection hammer wick at lower support ($39.58) with RSI recovering above 35.\n  Stop loss:      $39.24 (4.0% below entry)\n  Target 1 (T1):  $42.85 | Est. 6 days | Take 40% (Stop to BE)\n  Target 2 (T2):  $44.98 | Est. 24 days | Take 40%\n  Target 3 (T3):  $47.77 | Est. 45 days | Runner 20%\n  Risk/Reward:    1 : 2.32\n  Position size:  0 shares on $100,000 portfolio risking 1% ($0.00)\n  Execution:      not measurable \u2014 this platform holds end-of-day prices only, with no order book, quote feed or fill record\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nCONVICTION GRADE: SKIP-Grade\nTRADE THESIS: CVE exhibits high structural confluence with Mean-Reversion aligning above ascending moving averages. In the current WEAK_BULL macro context (20d adverse hazard: 10.2%), measured support at $39.58 offers asymmetric risk/reward into upper channel resistance.\nINVALIDATION: A daily closing price below $39.24 or two consecutive closes back below $39.58 immediately invalidates the trade.",
     "layer_1_regime": {
       "trend_type": "Bull",
       "volatility_regime": "Medium (15\u201325)",
@@ -1497,7 +1497,9 @@
       "adverse_hazard_rate_20d": 0.1019,
       "expected_regime_duration_days": 4.0,
       "hazard_tier": "LOW_HAZARD",
-      "cross_border_macro_divergence_posture": "SYNCHRONIZED_EXPANSION"
+      "cross_border_macro_divergence_posture": "SYNCHRONIZED_EXPANSION",
+      "trend_type_rationale": "Benchmark 2.4% above a rising 200-day average (uptrend intact, not extended)",
+      "trend_type_depth_pct": 2.3564
     },
     "layer_2_fingerprint": {
       "symbol": "CVE",
@@ -1605,7 +1607,7 @@
       "action": "MODERATE_PROCEED",
       "size_multiplier": 0.85,
       "primary_driver": "mom_12_1m (+0.52, impact +)",
-      "calibrated_at": "2026-12-06T04:37:17.704852+00:00"
+      "calibrated_at": "2026-12-06T19:55:34.754769+00:00"
     }
   },
   "disclaimers": {

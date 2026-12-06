@@ -87,6 +87,22 @@ Every trade plan produced by the engine contains:
   - `NEUTRAL`: Sideways or choppy benchmark conditions.
   - `BEARISH`: Crisis or inverted moving average benchmark state. Imposes immediate position throttling or trade skipping.
 
+#### 2.1a Market trend type (`trend_type`)
+
+`trend_type` is a second, narrower axis published alongside `regime_state`: the **trend** state of the market. It is computed on the benchmark (SPY for US, XIU for CA) and fanned out to every dossier in that country — it is a market-level label, not a per-security one.
+
+| Label | Rule (benchmark close vs 200-DMA · 200-DMA slope · depth) |
+|---|---|
+| `Bull` | `close > SMA200` · `slope > 0` · `depth ≤ +10%` |
+| `Overextended` | `close > SMA200` · `slope > 0` · `depth > +10%` |
+| `Fading` | `close > SMA200` · `slope ≤ 0` |
+| `Pullback` | `close ≤ SMA200` · `slope > 0` |
+| `Bear` | `close ≤ SMA200` · `slope ≤ 0` |
+
+`depth = (close / SMA200 − 1) × 100`. The decision table is total and unambiguous, and every threshold was measured at the deployment point (label on the benchmark, outcome measured on the securities that carry it) rather than assumed. Evidence, rejected alternatives and the resulting behaviour changes: `docs/trend_type_taxonomy_validation.md`. Implementation: `src/engine/trend_type.py`.
+
+Downstream use: `Bull` and `Overextended` are the Risk-ON set; `Fading`, `Pullback` and `Bear` are the risk-off set that widens stops and trips the `REGIME_DOWNGRADE` sentinel; `Bull`/`Overextended` map to `regime_fit = YES`, `Pullback` to `PARTIAL`, `Fading`/`Bear` to `NO`.
+
 ### 2.2 Layer 2: Asset Fingerprint & Microstructure
 *Classifies the intrinsic behavioral archetype and memory characteristics of the specific ticker.*
 - **Hurst Exponent ($H$) via HAC Variance**:

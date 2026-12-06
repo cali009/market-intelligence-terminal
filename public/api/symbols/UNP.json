@@ -5,7 +5,7 @@
   "currency": "USD",
   "name": "Union Pacific Corporation",
   "as_of_date": "2026-12-06",
-  "generated_at": "2026-12-06T04:36:11.351676+00:00",
+  "generated_at": "2026-12-06T19:53:44.794149+00:00",
   "latest_metrics": {
     "trading_date": "2026-12-04",
     "open": 302.79998779296875,
@@ -363,7 +363,7 @@
     "amihud_illiquidity": 0.001,
     "dominant_cycle_bars": 14,
     "gjr_garch_gamma": 0.08,
-    "last_updated": "2026-12-06T04:37:07.309369+00:00"
+    "last_updated": "2026-12-06T19:55:26.764365+00:00"
   },
   "conformal_bounds": {
     "symbol": "UNP",
@@ -380,7 +380,7 @@
     "adapted_alpha": 0.06,
     "volatility_expansion_warning": false,
     "invalidation_status": "BOUNDS_INTACT",
-    "calibrated_at": "2026-12-06T04:37:07.327139+00:00"
+    "calibrated_at": "2026-12-06T19:55:26.774290+00:00"
   },
   "cross_border_parity": null,
   "shap_attribution": {
@@ -1590,18 +1590,18 @@
     "country": "US",
     "currency": "USD",
     "as_of_date": "2026-12-06",
-    "generated_at": "2026-12-06T04:37:07.348238+00:00",
+    "generated_at": "2026-12-06T19:55:26.787488+00:00",
     "conviction_grade": "SKIP",
     "aligned_layers_count": 2,
-    "formatted_card": "TICKER: UNP\nREGIME: CONSOLIDATION (VIX: Medium | Risk-OFF | Rates: Paused | 20d Adverse Hazard: 15.4%)\nPATTERN TYPE: Archetype A: Mega-Cap Tech (Gamma-Momentum) \u2014 Momentum (Pullback Continuation)\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nSIGNAL SUMMARY:\n  Technical:    BULLISH \u2014 Stacked MAs (Bullish Stack), RSI 56.2 equilibrium, price structure holding above key support.\n  Fundamental:  6.0/10 \u2014 Stable financial quality (Score 6.0/10); P/E N/Ax balanced by operational cash flow.\n  Sentiment:    0.00 (NEUTRAL) \u2014 Routine regulatory reporting schedule; no material catalyst in last 30 days.\n  Historical:   55.4% Win Rate (10 sample size, E[R]: +0.44R)\n  Regime fit:   NO\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nTRADE PLAN:\n  Entry zone:     $299.92 \u2013 $304.42\n  Entry trigger:  Price stabilizes above support zone ($289.56) with 15m candle close above $299.92 and volume > 1.2x 20d average.\n  Stop loss:      $287.79 (4.0% below entry)\n  Target 1 (T1):  $314.48 | Est. 6 days | Take 40% (Stop to BE)\n  Target 2 (T2):  $332.46 | Est. 24 days | Take 40%\n  Target 3 (T3):  $350.87 | Est. 45 days | Runner 20%\n  Risk/Reward:    1 : 2.39\n  Position size:  0 shares on $100,000 portfolio risking 1% ($0.00)\n  Execution:      not measurable \u2014 this platform holds end-of-day prices only, with no order book, quote feed or fill record\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nCONVICTION GRADE: SKIP-Grade\nTRADE THESIS: UNP exhibits high structural confluence with Momentum (Pullback Continuation) aligning above ascending moving averages. In the current CONSOLIDATION macro context (20d adverse hazard: 15.4%), measured support at $289.56 offers asymmetric risk/reward into upper channel resistance.\nINVALIDATION: A daily closing price below $287.79 or two consecutive closes back below $289.56 immediately invalidates the trade.",
+    "formatted_card": "TICKER: UNP\nREGIME: CONSOLIDATION (VIX: Medium | Risk-OFF | Rates: Paused | Market Trend: Pullback | 20d Adverse Hazard: 15.4%)\nPATTERN TYPE: Archetype A: Mega-Cap Tech (Gamma-Momentum) \u2014 Momentum (Pullback Continuation)\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nSIGNAL SUMMARY:\n  Technical:    BULLISH \u2014 Stacked MAs (Bullish Stack), RSI 56.2 equilibrium, price structure holding above key support.\n  Fundamental:  6.0/10 \u2014 Stable financial quality (Score 6.0/10); P/E N/Ax balanced by operational cash flow.\n  Sentiment:    0.00 (NEUTRAL) \u2014 Routine regulatory reporting schedule; no material catalyst in last 30 days.\n  Historical:   55.4% Win Rate (10 sample size, E[R]: +0.44R)\n  Regime fit:   PARTIAL\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nTRADE PLAN:\n  Entry zone:     $299.92 \u2013 $304.42\n  Entry trigger:  Price stabilizes above support zone ($289.56) with 15m candle close above $299.92 and volume > 1.2x 20d average.\n  Stop loss:      $287.79 (4.0% below entry)\n  Target 1 (T1):  $314.48 | Est. 6 days | Take 40% (Stop to BE)\n  Target 2 (T2):  $332.46 | Est. 24 days | Take 40%\n  Target 3 (T3):  $350.87 | Est. 45 days | Runner 20%\n  Risk/Reward:    1 : 2.39\n  Position size:  0 shares on $100,000 portfolio risking 1% ($0.00)\n  Execution:      not measurable \u2014 this platform holds end-of-day prices only, with no order book, quote feed or fill record\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nCONVICTION GRADE: SKIP-Grade\nTRADE THESIS: UNP exhibits high structural confluence with Momentum (Pullback Continuation) aligning above ascending moving averages. In the current CONSOLIDATION macro context (20d adverse hazard: 15.4%), measured support at $289.56 offers asymmetric risk/reward into upper channel resistance.\nINVALIDATION: A daily closing price below $287.79 or two consecutive closes back below $289.56 immediately invalidates the trade.",
     "layer_1_regime": {
-      "trend_type": "Volatile",
+      "trend_type": "Pullback",
       "volatility_regime": "Medium (15\u201325)",
       "liquidity_env": "Risk-OFF",
       "rate_context": "Paused",
       "regime_state": "CONSOLIDATION",
-      "regime_fit": "NO",
-      "status": "BEARISH",
+      "regime_fit": "PARTIAL",
+      "status": "NEUTRAL",
       "conviction_weight": 0.85,
       "top_drivers": [
         "Index below 200-day moving average (structural downtrend)",
@@ -1613,7 +1613,9 @@
       "adverse_hazard_rate_20d": 0.1543,
       "expected_regime_duration_days": 3.4,
       "hazard_tier": "MODERATE_HAZARD",
-      "cross_border_macro_divergence_posture": "SYNCHRONIZED_EXPANSION"
+      "cross_border_macro_divergence_posture": "SYNCHRONIZED_EXPANSION",
+      "trend_type_rationale": "Benchmark 0.9% below a rising 200-day average (dip inside an intact long-term uptrend)",
+      "trend_type_depth_pct": -0.8943
     },
     "layer_2_fingerprint": {
       "symbol": "UNP",
@@ -1721,7 +1723,7 @@
       "action": "GATED_EXCLUDE",
       "size_multiplier": 0.0,
       "primary_driver": "bb_bandwidth (+5.00, impact +)",
-      "calibrated_at": "2026-12-06T04:37:07.707240+00:00"
+      "calibrated_at": "2026-12-06T19:55:27.063865+00:00"
     }
   },
   "disclaimers": {

@@ -217,6 +217,33 @@ Monthly, for every component: compute its **information coefficient** (Spearman 
 
 Gating is **empirical**, not assumed: each strategy's historical performance is broken out **by regime**, and a strategy is only enabled where its expectancy is positive after costs with a minimum sample (`n ≥ 30` trades in that regime). No exceptions "because it looks obvious".
 
+### 4.4 Trend-type taxonomy (`trend_type`) — the market trend label
+
+The six regimes above come from the macro/volatility/credit state machine. `trend_type` is a **separate, narrower axis**: the *trend* state of the market, published on every dossier. It is computed **on the country benchmark** (SPY for US, XIU for CA) and fanned out to every security in that country, because the platform publishes one macro regime per market — it is not a per-security classification.
+
+| Label | Rule (benchmark close vs 200-day average · slope of the 200-day average · depth) |
+|---|---|
+| `Bull` | `close > SMA200` · `slope > 0` · `depth ≤ +10%` |
+| `Overextended` | `close > SMA200` · `slope > 0` · `depth > +10%` |
+| `Fading` | `close > SMA200` · `slope ≤ 0` |
+| `Pullback` | `close ≤ SMA200` · `slope > 0` |
+| `Bear` | `close ≤ SMA200` · `slope ≤ 0` |
+
+`depth = (close / SMA200 − 1) × 100`. Precedence is **total and unambiguous**: price side first, then the 200-day slope, then the depth overlay inside the "above + rising" cell only. Every input triple maps to exactly one label — no catch-all bucket, no proximity rule, nothing that can override the structural quadrant.
+
+**The thresholds are measured at the point of deployment, not assumed.** Each label's forward outcome was measured on the securities that actually carry it, with the label taken from the benchmark, over 2022-10-12 → 2026-11-06 (161 securities, 164,123 sessions, date-clustered bootstrap). The accepted numbers, the thresholds that were rejected and why, and the behaviour changes are in [`trend_type_taxonomy_validation.md`](trend_type_taxonomy_validation.md). Three consequences worth stating here:
+
+- **The overextension threshold is +10%, not +15%.** SPY and XIU never traded 15% above their 200-day average in the sample (max 14.83% / 14.71%), so a +15% rule would have been a label that could never fire where the platform actually classifies a market. At +10% the label fires on 235 SPY and 170 XIU sessions across 19 and 7 distinct episodes, and Overextended markets carry ~0.8pp lower 20-day forward returns than Bull (significant in both countries and in both the 2023 and full-sample windows).
+- **"Volatile" and "Sideways" no longer exist.** "Volatile" mixed two opposite structural states (above a *falling* 200-day average, and below a *rising* one); they are now `Fading` and `Pullback`. "Sideways" was a proximity rule ("within 2% of the 50-day average") with no measured justification — on the benchmark's own forward risk it measured *worse* than `Bull`, not better.
+- **`Pullback` is a structural label, not a risk-ranked one.** Its measured risk versus `Bull` flips sign between the United States and Canada and between 2023 and 2025, so it is published as a state and mapped to `regime_fit = PARTIAL` / `status = NEUTRAL` rather than to a bearish call.
+
+**Name collision — "Pullback" means two different things here, and the two must not be blurred:**
+
+- **Market regime label** (this section): `trend_type = "Pullback"` — the *benchmark* is below its 200-day average while that average is still rising. A market-level state, fanned out to every dossier in the country.
+- **Opportunity-scanner setup type** (§8, row 3): `setup_type = "PULLBACK"` — a *per-security* entry geometry on the 50-day average (price above a rising 50-DMA, pullback 3–10 sessions, depth 1.5–3×ATR, volume contracting, RSI 40–55).
+
+Both describe "a dip inside an uptrend", but on different objects and against different reference averages. They are separate fields with separate producers.
+
 ---
 
 ## 5. AI NEWS & EVENT ENGINE
@@ -408,7 +435,7 @@ All scanners share: universe (market/exchange/cap band), filters (sector, price,
 |---|---|---|
 | 1 | **Best setups today** | Composite ≥ 75, confidence ≥ B, ≥ 1 corroborating dimension, no gate failures. Capped at 10 names/day |
 | 2 | **Breakouts** | Range high (20–60 session) reclaimed, RVOL ≥ 1.5, close in top third of day's range, ATR% in mid band |
-| 3 | **Pullbacks** | Uptrend intact (price > rising 50-DMA), pullback 3–10 sessions, depth 1.5–3×ATR, volume contracting on the pullback, RSI 40–55 |
+| 3 | **Pullbacks** | Uptrend intact (price > rising 50-DMA), pullback 3–10 sessions, depth 1.5–3×ATR, volume contracting on the pullback, RSI 40–55. Per-security entry geometry — **not** the market-regime label `trend_type = "Pullback"` in §4.4 |
 | 4 | **Momentum** | 12-1 momentum top decile, RS vs sector top quartile, 52w proximity top quintile, ATR% not extreme |
 | 5 | **Oversold reversal** | RSI < 30 or 2σ below 20-EMA, **plus** a confirmed reversal (higher low + RVOL ≥ 1.3), above long-term support |
 | 6 | **Undervalued** | Valuation percentile ≤ 25 **and** quality percentile ≥ 50 (cheap *and* decent), no value-trap flags (declining margins/rising leverage) |

@@ -38,6 +38,41 @@ def test_quant_intel_sentinel_regime_downgrade_detection():
     assert "Macro Regime Mismatch Triggered" in regime_alerts[0].headline
 
 
+@pytest.mark.parametrize("trend_type", ["Bear", "Fading", "Pullback"])
+def test_quant_intel_sentinel_downgrades_on_every_non_uptrend_state(trend_type):
+    """Step 2: the old catch-all "Volatile" bucket became two structural states.
+
+    The invalidation sentinel must keep downgrading long setups in BOTH of
+    them ("Fading" = price above a falling 200-day average, "Pullback" = price
+    below a rising one) as well as in "Bear", or the platform would silently
+    stop de-risking in half the states it used to.
+    """
+    dossier = quant_intel_engine.evaluate_ticker("NVDA")
+
+    dossier.layer_1_regime.regime_fit = "YES"
+    dossier.layer_1_regime.trend_type = trend_type
+    dossier.layer_1_regime.regime_state = "WEAK_BULL"
+
+    alerts = quant_intel_sentinel.evaluate_ticker_sentinel("NVDA", dossier)
+    regime_alerts = [a for a in alerts if a.predicate_type == "REGIME_DOWNGRADE"]
+    assert len(regime_alerts) >= 1, f"{trend_type} must trigger a regime downgrade"
+
+
+@pytest.mark.parametrize("trend_type", ["Bull", "Overextended"])
+def test_quant_intel_sentinel_does_not_downgrade_an_intact_uptrend(trend_type):
+    """An intact uptrend must not trip the regime-downgrade sentinel."""
+    dossier = quant_intel_engine.evaluate_ticker("NVDA")
+
+    dossier.layer_1_regime.regime_fit = "YES"
+    dossier.layer_1_regime.trend_type = trend_type
+    dossier.layer_1_regime.regime_state = "STRONG_BULL"
+    dossier.layer_1_regime.volatility_regime = "Medium (15–25)"
+
+    alerts = quant_intel_sentinel.evaluate_ticker_sentinel("NVDA", dossier)
+    regime_alerts = [a for a in alerts if a.predicate_type == "REGIME_DOWNGRADE"]
+    assert len(regime_alerts) == 0
+
+
 def test_quant_intel_sentinel_adverse_catalyst_detection():
     """Verify sentinel triggers ADVERSE_CATALYST alert when sentiment turns sharply negative."""
     dossier = quant_intel_engine.evaluate_ticker("AAPL")

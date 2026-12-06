@@ -423,7 +423,7 @@ class PortfolioBayesianEngine:
 
             port_ret = float(w_t @ mu_bl) * 100.0
             port_vol = math.sqrt(float(w_t @ sigma_bl @ w_t)) * 100.0
-            rf_rate = 4.0  # 4% risk-free rate
+            rf_rate = 4.0  # 4% cash-equivalent rate, used for the excess return
             sharpe = (port_ret - rf_rate) / port_vol if port_vol > 0 else 0.0
             active_share = 0.5 * float(np.sum(np.abs(w_t - w_prior))) * 100.0
 
