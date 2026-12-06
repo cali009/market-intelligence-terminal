@@ -94,28 +94,49 @@ class SovereignYieldEngine:
 
     def __init__(self) -> None:
         self._boc = BankOfCanadaValetAdapter()
+        # Populated by sync(): {jurisdiction: "why the fetch failed"}. A non-empty
+        # value means that jurisdiction's curve is being carried forward from
+        # what was already stored, not refreshed today.
+        self.last_failures: Dict[str, str] = {}
         db.execute_write(_CREATE_SQL)
 
     # ------------------------------------------------------------------
     # Fetch
     # ------------------------------------------------------------------
     def fetch_us(self, years: Optional[List[int]] = None) -> List[Dict[str, Any]]:
-        """Observed US par yields from Treasury.gov, oldest first."""
+        """
+        Observed US par yields from Treasury.gov, oldest first.
+
+        A failure on one year does not abort the fetch. The first version of
+        this called `raise_for_status()` on every year and the pipeline died
+        on 2026-12-03 when Treasury.gov returned 404 for one file -- which
+        killed the run before the forward-paper log was committed, so a
+        transient vendor error cost a day of the only gate that time can fix.
+        Years are now tried newest first, a bad year is skipped, and only a
+        total failure raises.
+        """
         if years is None:
             this_year = datetime.now(timezone.utc).year
-            years = [this_year - 1, this_year]
+            years = [this_year, this_year - 1]
 
         out: List[Dict[str, Any]] = []
+        failures: List[str] = []
         for year in years:
-            resp = requests.get(
-                TREASURY_XML,
-                headers=REQUEST_HEADERS,
-                params={"data": "daily_treasury_yield_curve", "field_tdr_date_value": year},
-                timeout=30,
-            )
-            resp.raise_for_status()
-            root = ET.fromstring(resp.content)
-            for entry in root.findall(f"{_ATOM}entry"):
+            try:
+                resp = requests.get(
+                    TREASURY_XML,
+                    headers=REQUEST_HEADERS,
+                    params={"data": "daily_treasury_yield_curve", "field_tdr_date_value": year},
+                    timeout=30,
+                )
+                resp.raise_for_status()
+                root = ET.fromstring(resp.content)
+                entries = root.findall(f"{_ATOM}entry")
+            except Exception as exc:  # network, HTTP status, or malformed XML
+                failures.append(f"{year}: {type(exc).__name__} {exc}")
+                continue
+
+            for entry in entries:
                 fields: Dict[str, str] = {}
                 for node in entry.iter():
                     tag = node.tag.split("}")[-1]
@@ -138,6 +159,11 @@ class SovereignYieldEngine:
                             "source": "treasury.gov",
                         }
                     )
+        if not out:
+            raise RuntimeError(
+                "Treasury.gov returned no usable yield data for any of %s: %s"
+                % (years, "; ".join(failures) or "no failures recorded")
+            )
         out.sort(key=lambda r: r["trading_date"])
         return out
 
@@ -165,31 +191,52 @@ class SovereignYieldEngine:
     # Persist
     # ------------------------------------------------------------------
     def sync(self) -> Dict[str, int]:
-        """Fetch and upsert both curves. Returns rows written per jurisdiction."""
-        rows = self.fetch_us() + self.fetch_ca()
+        """
+        Fetch and upsert both curves. Returns rows written per jurisdiction.
+
+        A source that fails does not abort the sync. The stored rows are the
+        fallback: the rate input keeps working off the last observed pair, and
+        the observation date published alongside it says how old it is. Only a
+        failure that leaves nothing stored at all is fatal, because then there
+        is genuinely no rate input and the regime layer must not pretend
+        otherwise.
+        """
         now = datetime.now(timezone.utc).isoformat()
         counts = {"US": 0, "CA": 0}
-        for r in rows:
-            db.execute_write(
-                """
-                INSERT INTO sovereign_yield_daily
-                    (jurisdiction, trading_date, tenor, yield_pct, source, knowledge_at)
-                VALUES (?, ?, ?, ?, ?, ?)
-                ON CONFLICT(jurisdiction, trading_date, tenor)
-                DO UPDATE SET yield_pct = excluded.yield_pct,
-                              source = excluded.source,
-                              knowledge_at = excluded.knowledge_at;
-                """,
-                (
-                    r["jurisdiction"],
-                    r["trading_date"],
-                    r["tenor"],
-                    r["yield_pct"],
-                    r["source"],
-                    now,
-                ),
+        failures: Dict[str, str] = {}
+        for jurisdiction, fetcher in (("US", self.fetch_us), ("CA", self.fetch_ca)):
+            try:
+                rows = fetcher()
+            except Exception as exc:
+                failures[jurisdiction] = f"{type(exc).__name__}: {exc}"
+                continue
+            for r in rows:
+                db.execute_write(
+                    """
+                    INSERT INTO sovereign_yield_daily
+                        (jurisdiction, trading_date, tenor, yield_pct, source, knowledge_at)
+                    VALUES (?, ?, ?, ?, ?, ?)
+                    ON CONFLICT(jurisdiction, trading_date, tenor)
+                    DO UPDATE SET yield_pct = excluded.yield_pct,
+                                  source = excluded.source,
+                                  knowledge_at = excluded.knowledge_at;
+                    """,
+                    (
+                        r["jurisdiction"],
+                        r["trading_date"],
+                        r["tenor"],
+                        r["yield_pct"],
+                        r["source"],
+                        now,
+                    ),
+                )
+                counts[r["jurisdiction"]] += 1
+        self.last_failures = failures
+        if failures and not any(counts.values()):
+            raise RuntimeError(
+                "Every sovereign yield source failed and nothing is stored: %s"
+                % "; ".join(f"{k}: {v}" for k, v in failures.items())
             )
-            counts[r["jurisdiction"]] += 1
         return counts
 
     # ------------------------------------------------------------------

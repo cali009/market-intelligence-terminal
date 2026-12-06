@@ -60,6 +60,8 @@ def run_pipeline():
     print("\n>>> STEP 2.6: Ingesting Sovereign Benchmark Yields (2Y/10Y)...")
     from src.data.sovereign_yields import sovereign_yield_engine
     yield_counts = sovereign_yield_engine.sync()
+    for jur, why in (getattr(sovereign_yield_engine, "last_failures", {}) or {}).items():
+        print(f"    WARNING: {jur} yield source failed ({why}); carrying forward the last stored pair.")
     for jur in ("US", "CA"):
         rec = sovereign_yield_engine.latest_spread(jur)
         if rec:
