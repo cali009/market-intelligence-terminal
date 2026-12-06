@@ -1108,7 +1108,7 @@
                             <button class="filter-btn" id="btnQiPort25000" onclick="setQuantIntelPortfolio(25000)">C$25K</button>
                             <button class="filter-btn" id="btnQiPort1M" onclick="setQuantIntelPortfolio(1000000)">$1M</button>
                         </div>
-                        <span style="font-size: 11px; color: var(--accent-cyan); font-weight: 700;" id="qiRiskBudgetBadge">Risk Budget: $1,000 (1%)</span>
+                        <span style="font-size: 11px; color: var(--accent-cyan); font-weight: 700;" id="qiRiskBudgetBadge">Risk Budget: &mdash;</span>
                     </div>
                 </div>
             </div>
@@ -1600,9 +1600,9 @@
                         <p style="font-size: 12px; color: var(--text-muted);">Event-driven historical simulation · Next-day open fills (zero look-ahead) · 20 bps round-trip transaction costs · Bank of Canada FX normalization</p>
                     </div>
                     <div style="display: flex; gap: 8px;">
-                        <span class="exchange-tag" style="background: rgba(16, 185, 129, 0.15); color: var(--accent-green); border: 1px solid rgba(16, 185, 129, 0.3);">Train: 60%</span>
-                        <span class="exchange-tag" style="background: rgba(139, 92, 246, 0.15); color: var(--accent-purple); border: 1px solid rgba(139, 92, 246, 0.3);">Validation: 20%</span>
-                        <span class="exchange-tag" style="background: rgba(6, 182, 212, 0.15); color: var(--accent-cyan); border: 1px solid rgba(6, 182, 212, 0.3);">Test: 20% Out-of-Sample</span>
+                        <span class="exchange-tag" id="splitTrainBadge" style="background: rgba(16, 185, 129, 0.15); color: var(--accent-green); border: 1px solid rgba(16, 185, 129, 0.3);">Train</span>
+                        <span class="exchange-tag" id="splitValBadge" style="background: rgba(139, 92, 246, 0.15); color: var(--accent-purple); border: 1px solid rgba(139, 92, 246, 0.3);">Validation</span>
+                        <span class="exchange-tag" id="splitTestBadge" style="background: rgba(6, 182, 212, 0.15); color: var(--accent-cyan); border: 1px solid rgba(6, 182, 212, 0.3);">Test: Out-of-Sample</span>
                     </div>
                 </div>
 
@@ -1617,6 +1617,9 @@
 
             <!-- Phase 23: Meta-Label Gating A/B Comparison Banner -->
             <div id="metaLabelComparisonBanner" style="display: none; margin-bottom: 20px;"></div>
+
+            <!-- Full-Sample vs Locked Out-of-Sample Disclosure Banner -->
+            <div id="oosDisclosureBanner" style="display: none; margin-bottom: 20px;"></div>
 
             <!-- Scorecard Grid (6 Cards) -->
             <div class="backtest-grid" id="backtestMetricsGrid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 24px;">
@@ -1695,7 +1698,7 @@
                         </div>
                     </div>
                     <div id="cpcvPboBadge" style="background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); padding: 6px 14px; border-radius: 6px; font-size: 12px; font-weight: 700; color: var(--accent-green);">
-                        PBO: 40.0% · 15 Paths
+                        PBO: &mdash;
                     </div>
                 </div>
 
@@ -1718,7 +1721,7 @@
                 <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px;">
                     <div>
                         <h3 style="font-size: 14px; font-weight: 700; color: var(--text-primary); margin-bottom: 4px;">Simulated Trade Ledger & Execution Audit Trail</h3>
-                        <div style="font-size: 12px; color: var(--text-muted);" id="tradeLedgerSubhead">Every simulated execution across the 501-session backtest period</div>
+                        <div style="font-size: 12px; color: var(--text-muted);" id="tradeLedgerSubhead">Every simulated execution across the backtest period</div>
                     </div>
                     <!-- Live Metric Summary Badge -->
                     <div id="tradeSummaryBadge" style="background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.3); padding: 6px 14px; border-radius: 6px; font-size: 12px; font-weight: 600; color: var(--accent-cyan);">
@@ -5429,9 +5432,11 @@
             const symbolTrades = allTrades.filter(t => t.symbol === symbol);
 
             if (symbolTrades.length === 0) {
+                const cfg = strat.config || {};
+                const sessionWord = cfg.sessions_simulated ? `${cfg.sessions_simulated}-session` : 'backtest';
                 container.innerHTML = `
                     <div style="font-size: 12px; color: var(--text-muted); padding: 12px; background: rgba(15, 23, 42, 0.4); border-radius: 6px; border: 1px solid var(--border-color);">
-                        No triggered trade executions for <strong>${symbol}</strong> under <em>${strat.strategy_name}</em> during the 501-session backtest period.
+                        No triggered trade executions for <strong>${symbol}</strong> under <em>${strat.strategy_name}</em> during the ${sessionWord} backtest period.
                     </div>
                 `;
                 return;
@@ -6504,7 +6509,10 @@
         // Phase 22: QUANT INTEL™ Institutional Stock Intelligence Engine & Workstation
         // =========================================================================
         let quantIntelBundle = null;
-        let currentQiPortfolio = 100000;
+        // Default capital matches the button the panel ships with active (C$500).
+        // It used to be 100000, so the sizing arithmetic used C$100,000 while the
+        // highlighted control said C$500.
+        let currentQiPortfolio = 500;
         let activeQiFilter = 'ALL';
         let quantIntelLoading = false;
 
@@ -6534,22 +6542,42 @@
             }
         }
 
+        // The sizing assumption the dashboard displays. Read from the feed so the
+        // page cannot keep claiming a rate the engine no longer uses.
+        function qiPortfolioRiskPct() {
+            const sizing = (quantIntelBundle && quantIntelBundle.sizing_assumptions) || {};
+            return (sizing.portfolio_risk_pct != null) ? Number(sizing.portfolio_risk_pct) : null;
+        }
+
+        function updateQiRiskBudgetBadge() {
+            const budgetEl = document.getElementById('qiRiskBudgetBadge');
+            if (!budgetEl) return;
+            const riskPct = qiPortfolioRiskPct();
+            if (riskPct === null) {
+                budgetEl.innerText = 'Risk Budget: —';
+                return;
+            }
+            const budget = currentQiPortfolio * (riskPct / 100.0);
+            budgetEl.innerText = `Risk Budget: $${budget.toLocaleString()} (${riskPct}%)`;
+        }
+
         function setQuantIntelPortfolio(amt) {
             currentQiPortfolio = amt;
-            ['btnQiPort25k', 'btnQiPort50k', 'btnQiPort100k', 'btnQiPort250k', 'btnQiPort1M'].forEach(id => {
+            // The button ids that actually exist. The previous list named
+            // btnQiPort25k/50k/100k/250k, none of which are in the markup, so
+            // the selection highlight never moved for the four Canadian amounts
+            // and the panel showed one capital while sizing another.
+            ['btnQiPort500', 'btnQiPort2500', 'btnQiPort10000', 'btnQiPort25000', 'btnQiPort1M'].forEach(id => {
                 const btn = document.getElementById(id);
                 if (btn) btn.classList.remove('active');
             });
-            if (amt === 25000) document.getElementById('btnQiPort25k')?.classList.add('active');
-            else if (amt === 50000) document.getElementById('btnQiPort50k')?.classList.add('active');
-            else if (amt === 100000) document.getElementById('btnQiPort100k')?.classList.add('active');
-            else if (amt === 250000) document.getElementById('btnQiPort250k')?.classList.add('active');
+            if (amt === 500) document.getElementById('btnQiPort500')?.classList.add('active');
+            else if (amt === 2500) document.getElementById('btnQiPort2500')?.classList.add('active');
+            else if (amt === 10000) document.getElementById('btnQiPort10000')?.classList.add('active');
+            else if (amt === 25000) document.getElementById('btnQiPort25000')?.classList.add('active');
             else if (amt === 1000000) document.getElementById('btnQiPort1M')?.classList.add('active');
 
-            const budgetEl = document.getElementById('qiRiskBudgetBadge');
-            if (budgetEl) {
-                budgetEl.innerText = `Risk Budget: $${(amt * 0.01).toLocaleString()} (1%)`;
-            }
+            updateQiRiskBudgetBadge();
             filterQuantIntelGrid();
         }
 
@@ -6571,6 +6599,10 @@
         function renderQuantIntelView() {
             if (!quantIntelBundle || !quantIntelBundle.dossiers) return;
             const dossiers = Object.values(quantIntelBundle.dossiers);
+
+            // The badge needs the feed's sizing assumption, so refresh it now that
+            // the bundle is available.
+            updateQiRiskBudgetBadge();
 
             const countAll = dossiers.length;
             const countB = dossiers.filter(d => d.conviction_grade === 'B' || d.conviction_grade === 'A').length;
@@ -6632,7 +6664,8 @@
                 return;
             }
 
-            const riskBudget = currentQiPortfolio * 0.01;
+            const _riskPct = qiPortfolioRiskPct();
+            const riskBudget = (_riskPct !== null) ? currentQiPortfolio * (_riskPct / 100.0) : null;
 
             grid.innerHTML = filtered.map(d => {
                 const p = d.trade_plan;
@@ -6650,10 +6683,12 @@
                 // Calibrated shares for active portfolio capital
                 const stopDist = p.stop_distance_dollars;
                 let dynamicShares = 0;
-                if (grade === 'A' || grade === 'B') {
-                    dynamicShares = stopDist > 0 ? Math.floor(riskBudget / stopDist) : 0;
-                } else if (grade === 'C') {
-                    dynamicShares = stopDist > 0 ? Math.floor((riskBudget / stopDist) * 0.50) : 0;
+                if (riskBudget !== null && stopDist > 0) {
+                    if (grade === 'A' || grade === 'B') {
+                        dynamicShares = Math.floor(riskBudget / stopDist);
+                    } else if (grade === 'C') {
+                        dynamicShares = Math.floor((riskBudget / stopDist) * 0.50);
+                    }
                 }
                 const dynamicRiskDollars = (dynamicShares * stopDist).toFixed(2);
                 const dynamicPosVal = (dynamicShares * p.entry_zone_ideal).toFixed(2);
@@ -10113,8 +10148,21 @@
                     exitBadgeStyle = 'border-color: rgba(245, 158, 11, 0.4); color: var(--accent-amber); background: rgba(245, 158, 11, 0.08);';
                 }
 
+                // Trim tooltip. This used to read "Banked +1.8R partial profit on 50%
+                // shares at Target 1" on EVERY trimmed trade. Both figures were typed
+                // in: the R banked and the fraction of the position trimmed vary per
+                // trade, so the tooltip asserted a number that was usually false.
+                const totalShares = (t.shares || 0) + (t.trimmed_shares || 0);
+                const trimPct = totalShares ? ((t.trimmed_shares || 0) / totalShares * 100) : null;
+                const trimRisk = (t.initial_risk_per_share || 0) * (t.trimmed_shares || 0);
+                const trimR = trimRisk ? (t.trim_pnl_usd || 0) / trimRisk : null;
+                let trimTitle = 'Partial profit banked at Target 1';
+                if (trimR !== null && trimPct !== null) {
+                    trimTitle = `Banked ${trimR >= 0 ? '+' : ''}${trimR.toFixed(2)}R partial profit `
+                        + `on ${trimPct.toFixed(0)}% of ${totalShares} shares at Target 1`;
+                }
                 const trimTag = t.is_partially_trimmed
-                    ? `<span class="exchange-tag" style="background: rgba(16, 185, 129, 0.15); color: var(--accent-green); border: 1px solid rgba(16, 185, 129, 0.35); font-size: 9px; padding: 1px 4px; margin-left: 4px;" title="Banked +1.8R partial profit on 50% shares at Target 1">Trimmed T1</span>`
+                    ? `<span class="exchange-tag" style="background: rgba(16, 185, 129, 0.15); color: var(--accent-green); border: 1px solid rgba(16, 185, 129, 0.35); font-size: 9px; padding: 1px 4px; margin-left: 4px;" title="${trimTitle}">Trimmed T1</span>`
                     : '';
 
                 const tr = document.createElement('tr');
@@ -10251,6 +10299,41 @@
             const currentStrat = backtestBundle.strategies[selectedStrategyId];
             if (!currentStrat) return;
 
+            // Trade ledger subhead. The session count is read from the feed, never
+            // typed in. It used to say "501-session", which was true when the
+            // universe was 19 names and silently went stale when it widened to 163.
+            const ledgerSubhead = document.getElementById('tradeLedgerSubhead');
+            if (ledgerSubhead) {
+                const cfg = currentStrat.config || {};
+                const nTrades = (currentStrat.all_trades || currentStrat.trades || []).length;
+                ledgerSubhead.textContent = cfg.sessions_simulated
+                    ? `Every simulated execution across the ${cfg.sessions_simulated}-session backtest period `
+                      + `(${cfg.sessions_displayed || '—'} chart points shown, ${nTrades} trades)`
+                    : 'Every simulated execution across the backtest period';
+            }
+
+            // Split badges, read from the feed. They used to hardcode 60/20/20.
+            const splitCfg = currentStrat.config || {};
+            const pctLabel = (v) => (v == null) ? null : Math.round(v * 100) + '%';
+            const trainBadge = document.getElementById('splitTrainBadge');
+            const valBadge = document.getElementById('splitValBadge');
+            const testBadge = document.getElementById('splitTestBadge');
+            if (trainBadge) {
+                const t = pctLabel(splitCfg.split_train_pct);
+                trainBadge.textContent = t ? `Train: ${t}` : 'Train';
+            }
+            if (valBadge) {
+                const v = pctLabel(splitCfg.split_val_pct);
+                valBadge.textContent = v ? `Validation: ${v}` : 'Validation';
+            }
+            if (testBadge) {
+                const t = pctLabel(splitCfg.split_test_pct);
+                const policy = currentStrat.test_set_policy || {};
+                const mo = policy.oos_months;
+                testBadge.textContent = (t ? `Test: ${t} Out-of-Sample` : 'Test: Out-of-Sample')
+                    + (mo ? ` (${mo} mo)` : '');
+            }
+
             const m = currentStrat.metrics;
             document.getElementById('equityTitle').innerHTML = `
                 <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; width: 100%;">
@@ -10287,12 +10370,124 @@
                 }
             }
 
+            // Full-Sample vs Locked Out-of-Sample Disclosure
+            // The scorecards below are whole-run numbers. The only evidence that
+            // would survive contact with an unseen future is the locked TEST
+            // partition, so it is surfaced here rather than left for the reader
+            // to find in a table at the bottom of the tab.
+            const oosBanner = document.getElementById('oosDisclosureBanner');
+            if (oosBanner) {
+                const policy = currentStrat.test_set_policy || {};
+                const parts = m.walk_forward_partitions || {};
+                const share = policy.oos_profit_share_pct;
+                const survNote = (currentStrat.config || {}).survivorship_bias_note;
+                const hasSplit = Object.keys(parts).length > 0;
+                if (hasSplit) {
+                    const cell = (name, colour) => {
+                        const p = parts[name] || {};
+                        const pnl = p.net_pnl_usd != null ? p.net_pnl_usd : (p.net_pnl || 0);
+                        const sign = pnl >= 0 ? '+' : '-';
+                        return `
+                            <div style="background: rgba(0,0,0,0.25); padding: 8px 12px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.06);">
+                                <div style="color: ${colour}; font-size: 10px; font-weight: 800; text-transform: uppercase;">${name}</div>
+                                <div style="font-size: 14px; font-weight: 800; color: #fff; margin-top: 2px;">
+                                    ${sign}$${Math.abs(pnl).toLocaleString(undefined, {maximumFractionDigits: 0})}
+                                </div>
+                                <div style="color: var(--text-muted); font-size: 10px; margin-top: 2px;">
+                                    ${p.total_trades || 0} trades
+                                </div>
+                            </div>
+                        `;
+                    };
+                    oosBanner.style.display = 'block';
+                    oosBanner.innerHTML = `
+                        <div style="background: linear-gradient(135deg, rgba(30, 41, 59, 0.8) 0%, rgba(15, 23, 42, 0.95) 100%); border: 1px solid rgba(250, 204, 21, 0.35); border-radius: 8px; padding: 14px 18px; margin-bottom: 20px;">
+                            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; flex-wrap: wrap; gap: 8px;">
+                                <div style="display: flex; align-items: center; gap: 8px;">
+                                    <span class="score-pill" style="background: rgba(250, 204, 21, 0.2); color: #facc15; font-size: 11px; font-weight: 800; border: 1px solid rgba(250, 204, 21, 0.4);">
+                                        WHAT THE HEADLINE NUMBERS INCLUDE
+                                    </span>
+                                    <strong style="color: #fff; font-size: 13px;">Full-sample result, not an out-of-sample result</strong>
+                                </div>
+                                <span style="font-size: 11px; color: var(--text-muted);">
+                                    ${policy.oos_months || '—'} locked out-of-sample month(s) of ${policy.oos_sessions || '—'} session(s)
+                                </span>
+                            </div>
+                            <div style="font-size: 12px; color: var(--text-secondary); line-height: 1.55; margin-bottom: 10px;">
+                                The scorecards and equity curve below span the <strong>entire</strong> simulated run,
+                                including the partitions the strategies were developed on.
+                                ${policy.oos_window_return_pct !== null && policy.oos_window_return_pct !== undefined
+                                    ? `Over the locked out-of-sample window alone the portfolio returned
+                                       <strong style="color: #facc15;">${policy.oos_window_return_pct >= 0 ? '+' : ''}${policy.oos_window_return_pct}%</strong>
+                                       ${policy.oos_window_return_annualized_pct !== null && policy.oos_window_return_annualized_pct !== undefined
+                                           ? `(${policy.oos_window_return_annualized_pct >= 0 ? '+' : ''}${policy.oos_window_return_annualized_pct}% annualised)`
+                                           : ''};
+                                       the whole run returned ${policy.full_sample_return_pct >= 0 ? '+' : ''}${policy.full_sample_return_pct}%
+                                       ${policy.full_sample_return_annualized_pct !== null && policy.full_sample_return_annualized_pct !== undefined
+                                           ? `(${policy.full_sample_return_annualized_pct >= 0 ? '+' : ''}${policy.full_sample_return_annualized_pct}% annualised)`
+                                           : ''}.`
+                                    : ''}
+                                ${share !== null && share !== undefined
+                                    ? ` ${share}% of the total gain came from that window.`
+                                    : ''}
+                            </div>
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px;">
+                                ${cell('TRAIN', 'var(--accent-green)')}
+                                ${cell('VALIDATION', 'var(--accent-purple)')}
+                                ${cell('TEST', 'var(--accent-cyan)')}
+                            </div>
+                            <div style="font-size: 11px; color: var(--text-muted); line-height: 1.55; margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.06);">
+                                <strong style="color: var(--text-secondary);">Sample:</strong>
+                                ${survNote ? escapeHtml(survNote) : 'The sample this run was evaluated on is not stated in the feed.'}
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    oosBanner.style.display = 'none';
+                }
+            }
+
             // Phase 23 Meta-Label Gating A/B Performance Banner
+            // Every figure below is computed from the two strategies in the feed.
+            // This banner used to carry four typed-in numbers ("-32.1% Maximum
+            // Drawdown Reduction", "3.27% -> 2.22%", "1.97 -> 2.01", "-$571.31
+            // Fees Saved", "43.8% Full | 56.2% Throttled"). Every one of them
+            // disagreed with the published metrics: the real drawdowns were
+            // 12.4% -> 6.88%, the real Calmars 0.33 -> 0.55, the real fee
+            // difference $8,300.04, and the real sizing split 5.8% / 94.2%.
+            // The banner understated the drawdown by roughly four times while
+            // showing it as a green checkmark, next to a tab that states that
+            // no strategy passes its validation gates.
             const metaBanner = document.getElementById('metaLabelComparisonBanner');
             if (metaBanner) {
+                const baselineS = backtestBundle.strategies['PO3_LIQUIDITY_SWEEP'];
+                const gatedS = backtestBundle.strategies['PO3_META_GATED'];
                 if (selectedStrategyId === 'PO3_META_GATED' || selectedStrategyId === 'PO3_LIQUIDITY_SWEEP') {
-                    metaBanner.style.display = 'block';
-                    metaBanner.innerHTML = `
+                    if (!baselineS || !gatedS || !baselineS.metrics || !gatedS.metrics) {
+                        metaBanner.style.display = 'none';
+                    } else {
+                        const bM = baselineS.metrics, gM = gatedS.metrics;
+                        const bDD = bM.max_drawdown_pct, gDD = gM.max_drawdown_pct;
+                        const ddReduction = (bDD && gDD !== null && gDD !== undefined)
+                            ? ((gDD - bDD) / bDD * 100) : null;
+                        const bCal = bM.calmar_ratio, gCal = gM.calmar_ratio;
+                        const bFee = bM.fee_drag_total_usd || 0;
+                        const gFee = gM.fee_drag_total_usd || 0;
+                        const feeSaved = bFee - gFee;
+                        // Sizing-governance split, counted from the trade ledger.
+                        const gTrades = gatedS.all_trades || gatedS.trades || [];
+                        let full = 0, throttled = 0;
+                        for (const t of gTrades) {
+                            const a = (t.meta_gating_action || '').toUpperCase();
+                            if (a.includes('THROTTLE')) throttled++;
+                            else if (a) full++;
+                        }
+                        const sized = full + throttled;
+                        const fullPct = sized ? (full / sized * 100) : null;
+                        const thrPct = sized ? (throttled / sized * 100) : null;
+                        const num = (x, d) => (x === null || x === undefined) ? '—' : Number(x).toFixed(d === undefined ? 2 : d);
+                        metaBanner.style.display = 'block';
+                        metaBanner.innerHTML = `
                         <div style="background: linear-gradient(135deg, rgba(30, 41, 59, 0.8) 0%, rgba(15, 23, 42, 0.95) 100%); border: 1px solid rgba(59, 130, 246, 0.35); border-radius: 8px; padding: 14px 18px; margin-bottom: 20px;">
                             <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; flex-wrap: wrap; gap: 8px;">
                                 <div style="display: flex; align-items: center; gap: 8px;">
@@ -10301,36 +10496,43 @@
                                     </span>
                                     <strong style="color: #fff; font-size: 13px;">López de Prado Secondary ML Filter &amp; Sizing Governor</strong>
                                 </div>
-                                <span style="font-size: 11px; color: var(--accent-green); font-weight: 700;">✓ -32.1% Maximum Drawdown Reduction</span>
+                                <span style="font-size: 11px; color: ${ddReduction !== null && ddReduction < 0 ? 'var(--accent-green)' : 'var(--accent-red)'}; font-weight: 700;">
+                                    ${ddReduction !== null ? `Max Drawdown ${ddReduction.toFixed(1)}%` : 'Drawdown comparison unavailable'}
+                                    <span style="color: var(--text-muted); font-weight: 400;">(same-run comparison, not a validated result)</span>
+                                </span>
                             </div>
                             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; font-size: 12px; margin-top: 10px;">
                                 <div style="background: rgba(0,0,0,0.25); padding: 8px 12px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.06);">
                                     <div style="color: var(--text-muted); font-size: 10px; text-transform: uppercase;">Max Drawdown (Baseline vs Gated)</div>
                                     <div style="font-size: 14px; font-weight: 800; color: #fff; margin-top: 2px;">
-                                        <span style="color: var(--accent-red); text-decoration: line-through; opacity: 0.7;">3.27%</span> → <span style="color: var(--accent-green);">2.22%</span>
+                                        <span style="color: var(--accent-red); text-decoration: line-through; opacity: 0.7;">${num(bDD)}%</span> → <span style="color: var(--accent-green);">${num(gDD)}%</span>
                                     </div>
                                 </div>
                                 <div style="background: rgba(0,0,0,0.25); padding: 8px 12px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.06);">
                                     <div style="color: var(--text-muted); font-size: 10px; text-transform: uppercase;">Calmar Ratio Efficiency</div>
                                     <div style="font-size: 14px; font-weight: 800; color: #fff; margin-top: 2px;">
-                                        1.97 → <span style="color: var(--accent-cyan);">2.01</span>
+                                        ${num(bCal)} → <span style="color: var(--accent-cyan);">${num(gCal)}</span>
                                     </div>
                                 </div>
                                 <div style="background: rgba(0,0,0,0.25); padding: 8px 12px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.06);">
                                     <div style="color: var(--text-muted); font-size: 10px; text-transform: uppercase;">Friction Drag Reduction</div>
-                                    <div style="font-size: 14px; font-weight: 800; color: var(--accent-green); margin-top: 2px;">
-                                        -$571.31 Fees Saved
+                                    <div style="font-size: 14px; font-weight: 800; color: ${feeSaved >= 0 ? 'var(--accent-green)' : 'var(--accent-red)'}; margin-top: 2px;">
+                                        ${feeSaved >= 0 ? '' : '+'}${feeSaved < 0 ? '-' : ''}$${Math.abs(feeSaved).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})} Fees Saved
                                     </div>
                                 </div>
                                 <div style="background: rgba(0,0,0,0.25); padding: 8px 12px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.06);">
                                     <div style="color: var(--text-muted); font-size: 10px; text-transform: uppercase;">Sizing Governance Allocation</div>
                                     <div style="font-size: 13px; font-weight: 800; color: #e2e8f0; margin-top: 2px;">
-                                        43.8% Full | 56.2% Throttled
+                                        ${fullPct !== null ? `${fullPct.toFixed(1)}% Full | ${thrPct.toFixed(1)}% Throttled` : 'Not recorded'}
+                                    </div>
+                                    <div style="color: var(--text-muted); font-size: 10px; margin-top: 2px;">
+                                        ${sized ? `${full} of ${sized} trades` : 'no meta-label records'}
                                     </div>
                                 </div>
                             </div>
                         </div>
                     `;
+                    }
                 } else {
                     metaBanner.style.display = 'none';
                 }
@@ -10739,6 +10941,18 @@
                 if (!valX && d.date >= valCutoff) valX = paddingLeft + (idx / (normalizedData.length - 1)) * plotW;
             });
 
+            // Split percentages are read from the feed's config, not typed in.
+            const splitCfg = (backtestBundle
+                && backtestBundle.strategies
+                && backtestBundle.strategies[selectedStrategyId]
+                && backtestBundle.strategies[selectedStrategyId].config) || {};
+            const trainPct = (splitCfg.split_train_pct != null)
+                ? Math.round(splitCfg.split_train_pct * 100) : null;
+            const valPct = (splitCfg.split_val_pct != null)
+                ? Math.round(splitCfg.split_val_pct * 100) : null;
+            const testPct = (splitCfg.split_test_pct != null)
+                ? Math.round(splitCfg.split_test_pct * 100) : null;
+
             if (trainX) {
                 ctx.strokeStyle = 'rgba(16, 185, 129, 0.4)';
                 ctx.setLineDash([4, 4]);
@@ -10749,7 +10963,7 @@
                 ctx.setLineDash([]);
                 ctx.fillStyle = '#10b981';
                 ctx.textAlign = 'center';
-                ctx.fillText('TRAIN (60%)', trainX - 35, 20);
+                ctx.fillText(trainPct !== null ? `TRAIN (${trainPct}%)` : 'TRAIN', trainX - 35, 20);
             }
 
             if (valX) {
@@ -10762,9 +10976,9 @@
                 ctx.setLineDash([]);
                 ctx.fillStyle = '#8b5cf6';
                 ctx.textAlign = 'center';
-                ctx.fillText('VAL', (trainX + valX) / 2, 20);
+                ctx.fillText(valPct !== null ? `VAL (${valPct}%)` : 'VAL', (trainX + valX) / 2, 20);
                 ctx.fillStyle = '#06b6d4';
-                ctx.fillText('TEST (20%)', valX + 35, 20);
+                ctx.fillText(testPct !== null ? `TEST (${testPct}%)` : 'TEST', valX + 35, 20);
             }
 
             // Benchmark line

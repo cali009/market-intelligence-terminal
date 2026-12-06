@@ -1,16 +1,16 @@
 {
   "summary": {
-    "as_of_date": "2026-10-28",
-    "total_samples": 59713,
-    "train_samples": 33655,
-    "val_samples": 13418,
+    "as_of_date": "2026-11-05",
+    "total_samples": 59873,
+    "train_samples": 33814,
+    "val_samples": 13419,
     "test_samples": 12640,
-    "positive_samples": 26680,
-    "negative_samples": 33033,
-    "positive_rate_pct": 44.68,
-    "mean_holding_days": 5.1,
-    "mean_return_pct_positive": 4.47,
-    "mean_return_pct_negative": -2.88,
+    "positive_samples": 26838,
+    "negative_samples": 33035,
+    "positive_rate_pct": 44.82,
+    "mean_holding_days": 5.11,
+    "mean_return_pct_positive": 4.48,
+    "mean_return_pct_negative": -2.89,
     "feature_count": 20,
     "feature_names": [
       "mom_6m",
@@ -34,7 +34,7 @@
       "macro_regime_score",
       "yield_spread_10y_2y"
     ],
-    "generated_at": "2026-11-29T06:56:34.336094+00:00"
+    "generated_at": "2026-12-06T04:38:43.402343+00:00"
   },
   "sample_records": [
     {
@@ -110,7 +110,7 @@
         "fractal_dimension": 1.3881,
         "amihud_illiquidity": 2e-06,
         "quality_score": 84.0,
-        "valuation_score": 58.0,
+        "valuation_score": 59.0,
         "macro_regime_score": 0.0,
         "yield_spread_10y_2y": 0.45
       }
@@ -149,7 +149,7 @@
         "fractal_dimension": 1.3384,
         "amihud_illiquidity": 4e-06,
         "quality_score": 79.0,
-        "valuation_score": 29.0,
+        "valuation_score": 33.0,
         "macro_regime_score": 0.0,
         "yield_spread_10y_2y": 0.45
       }
@@ -227,7 +227,7 @@
         "fractal_dimension": 1.2993,
         "amihud_illiquidity": 5e-06,
         "quality_score": 66.0,
-        "valuation_score": 42.0,
+        "valuation_score": 38.0,
         "macro_regime_score": 0.0,
         "yield_spread_10y_2y": 0.45
       }
@@ -266,7 +266,7 @@
         "fractal_dimension": 1.3463,
         "amihud_illiquidity": 1e-05,
         "quality_score": 43.0,
-        "valuation_score": 63.0,
+        "valuation_score": 65.0,
         "macro_regime_score": 0.0,
         "yield_spread_10y_2y": 0.45
       }
@@ -461,7 +461,7 @@
         "fractal_dimension": 1.3684,
         "amihud_illiquidity": 1.2e-05,
         "quality_score": 46.0,
-        "valuation_score": 48.0,
+        "valuation_score": 47.0,
         "macro_regime_score": 0.0,
         "yield_spread_10y_2y": 0.45
       }
@@ -617,7 +617,7 @@
         "fractal_dimension": 1.2885,
         "amihud_illiquidity": 0.000115,
         "quality_score": 29.0,
-        "valuation_score": 40.0,
+        "valuation_score": 38.0,
         "macro_regime_score": 0.0,
         "yield_spread_10y_2y": 0.45
       }

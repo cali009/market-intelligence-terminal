@@ -39,7 +39,7 @@ from src.engine.cross_border_parity import cross_border_parity_engine, DUAL_LIST
 from src.engine.cpcv_engine import cpcv_engine
 from src.engine.shap_engine import shap_engine
 from src.engine.idiosyncratic_risk import idiosyncratic_risk_engine
-from src.engine.quant_intel import quant_intel_engine
+from src.engine.quant_intel import quant_intel_engine, PORTFOLIO_RISK_PCT
 from src.engine.quant_intel_memory import quant_intel_memory_ledger
 from src.engine.meta_label_dataset import meta_label_dataset_engine
 from src.engine.meta_label_classifier import meta_label_classifier
@@ -745,6 +745,12 @@ class EdgeExporter:
                     {
                         "as_of_date": as_of_date,
                         "generated_at": generated_at,
+                        # The sizing assumption the dashboard displays. Published so
+                        # the "(1%)" on the risk-budget badge is read from here
+                        # rather than typed into the page.
+                        "sizing_assumptions": {
+                            "portfolio_risk_pct": PORTFOLIO_RISK_PCT,
+                        },
                         "total_tickers": len(quant_intel_map),
                         "a_grade_count": len([d for d in quant_intel_map.values() if d and d.get("conviction_grade") == "A"]),
                         "b_grade_count": len([d for d in quant_intel_map.values() if d and d.get("conviction_grade") == "B"]),

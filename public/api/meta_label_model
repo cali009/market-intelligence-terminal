@@ -2,105 +2,105 @@
   "metrics": {
     "model_id": "ML_META_ENSEMBLE_V1",
     "model_architecture": "Ensemble (L2-Logistic Regression + Constrained Random Forest)",
-    "train_auc": 0.5758,
-    "validation_auc": 0.5242,
-    "test_auc": 0.4995,
-    "brier_score": 0.2475,
-    "total_training_samples": 33585,
+    "train_auc": 0.576,
+    "validation_auc": 0.5241,
+    "test_auc": 0.4959,
+    "brier_score": 0.2479,
+    "total_training_samples": 33744,
     "top_features": [
       {
         "feature_name": "sma200_slope",
-        "importance_weight": 0.1187,
+        "importance_weight": 0.122,
         "directional_impact": "NEGATIVE"
       },
       {
         "feature_name": "dist_sma200",
-        "importance_weight": 0.1133,
+        "importance_weight": 0.1146,
         "directional_impact": "POSITIVE"
       },
       {
         "feature_name": "prox_52w",
-        "importance_weight": 0.0975,
+        "importance_weight": 0.0973,
         "directional_impact": "NEGATIVE"
       },
       {
         "feature_name": "dist_sma50",
-        "importance_weight": 0.0952,
+        "importance_weight": 0.0967,
         "directional_impact": "NEGATIVE"
       },
       {
         "feature_name": "mom_3m",
-        "importance_weight": 0.0765,
+        "importance_weight": 0.0744,
         "directional_impact": "NEGATIVE"
       },
       {
         "feature_name": "mom_1m",
-        "importance_weight": 0.0718,
+        "importance_weight": 0.0723,
         "directional_impact": "POSITIVE"
       },
       {
         "feature_name": "atr_pct",
-        "importance_weight": 0.0706,
+        "importance_weight": 0.0702,
         "directional_impact": "POSITIVE"
       },
       {
         "feature_name": "macro_regime_score",
-        "importance_weight": 0.0687,
+        "importance_weight": 0.0655,
         "directional_impact": "NEGATIVE"
       },
       {
         "feature_name": "mom_12_1m",
-        "importance_weight": 0.061,
+        "importance_weight": 0.0615,
         "directional_impact": "POSITIVE"
       },
       {
         "feature_name": "bb_bandwidth",
-        "importance_weight": 0.0508,
+        "importance_weight": 0.0498,
         "directional_impact": "NEGATIVE"
       },
       {
         "feature_name": "mom_6m",
-        "importance_weight": 0.0454,
+        "importance_weight": 0.045,
         "directional_impact": "NEGATIVE"
       },
       {
         "feature_name": "rvol_20",
-        "importance_weight": 0.0307,
+        "importance_weight": 0.0301,
         "directional_impact": "NEGATIVE"
       },
       {
         "feature_name": "rsi_14",
-        "importance_weight": 0.0246,
+        "importance_weight": 0.0243,
         "directional_impact": "POSITIVE"
       },
       {
         "feature_name": "fractal_dimension",
-        "importance_weight": 0.024,
+        "importance_weight": 0.0235,
         "directional_impact": "NEGATIVE"
       },
       {
         "feature_name": "cmf_20",
-        "importance_weight": 0.0218,
+        "importance_weight": 0.0219,
         "directional_impact": "POSITIVE"
       },
       {
         "feature_name": "hurst_exponent",
-        "importance_weight": 0.0114,
+        "importance_weight": 0.0134,
         "directional_impact": "NEGATIVE"
       },
       {
         "feature_name": "amihud_illiquidity",
-        "importance_weight": 0.0109,
+        "importance_weight": 0.0102,
         "directional_impact": "POSITIVE"
       },
       {
         "feature_name": "quality_score",
-        "importance_weight": 0.0041,
+        "importance_weight": 0.004,
         "directional_impact": "POSITIVE"
       },
       {
         "feature_name": "valuation_score",
-        "importance_weight": 0.0033,
+        "importance_weight": 0.0031,
         "directional_impact": "NEGATIVE"
       },
       {
@@ -109,7 +109,7 @@
         "directional_impact": "POSITIVE"
       }
     ],
-    "calibrated_at": "2026-11-29T06:52:24.994677+00:00"
+    "calibrated_at": "2026-12-06T04:34:48.939564+00:00"
   },
   "disclaimers": [
     "Machine learning meta-labeling models generate statistical decision-support probabilities for risk management and trade filtering.",

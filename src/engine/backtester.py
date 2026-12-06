@@ -236,7 +236,30 @@ class BacktestEngine:
         self._meta_comp_cache = None
 
     def get_strategy_registry(self) -> Dict[str, Dict[str, Any]]:
-        return self.STRATEGY_REGISTRY
+        """
+        The strategy registry, with the universe description corrected.
+
+        The registry entries originally read "US + Canada Core Liquid
+        (Cap > $2B, ADV > $10M)". No such screen exists anywhere in this
+        engine, and it cannot exist: the `security` table has no market-cap
+        or average-daily-volume column, so there is nothing to threshold.
+        The phrase was a description of how the universe was chosen by hand,
+        published as if it were an enforced filter. It is replaced here with
+        the description that is actually true, and `universe_screen_applied`
+        records that no programmatic liquidity screen was applied.
+        """
+        registry = {}
+        for sid, entry in self.STRATEGY_REGISTRY.items():
+            e = dict(entry)
+            e["universe"] = "US + Canada Core Liquid large-cap universe"
+            e["universe_screen_applied"] = False
+            e["universe_note"] = (
+                "Descriptive, not enforced: no market-cap or average-daily-volume "
+                "filter is applied, because the security table carries neither "
+                "field. Membership is the active dual-market universe."
+            )
+            registry[sid] = e
+        return registry
 
     def run_strategy_backtest(
         self,
@@ -794,6 +817,81 @@ class BacktestEngine:
             "universe": "US + Canada Core Liquid",
         })
 
+        # --- Facts about the sample actually simulated -------------------------
+        # These were previously typed into the exported payload and went stale
+        # the moment the universe widened from 19 to 163 names. The published
+        # note said "Evaluated on 19 Liquid Cross-Sectional Large-Cap
+        # Constituents" while the run traded 100-128 distinct symbols. Every
+        # number below is measured from this run.
+        securities_with_history = len(sec_dfs)
+        symbols_traded = sorted({t.symbol for t in closed_trades})
+        sessions_simulated = len(timeline)
+        sessions_displayed = len(equity_curve[::2])
+        countries = sorted({str(t.country) for t in closed_trades if t.country})
+        oos_sessions = len([d for d in timeline if d > val_cutoff])
+        oos_months = len({d[:7] for d in timeline if d > val_cutoff})
+        # How much of the profit actually came from the locked OOS window.
+        # The headline metrics span the whole run, so this is the honest measure
+        # of what the out-of-sample result is worth.
+        #
+        # It is measured from the equity curve, not from the sum of trade P&L.
+        # The trade-P&L version divides a small OOS figure by a total that can
+        # be near zero -- PO3_META_GATED produced a share of -1784% that way,
+        # because capital sat in cash for most of the run and the denominator
+        # was a rounding error. A share of total profit is meaningless when
+        # the denominator is; the window's own return is not.
+        oos_net_pnl = sum(t.net_pnl_usd for t in closed_trades if t.partition == "TEST")
+        all_net_pnl = sum(t.net_pnl_usd for t in closed_trades)
+        initial_equity = float(self.config.initial_capital_usd)
+        equity_at_val_cutoff = None
+        for _p in equity_curve:
+            if _p["date"] <= val_cutoff:
+                equity_at_val_cutoff = _p["portfolio_equity"]
+        final_equity = equity_curve[-1]["portfolio_equity"] if equity_curve else None
+        oos_window_return_pct = (
+            (final_equity / equity_at_val_cutoff - 1.0) * 100.0
+            if (final_equity and equity_at_val_cutoff) else None
+        )
+        full_sample_return_pct = (
+            (final_equity / initial_equity - 1.0) * 100.0 if final_equity else None
+        )
+        total_gain = (final_equity - initial_equity) if final_equity else None
+        oos_gain = (final_equity - equity_at_val_cutoff) if (final_equity and equity_at_val_cutoff) else None
+        # Only quote a share when the total gain is big enough for the ratio to
+        # mean anything. Below 1% of starting capital it is noise.
+        oos_profit_share_pct = None
+        if total_gain is not None and oos_gain is not None and abs(total_gain) > 0.01 * initial_equity:
+            oos_profit_share_pct = oos_gain / total_gain * 100.0
+        # The window return and the full-run return cover different lengths of
+        # time, so they are not comparable as they stand. Annualising both is the
+        # only fair way to put them next to each other.
+        def _annualise(r_pct, months):
+            if r_pct is None or not months:
+                return None
+            return ((1.0 + r_pct / 100.0) ** (12.0 / months) - 1.0) * 100.0
+        full_months = 0
+        if len(equity_curve) >= 2:
+            _d0 = equity_curve[0]["date"]
+            _d1 = equity_curve[-1]["date"]
+            _y0, _m0, _dd0 = (int(x) for x in _d0.split("-"))
+            _y1, _m1, _dd1 = (int(x) for x in _d1.split("-"))
+            full_months = max(1, (_y1 - _y0) * 12 + (_m1 - _m0))
+        oos_window_return_annualized_pct = _annualise(oos_window_return_pct, oos_months)
+        full_sample_return_annualized_pct = _annualise(full_sample_return_pct, full_months)
+        survivorship_bias_note = (
+            "Evaluated on {securities} active US and Canadian securities with "
+            "daily price history; {traded} of them produced trades in this run "
+            "({countries}). The universe was fixed on {asof} and contains only "
+            "securities that still exist, so these results carry survivorship "
+            "bias: securities that were delisted before that date are absent, "
+            "and no attempt is made to include them."
+        ).format(
+            securities=securities_with_history,
+            traded=len(symbols_traded),
+            countries=" + ".join(countries) if countries else "n/a",
+            asof=timeline[-1] if timeline else "unknown",
+        )
+
         result = {
             "strategy_id": strategy_id,
             "strategy_name": reg_info["strategy_name"],
@@ -802,7 +900,14 @@ class BacktestEngine:
             "retirement_date": reg_info.get("retirement_date"),
             "retirement_reason": reg_info.get("retirement_reason"),
             "hypothesis": reg_info["hypothesis"],
-            "universe": reg_info["universe"],
+            "universe": "US + Canada Core Liquid large-cap universe",
+            "universe_declared": reg_info["universe"],
+            "universe_screen_applied": False,
+            "universe_note": (
+                "Descriptive, not enforced: no market-cap or average-daily-volume "
+                "filter is applied, because the security table carries neither "
+                "field. Membership is the active dual-market universe."
+            ),
             "generated_at": datetime.now(timezone.utc).isoformat(),
             "config": {
                 "initial_capital_usd": self.config.initial_capital_usd,
@@ -812,7 +917,16 @@ class BacktestEngine:
                 "max_open_positions": self.config.max_open_positions,
                 "train_cutoff": train_cutoff,
                 "val_cutoff": val_cutoff,
-                "survivorship_bias_note": "Evaluated on 19 Liquid Cross-Sectional Large-Cap Constituents",
+                "split_train_pct": self.config.split_train_pct,
+                "split_val_pct": self.config.split_val_pct,
+                "split_test_pct": round(
+                    1.0 - self.config.split_train_pct - self.config.split_val_pct, 4
+                ),
+                "sessions_simulated": sessions_simulated,
+                "sessions_displayed": sessions_displayed,
+                "securities_evaluated": securities_with_history,
+                "symbols_traded": len(symbols_traded),
+                "survivorship_bias_note": survivorship_bias_note,
             },
             "metrics": metrics,
             "equity_curve": equity_curve[::2],
@@ -821,6 +935,55 @@ class BacktestEngine:
             "trades": [t.to_dict() for t in closed_trades],
             "test_set_policy": {
                 "test_window": f"{val_cutoff} to {timeline[-1]} (Latest 20% Out-of-Sample)",
+                "oos_sessions": oos_sessions,
+                "oos_months": oos_months,
+                "oos_net_pnl_usd": round(oos_net_pnl, 2),
+                "all_net_pnl_usd": round(all_net_pnl, 2),
+                "oos_window_return_pct": (
+                    round(oos_window_return_pct, 2) if oos_window_return_pct is not None else None
+                ),
+                # The equity figures the window return is derived from, published
+                # so the number can be recomputed by a reader instead of trusted.
+                "initial_equity": round(initial_equity, 2),
+                "equity_at_val_cutoff": (
+                    round(equity_at_val_cutoff, 2) if equity_at_val_cutoff is not None else None
+                ),
+                "final_equity": round(final_equity, 2) if final_equity is not None else None,
+                "full_sample_return_pct": (
+                    round(full_sample_return_pct, 2) if full_sample_return_pct is not None else None
+                ),
+                "oos_profit_share_pct": (
+                    round(oos_profit_share_pct, 1) if oos_profit_share_pct is not None else None
+                ),
+                "oos_window_return_annualized_pct": (
+                    round(oos_window_return_annualized_pct, 2)
+                    if oos_window_return_annualized_pct is not None else None
+                ),
+                "full_sample_return_annualized_pct": (
+                    round(full_sample_return_annualized_pct, 2)
+                    if full_sample_return_annualized_pct is not None else None
+                ),
+                "oos_window_note": (
+                    "The out-of-sample window is {m} months ({s} of {t} simulated sessions). "
+                    "Over that window alone the portfolio returned {wr}. The headline "
+                    "metrics span the whole run, which returned {fr}.{share}"
+                ).format(
+                    m=oos_months,
+                    s=oos_sessions,
+                    t=sessions_simulated,
+                    wr=(
+                        "{:+.2f}%".format(oos_window_return_pct)
+                        if oos_window_return_pct is not None else "an unrecorded amount"
+                    ),
+                    fr=(
+                        "{:+.2f}%".format(full_sample_return_pct)
+                        if full_sample_return_pct is not None else "an unrecorded amount"
+                    ),
+                    share=(
+                        " {:+.1f}% of the total gain came from it.".format(oos_profit_share_pct)
+                        if oos_profit_share_pct is not None else ""
+                    ),
+                ),
                 "access_status": "TOUCHED_ONCE_LOCKED",
                 "access_audit_log": [
                     {

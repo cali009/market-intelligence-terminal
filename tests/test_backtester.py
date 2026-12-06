@@ -137,3 +137,108 @@ def test_backtest_disclaimer_attached():
     assert "statutory_disclaimer" in res
     assert "HYPOTHETICAL" in res["statutory_disclaimer"].upper()
     assert "LIMITATIONS" in res["statutory_disclaimer"].upper()
+
+
+# ---------------------------------------------------------------------------
+# The published sample must describe the sample that was actually run.
+#
+# These guard two defects that shipped into the live feed. The exported
+# "survivorship_bias_note" was the literal string "Evaluated on 19 Liquid
+# Cross-Sectional Large-Cap Constituents" -- true when the universe was 19
+# names, silently false once it widened to 163, while the same runs traded
+# 100-128 distinct symbols. The registry's universe description claimed a
+# "Cap > $2B, ADV > $10M" screen that is applied nowhere and cannot be, since
+# the security table carries neither field.
+# ---------------------------------------------------------------------------
+
+
+def test_survivorship_note_reports_the_real_sample():
+    """The survivorship-bias note must describe this run, not a remembered one."""
+    res = backtest_engine.run_strategy_backtest("ADAPTIVE_DUAL_REGIME")
+    cfg = res["config"]
+    note = cfg["survivorship_bias_note"]
+
+    assert "19" not in note.split("securities")[0], (
+        f"note still cites the old 19-name universe: {note}"
+    )
+    assert str(cfg["securities_evaluated"]) in note
+    assert str(cfg["symbols_traded"]) in note
+    assert "survivorship bias" in note.lower()
+
+    # The counts must be real, not placeholders.
+    assert cfg["securities_evaluated"] >= 100
+    assert 0 < cfg["symbols_traded"] <= cfg["securities_evaluated"]
+
+    # And they must agree with the trade ledger that is published alongside.
+    traded = {t["symbol"] for t in res["all_trades"]}
+    assert len(traded) == cfg["symbols_traded"]
+
+
+def test_universe_does_not_claim_an_unenforced_screen():
+    """No published universe may claim a cap/ADV filter the engine never applies."""
+    reg = backtest_engine.get_strategy_registry()
+    for sid, entry in reg.items():
+        universe = entry["universe"]
+        assert "Cap >" not in universe, f"{sid} claims a cap screen: {universe}"
+        assert "ADV >" not in universe, f"{sid} claims an ADV screen: {universe}"
+        assert entry["universe_screen_applied"] is False
+
+    res = backtest_engine.run_strategy_backtest("ADAPTIVE_DUAL_REGIME")
+    assert "Cap >" not in res["universe"]
+    assert res["universe_screen_applied"] is False
+    assert res["universe_note"]
+
+
+def test_session_counts_and_split_are_published():
+    """The dashboard reads its session count and split from the feed, so publish them."""
+    res = backtest_engine.run_strategy_backtest("ADAPTIVE_DUAL_REGIME")
+    cfg = res["config"]
+
+    assert cfg["sessions_simulated"] > cfg["sessions_displayed"]
+    assert cfg["sessions_displayed"] == len(res["equity_curve"])
+
+    total = cfg["split_train_pct"] + cfg["split_val_pct"] + cfg["split_test_pct"]
+    assert abs(total - 1.0) < 1e-6
+
+
+def test_out_of_sample_share_is_measured():
+    """
+    The out-of-sample figures must be computed from the equity curve and be
+    recomputable by a reader.
+
+    They are deliberately NOT the ratio of out-of-sample trade P&L to total
+    trade P&L. That ratio divides by a total that can be near zero -- most of
+    the run can sit in cash -- and it produced a share of -1784% for
+    PO3_META_GATED before this was measured from the equity curve instead.
+    """
+    res = backtest_engine.run_strategy_backtest("ADAPTIVE_DUAL_REGIME")
+    policy = res["test_set_policy"]
+
+    assert policy["oos_sessions"] > 0
+    assert policy["oos_months"] > 0
+    assert policy["oos_window_note"]
+
+    initial = policy["initial_equity"]
+    at_val = policy["equity_at_val_cutoff"]
+    final = policy["final_equity"]
+    assert initial and at_val and final
+
+    # The window return must follow from the published equity figures.
+    expected_oos = (final / at_val - 1.0) * 100.0
+    assert abs(expected_oos - policy["oos_window_return_pct"]) < 0.01
+    expected_full = (final / initial - 1.0) * 100.0
+    assert abs(expected_full - policy["full_sample_return_pct"]) < 0.01
+
+    # The share, where it is well defined, must be the equity-curve share.
+    if policy["oos_profit_share_pct"] is not None:
+        expected_share = (final - at_val) / (final - initial) * 100.0
+        assert abs(expected_share - policy["oos_profit_share_pct"]) < 0.1
+        assert -200.0 <= policy["oos_profit_share_pct"] <= 200.0
+
+    # A share must not be published when the denominator is noise.
+    if abs(final - initial) <= 0.01 * initial:
+        assert policy["oos_profit_share_pct"] is None
+
+    # The annualised figures must be the same returns over a comparable period.
+    assert policy["oos_window_return_annualized_pct"] is not None
+    assert policy["full_sample_return_annualized_pct"] is not None

@@ -694,6 +694,52 @@ def check_staleness_verdict(rep: Reporter, feeds_dir: Path) -> None:
                    + "\n        ".join(evidence))
 
 
+# ---------------------------------------------------------------------------
+# 12. No statistic typed into a template literal
+# ---------------------------------------------------------------------------
+def check_no_literal_stats_in_templates(rep: Reporter, feeds_dir: Path, include_html: bool) -> None:
+    """
+    Check 1 catches decimal-literal fallbacks (`x || 0.0`). It cannot see a
+    statistic written directly into a template literal, and that is how the
+    backtest tab shipped four of them at once: a "-32.1% Maximum Drawdown
+    Reduction" badge next to a real drawdown of 12.4%, drawdowns shown as
+    "3.27% -> 2.22%" when they were 12.4% -> 6.88%, a Calmar pair off by
+    about five times, a fee saving of $571.31 against a real $8,300.04, and a
+    sizing split of "43.8% Full | 56.2% Throttled" when 5.8% of trades were
+    un-throttled. None of them matched the published metrics, and check 1
+    passed the whole time.
+
+    This scans the text of every template literal, strips interpolations and
+    style attributes, and flags any percentage or currency literal left in
+    the visible text.
+    """
+    hits: List[str] = []
+    if include_html:
+        for cand in (REPO / "web" / "index.html", REPO / "public" / "index.html"):
+            if not cand.exists():
+                continue
+            for i, line in enumerate(cand.read_text(errors="replace").split("\n"), 1):
+                stripped = line.strip()
+                if stripped.startswith("//"):
+                    continue  # commentary, not shipped logic
+                for tm in re.finditer(r"`([^`]*)`", line):
+                    seg = tm.group(1)
+                    seg = re.sub(r"\$\{[^}]*\}", " ", seg)   # drop interpolations
+                    seg = re.sub(r'style="[^"]*"', " ", seg)   # drop CSS values
+                    for sm in re.finditer(r"(?<![\w.$])\d+(?:\.\d+)?\s*%|\$\s?\d[\d,]*(?:\.\d+)?", seg):
+                        hits.append("%s:%d  %s" % (cand.name, i, stripped[:110]))
+            break
+
+    if hits:
+        rep.record(12, "No statistic typed into a template literal", FAIL,
+                   "%d hard-coded statistic(s) in rendered text:\n  %s"
+                   % (len(hits), "\n  ".join(hits[:12])))
+    else:
+        rep.record(12, "No statistic typed into a template literal", PASS,
+                   "Every percentage and currency figure rendered by the dashboard is "
+                   "computed from a feed value at render time.")
+
+
 CHECKS: List[Tuple[int, Callable[..., None], bool]] = [
     (1, check_no_hardcoded_stats, True),
     (2, check_recomputation, False),
@@ -706,9 +752,10 @@ CHECKS: List[Tuple[int, Callable[..., None], bool]] = [
     (9, check_quantlab_panel, False),
     (10, check_no_console_errors, False),
     (11, check_staleness_verdict, False),
+    (12, check_no_literal_stats_in_templates, True),
 ]
 
-PHASE_OF_CHECK = {1: 1, 2: 1, 3: 1, 4: 2, 5: 3, 6: 3, 7: 3, 8: 1, 9: 4, 10: 5, 11: 6}
+PHASE_OF_CHECK = {1: 1, 2: 1, 3: 1, 4: 2, 5: 3, 6: 3, 7: 3, 8: 1, 9: 4, 10: 5, 11: 6, 12: 7}
 
 
 def main() -> int:

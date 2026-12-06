@@ -29,6 +29,13 @@ from src.engine.news_engine import news_engine
 from src.engine.quant_intel_memory import quant_intel_memory_ledger
 from src.engine.macro_regime import macro_regime_engine
 
+# Position-sizing assumption: the share of the portfolio placed at risk on a
+# single trade. It was previously the literal 0.01 inside the sizing
+# calculation, and the dashboard repeated it as the text "(1%)". A parameter
+# that is displayed belongs to one place, so it is named here, used by the
+# sizing code, and published with the feed for the dashboard to read.
+PORTFOLIO_RISK_PCT = 1.0
+
 
 def _latest_vix_level() -> float:
     """The most recent stored ^VIX close.
@@ -982,8 +989,8 @@ class QuantIntelEngine:
         elif c_posture == "CROSS_BORDER_STRESS":
             hazard_scalar = 0.85
 
-        # Position Sizing (Risk 1% of portfolio)
-        risk_budget = portfolio_size * 0.01
+        # Position Sizing (Risk PORTFOLIO_RISK_PCT of portfolio)
+        risk_budget = portfolio_size * (PORTFOLIO_RISK_PCT / 100.0)
         base_shares = math.floor(risk_budget / stop_dist_dollars) if stop_dist_dollars > 0 else 0
 
         # C-Grade requires 50% position reduction; apply hazard scalar

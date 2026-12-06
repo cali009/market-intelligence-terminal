@@ -110,6 +110,64 @@ def build_sleeve(bundle: dict) -> Optional[dict]:
 
     val_cutoff = strategies[CONSTITUENTS[0]]["config"].get("val_cutoff")
 
+    # --- The sleeve's own sample facts, measured the same way the engine measures
+    # them. The sleeve is shown on the same tab as the eight base strategies, so it
+    # has to carry the same full-sample-vs-out-of-sample disclosure.
+    oos_dates = [d for d in common if val_cutoff and d > val_cutoff]
+    oos_sessions = len(oos_dates)
+    oos_months = len({d[:7] for d in oos_dates})
+    part_pnl = {}
+    part_trades = {}
+    part_wins = {}
+    part_r = {}
+    for t in trades:
+        p = t.get("partition") or "TRAIN"
+        part_pnl[p] = part_pnl.get(p, 0.0) + float(t.get("net_pnl_usd") or 0.0)
+        part_trades[p] = part_trades.get(p, 0) + 1
+        if float(t.get("net_pnl_usd") or 0.0) > 0:
+            part_wins[p] = part_wins.get(p, 0) + 1
+        r = t.get("r_multiple")
+        if r is not None:
+            part_r.setdefault(p, []).append(float(r))
+    oos_net = part_pnl.get("TEST", 0.0)
+    all_net = sum(part_pnl.values())
+    sleeve_symbols = sorted({t.get("symbol") for t in trades if t.get("symbol")})
+    base_cfg = strategies[CONSTITUENTS[0]]["config"]
+
+    # Measured from the sleeve's own equity curve, for the same reason the base
+    # strategies are: a share of total profit is meaningless when the total is
+    # near zero, and the window's own return is not.
+    sleeve_initial = float(initial)
+    eq_at_val = None
+    for _p in curve:
+        if val_cutoff and _p["date"] <= val_cutoff:
+            eq_at_val = _p["portfolio_equity"]
+    sleeve_final = curve[-1]["portfolio_equity"] if curve else None
+    oos_window_return = (
+        (sleeve_final / eq_at_val - 1.0) * 100.0 if (sleeve_final and eq_at_val) else None
+    )
+    full_return = (
+        (sleeve_final / sleeve_initial - 1.0) * 100.0 if sleeve_final else None
+    )
+    total_gain = (sleeve_final - sleeve_initial) if sleeve_final else None
+    oos_gain = (sleeve_final - eq_at_val) if (sleeve_final and eq_at_val) else None
+    oos_share = None
+    if total_gain is not None and oos_gain is not None and abs(total_gain) > 0.01 * sleeve_initial:
+        oos_share = oos_gain / total_gain * 100.0
+
+    def _annualise(r_pct, months):
+        if r_pct is None or not months:
+            return None
+        return ((1.0 + r_pct / 100.0) ** (12.0 / months) - 1.0) * 100.0
+
+    sleeve_full_months = 0
+    if len(curve) >= 2:
+        _y0, _m0, _ = (int(x) for x in curve[0]["date"].split("-"))
+        _y1, _m1, _ = (int(x) for x in curve[-1]["date"].split("-"))
+        sleeve_full_months = max(1, (_y1 - _y0) * 12 + (_m1 - _m0))
+    oos_annualised = _annualise(oos_window_return, oos_months)
+    full_annualised = _annualise(full_return, sleeve_full_months)
+
     return {
         "strategy_id": SLEEVE_ID,
         "strategy_name": "Three-Strategy Equal-Weight Sleeve (ADAPTIVE + PO3_META + PO3_LIQ)",
@@ -121,6 +179,9 @@ def build_sleeve(bundle: dict) -> Optional[dict]:
             "parameter to be fitted."
         ),
         "universe": strategies[CONSTITUENTS[0]].get("universe"),
+        "universe_declared": strategies[CONSTITUENTS[0]].get("universe_declared"),
+        "universe_screen_applied": strategies[CONSTITUENTS[0]].get("universe_screen_applied", False),
+        "universe_note": strategies[CONSTITUENTS[0]].get("universe_note"),
         "config": {
             "initial_capital_usd": initial,
             "commission_bps": strategies[CONSTITUENTS[0]]["config"].get("commission_bps"),
@@ -134,6 +195,52 @@ def build_sleeve(bundle: dict) -> Optional[dict]:
             "rebalancing": "NONE - one third in each, left to drift",
             "survivorship_bias_note": strategies[CONSTITUENTS[0]]["config"].get(
                 "survivorship_bias_note"),
+            "sessions_simulated": base_cfg.get("sessions_simulated"),
+            "sessions_displayed": len(curve),
+            "securities_evaluated": base_cfg.get("securities_evaluated"),
+            "symbols_traded": len(sleeve_symbols),
+            "split_train_pct": base_cfg.get("split_train_pct"),
+            "split_val_pct": base_cfg.get("split_val_pct"),
+            "split_test_pct": base_cfg.get("split_test_pct"),
+        },
+        "walk_forward_partitions": {
+            name: {
+                "total_trades": part_trades.get(name, 0),
+                "net_pnl": round(part_pnl.get(name, 0.0), 2),
+                "net_pnl_usd": round(part_pnl.get(name, 0.0), 2),
+                "win_rate_pct": (
+                    round(part_wins.get(name, 0) / part_trades[name] * 100, 1)
+                    if part_trades.get(name) else None
+                ),
+                "expectancy_r": (
+                    round(sum(part_r[name]) / len(part_r[name]), 3)
+                    if part_r.get(name) else None
+                ),
+            }
+            for name in ("TRAIN", "VALIDATION", "TEST")
+        },
+        "test_set_policy": {
+            "test_window": f"{val_cutoff} to {common[-1] if common else ''} (Latest 20% Out-of-Sample)",
+            "oos_sessions": oos_sessions,
+            "oos_months": oos_months,
+            "oos_net_pnl_usd": round(oos_net, 2),
+            "all_net_pnl_usd": round(all_net, 2),
+            "oos_window_return_pct": round(oos_window_return, 2) if oos_window_return is not None else None,
+            "full_sample_return_pct": round(full_return, 2) if full_return is not None else None,
+            "oos_profit_share_pct": round(oos_share, 1) if oos_share is not None else None,
+            "oos_window_return_annualized_pct": round(oos_annualised, 2) if oos_annualised is not None else None,
+            "full_sample_return_annualized_pct": round(full_annualised, 2) if full_annualised is not None else None,
+            "oos_window_note": (
+                "The out-of-sample window is {m} months ({s} of {t} simulated sessions). "
+                "Over that window alone the portfolio returned {wr}. The headline "
+                "metrics span the whole run, which returned {fr}.{share}"
+            ).format(
+                m=oos_months, s=oos_sessions, t=base_cfg.get("sessions_simulated") or len(common),
+                wr=("{:+.2f}%".format(oos_window_return) if oos_window_return is not None else "an unrecorded amount"),
+                fr=("{:+.2f}%".format(full_return) if full_return is not None else "an unrecorded amount"),
+                share=(" {:+.1f}% of the total gain came from it.".format(oos_share) if oos_share is not None else ""),
+            ),
+            "access_status": "TOUCHED_ONCE_LOCKED",
         },
         "selection_bias_note": (
             "The three constituents were selected AFTER observing full-period results for "
