@@ -1966,7 +1966,7 @@
                         <h3 style="font-size: 14px; font-weight: 700; color: var(--text-primary); margin-bottom: 4px;">Holdings Ledger, Betas &amp; Component Risk Attribution</h3>
                         <div style="font-size: 12px; color: var(--text-muted);">Marginal Contribution to Risk (MCR), % Risk Contribution (Σ %RC = 100%), and per-holding Exit Engine signals</div>
                     </div>
-                    <span class="exchange-tag" style="color: var(--accent-green); font-weight: 700;">Live FX: BoC Valet Synced</span>
+                    <span id="portfolioFxBadge" class="exchange-tag" style="color: var(--accent-green); font-weight: 700;">FX: BoC Valet</span>
                 </div>
                 <div style="overflow-x: auto;">
                     <table style="width: 100%; border-collapse: collapse; font-size: 12px; text-align: left;">
@@ -2016,7 +2016,7 @@
                             <h3 style="font-size: 14px; font-weight: 700; color: var(--text-primary);">Dual-Market FX &amp; Currency Exposure</h3>
                             <div style="font-size: 11px; color: var(--text-muted);">Unhedged cross-border exchange rate sensitivity (CAD vs USD)</div>
                         </div>
-                        <span id="portfolioFxRateBadge" class="exchange-tag" style="color: var(--accent-cyan); font-weight: 700;">FX: 1.4136</span>
+                        <span id="portfolioFxRateBadge" class="exchange-tag" style="color: var(--accent-cyan); font-weight: 700;">FX: &mdash;</span>
                     </div>
                     <div id="portfolioFxContainer">
                         <!-- Populated dynamically -->
@@ -11495,7 +11495,11 @@
         function buildCustomPortfolioAnalytics(parsedHoldings) {
             if (!portfolioBundle) return;
             const ref = portfolioBundle.portfolios['PORT_CROSS_BORDER'];
-            const fxRate = (ref && ref.fx_exposure) ? ref.fx_exposure.cad_usd_rate : 1.4136;
+            // No fallback constant: if the feed carries no observed rate, the
+            // custom book is not currency-converted rather than converted at an
+            // invented rate.
+            const fxRate = (ref && ref.fx_exposure && typeof ref.fx_exposure.cad_usd_rate === 'number')
+                ? ref.fx_exposure.cad_usd_rate : null;
 
             let totalCostBase = 0;
             let totalMktBase = 0;
@@ -11522,10 +11526,14 @@
 
                 let mktValBase = mktValLocal;
                 let costValBase = costValLocal;
-                if (currentBaseCurrency === 'USD') {
+                // Without an observed rate, no cross-currency conversion is
+                // applied: the book stays in local currency rather than being
+                // converted at a rate the platform never observed.
+                const canConvert = fxRate !== null && fxRate > 0;
+                if (canConvert && currentBaseCurrency === 'USD') {
                     mktValBase = currency === 'USD' ? mktValLocal : (mktValLocal / fxRate);
                     costValBase = currency === 'USD' ? costValLocal : (costValLocal / fxRate);
-                } else {
+                } else if (canConvert) {
                     mktValBase = currency === 'USD' ? (mktValLocal * fxRate) : mktValLocal;
                     costValBase = currency === 'USD' ? (costValLocal * fxRate) : costValLocal;
                 }
@@ -11615,14 +11623,25 @@
             }
             if (!p) return;
 
-            // Recalculate currency if toggled and base is different from data's native base
+            // Recalculate currency if toggled and base is different from data's native base.
+            // There is no fallback FX rate here: the previous 1.4136 constant would
+            // silently convert a CAD book at a rate the server never observed. If
+            // the feed carries no rate, the book stays in its native currency and
+            // the badge says why.
             const currSymbol = (currentBaseCurrency === 'CAD') ? 'C$' : '$';
-            const fxRate = (p.fx_exposure && p.fx_exposure.cad_usd_rate) ? p.fx_exposure.cad_usd_rate : 1.4136;
-            const multiplier = (currentBaseCurrency === p.base_currency) ? 1.0 : (currentBaseCurrency === 'CAD' ? fxRate : (1.0 / fxRate));
+            const fxRate = (p.fx_exposure && typeof p.fx_exposure.cad_usd_rate === 'number')
+                ? p.fx_exposure.cad_usd_rate : null;
+            const canConvert = fxRate !== null && fxRate > 0;
+            const multiplier = (!canConvert || currentBaseCurrency === p.base_currency)
+                ? 1.0
+                : (currentBaseCurrency === 'CAD' ? fxRate : (1.0 / fxRate));
 
             const totalMkt = p.total_market_value_base * multiplier;
             const totalPnl = p.total_unrealized_pnl_base * multiplier;
             const cashVal = p.cash_base * multiplier;
+
+            // 0. FX provenance badge -- states the rate and the date it was observed.
+            renderPortfolioFxProvenanceBadge(p, canConvert);
 
             // 1. Summary KPI Cards
             renderPortfolioSummaryCards(p, currSymbol, totalMkt, totalPnl, cashVal);
@@ -11643,13 +11662,38 @@
             renderPortfolioStressReplays(p);
         }
 
+        function renderPortfolioFxProvenanceBadge(p, canConvert) {
+            const badge = document.getElementById('portfolioFxBadge');
+            if (!badge) return;
+            const fx = p.fx_exposure || {};
+            const obsDate = fx.cad_usd_rate_observation_date || null;
+            const ageDays = (typeof fx.cad_usd_rate_age_days === 'number') ? fx.cad_usd_rate_age_days : null;
+
+            if (!canConvert) {
+                badge.textContent = 'FX rate unavailable';
+                badge.style.color = 'var(--accent-amber)';
+                badge.title = 'No Bank of Canada CAD/USD observation is published with this book, so no currency conversion was applied.';
+                return;
+            }
+
+            // A rate more than a week old is still the best available rate, but
+            // the badge must not imply it is current.
+            const stale = (ageDays !== null && ageDays > 7);
+            badge.textContent = `FX: ${fx.cad_usd_rate} CAD/USD \u00b7 ${obsDate || 'date unknown'}`;
+            badge.style.color = stale ? 'var(--accent-amber)' : 'var(--accent-green)';
+            badge.title = stale
+                ? `Bank of Canada Valet observation from ${obsDate} (${ageDays} days old).`
+                : `Bank of Canada Valet observation from ${obsDate || 'an unknown date'}.`;
+        }
+
         function renderPortfolioSummaryCards(p, currSymbol, totalMkt, totalPnl, cashVal) {
             const container = document.getElementById('portfolioSummaryCards');
             if (!container) return;
 
             const isPnlPos = totalPnl >= 0;
             const pnlPct = p.total_unrealized_pnl_pct || 0;
-            const fxRate = p.fx_exposure ? p.fx_exposure.cad_usd_rate : 1.4136;
+            const fxRate = (p.fx_exposure && typeof p.fx_exposure.cad_usd_rate === 'number')
+                ? p.fx_exposure.cad_usd_rate : null;
 
             container.innerHTML = `
                 <div class="metric-card" style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 8px; padding: 16px;">
@@ -11688,7 +11732,10 @@
                         ${p.effective_bets} <span style="font-size: 12px; color: var(--text-muted); font-weight: 400;">of ${(p.holdings || []).length} Holdings</span>
                     </div>
                     <div style="font-size: 11px; color: var(--text-muted);">
-                        USD/CAD: <strong style="color: var(--accent-cyan);">${fxRate}</strong>
+                        CAD per USD: <strong style="color: var(--accent-cyan);">${fxRate !== null ? fxRate : '\u2014'}</strong>
+                        ${p.fx_exposure && p.fx_exposure.cad_usd_rate_observation_date
+                            ? `<span style="color: var(--text-muted);"> (observed ${escapeHtml(p.fx_exposure.cad_usd_rate_observation_date)})</span>`
+                            : ''}
                     </div>
                 </div>
             `;
@@ -11835,6 +11882,22 @@
             const badge = document.getElementById('portfolioFxRateBadge');
             if (badge) badge.textContent = `FX: ${fx.cad_usd_rate != null ? fx.cad_usd_rate : '\u2014'}`;
 
+            // The observation date travels with the rate. A rate shown without
+            // its date cannot be audited: the reader has no way to tell a
+            // current rate from one that has been sitting in the database for
+            // weeks, which is exactly how the stale-FX defect hid itself.
+            const obsDate = fx.cad_usd_rate_observation_date || null;
+            const ageDays = (typeof fx.cad_usd_rate_age_days === 'number') ? fx.cad_usd_rate_age_days : null;
+            let fxProvenance = '';
+            if (obsDate) {
+                const stale = (ageDays !== null && ageDays > 7);
+                const colour = stale ? 'var(--accent-amber)' : 'var(--text-muted)';
+                const ageTxt = (ageDays !== null && ageDays > 0) ? ` \u00b7 ${ageDays} day${ageDays === 1 ? '' : 's'} old` : '';
+                fxProvenance = `<div style="font-size: 11px; color: ${colour}; margin-top: 2px;">Observed ${escapeHtml(obsDate)}${escapeHtml(ageTxt)} \u00b7 ${escapeHtml(fx.cad_usd_rate_source || 'BoC Valet')}</div>`;
+            } else {
+                fxProvenance = '<div style="font-size: 11px; color: var(--accent-amber); margin-top: 2px;">Observation date unavailable</div>';
+            }
+
             const container = document.getElementById('portfolioFxContainer');
             if (!container) return;
 
@@ -11855,6 +11918,11 @@
                 <div style="background: var(--bg-secondary); padding: 12px; border-radius: 6px; border: 1px solid var(--border-color); font-size: 11px; color: var(--text-secondary); line-height: 1.5; margin-bottom: 10px;">
                     <strong style="color: var(--accent-cyan);">Unhedged Currency Sensitivity:</strong><br>
                     ${escapeHtml(fx.sensitivity_analysis || 'Dual-market holdings create natural FX diversification.')}
+                    <div style="margin-top: 6px;">
+                        <strong style="color: var(--accent-cyan);">Conversion Rate:</strong>
+                        ${fx.cad_usd_rate != null ? fx.cad_usd_rate : '\u2014'} CAD per USD
+                    </div>
+                    ${fxProvenance}
                 </div>
             `;
         }

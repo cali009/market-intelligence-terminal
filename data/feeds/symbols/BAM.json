@@ -4,8 +4,8 @@
   "country": "CA",
   "currency": "CAD",
   "name": "Brookfield Asset Management",
-  "as_of_date": "2026-12-06",
-  "generated_at": "2026-12-06T19:53:44.794149+00:00",
+  "as_of_date": "2026-12-07",
+  "generated_at": "2026-12-07T21:39:14.054871+00:00",
   "latest_metrics": {
     "trading_date": "2026-12-04",
     "open": 78.94000244140625,
@@ -301,7 +301,7 @@
   },
   "fundamental_dossier": {
     "symbol": "BAM",
-    "as_of_date": "2026-12-06",
+    "as_of_date": "2026-12-07",
     "filing_date": "2026-08-10",
     "currency": "CAD",
     "fiscal_period": "Q2",
@@ -317,12 +317,12 @@
       "quality_score": 62
     },
     "valuation": {
-      "pe_ratio": 9.0,
+      "pe_ratio": 8.94,
       "pe_flag": null,
-      "ps_ratio": 20.62,
-      "pb_ratio": 2.55,
-      "fcf_yield_pct": 2.52,
-      "dividend_yield_pct": 3.72,
+      "ps_ratio": 20.47,
+      "pb_ratio": 2.53,
+      "fcf_yield_pct": 2.54,
+      "dividend_yield_pct": 3.74,
       "valuation_score": 68
     },
     "dividend_safety": {
@@ -354,7 +354,7 @@
     "amihud_illiquidity": 0.005,
     "dominant_cycle_bars": 14,
     "gjr_garch_gamma": 0.16,
-    "last_updated": "2026-12-06T19:54:52.201287+00:00"
+    "last_updated": "2026-12-07T21:40:43.044886+00:00"
   },
   "conformal_bounds": {
     "symbol": "BAM",
@@ -371,7 +371,7 @@
     "adapted_alpha": 0.095,
     "volatility_expansion_warning": false,
     "invalidation_status": "BOUNDS_INTACT",
-    "calibrated_at": "2026-12-06T19:54:52.210794+00:00"
+    "calibrated_at": "2026-12-07T21:40:43.064931+00:00"
   },
   "cross_border_parity": {
     "tsx_symbol": "BAM",
@@ -398,45 +398,53 @@
   },
   "shap_attribution": {
     "symbol": "BAM",
-    "base_value": 35.24,
-    "model_score": 57.0,
+    "base_value": 24.32,
+    "model_score": 39.1,
     "top_drivers": [
-      {
-        "feature_name": "proximity_52w",
-        "feature_label": "Proximity to 52W High",
-        "feature_value": -0.031,
-        "shap_contribution": 12.58,
-        "direction": "POSITIVE"
-      },
-      {
-        "feature_name": "fractional_d",
-        "feature_label": "Fractional Memory Order d*",
-        "feature_value": 0.5,
-        "shap_contribution": 4.3,
-        "direction": "POSITIVE"
-      },
       {
         "feature_name": "trend_sma200_ratio",
         "feature_label": "Trend vs 200DMA",
-        "feature_value": 1.15,
-        "shap_contribution": 2.69,
+        "feature_value": 1.118,
+        "shap_contribution": 7.23,
+        "direction": "POSITIVE"
+      },
+      {
+        "feature_name": "proximity_52w",
+        "feature_label": "Proximity to 52W High",
+        "feature_value": -0.043,
+        "shap_contribution": 5.11,
+        "direction": "POSITIVE"
+      },
+      {
+        "feature_name": "mtf_confluence",
+        "feature_label": "Multi-Timeframe Confluence",
+        "feature_value": 75.0,
+        "shap_contribution": 1.71,
         "direction": "POSITIVE"
       }
     ],
-    "top_detractors": [],
+    "top_detractors": [
+      {
+        "feature_name": "amihud_illiquidity",
+        "feature_label": "Amihud Price Impact",
+        "feature_value": 0.005,
+        "shap_contribution": -0.07,
+        "direction": "NEGATIVE"
+      }
+    ],
     "all_attributions": {
-      "trend_sma200_ratio": 2.69,
-      "momentum_rsi": 0.22,
-      "proximity_52w": 12.58,
-      "mtf_confluence": 0.08,
+      "trend_sma200_ratio": 7.23,
+      "momentum_rsi": 0.78,
+      "proximity_52w": 5.11,
+      "mtf_confluence": 1.71,
       "roic_pct": 0.0,
       "pe_multiple": 0.0,
       "pe_imputed": 0.0,
-      "hurst_persistence": 0.0,
-      "fractional_d": 4.3,
-      "amihud_illiquidity": 1.91,
+      "hurst_persistence": 0.06,
+      "fractional_d": 0.02,
+      "amihud_illiquidity": -0.07,
       "conformal_rr": 0.0,
-      "dual_basis_bps": -0.01
+      "dual_basis_bps": 0.0
     }
   },
   "idiosyncratic_risk": {
@@ -452,7 +460,7 @@
     "cross_border_parity_stretch": false,
     "basis_spread_bps": 1.2,
     "basis_zscore": 0.02,
-    "shap_detractor_drag_pts": 0.0,
+    "shap_detractor_drag_pts": -0.07,
     "primary_risk_driver": "Stable Quantitative Fingerprint",
     "actionable_mitigation": "All idiosyncratic bounds intact; nominal position sizing permitted under risk framework.",
     "as_of_date": "2026-09-25"
@@ -1773,8 +1781,8 @@
     "exchange": "TSX",
     "country": "CA",
     "currency": "CAD",
-    "as_of_date": "2026-12-06",
-    "generated_at": "2026-12-06T19:54:52.501243+00:00",
+    "as_of_date": "2026-12-07",
+    "generated_at": "2026-12-07T21:40:43.358932+00:00",
     "conviction_grade": "C",
     "aligned_layers_count": 5,
     "formatted_card": "TICKER: BAM\nREGIME: WEAK_BULL (VIX: Medium | Risk-ON | Rates: Paused | Market Trend: Bull | 20d Adverse Hazard: 10.2%)\nPATTERN TYPE: Archetype E: Defensive Yield & Sovereign Benchmark \u2014 Earnings-Driven\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nSIGNAL SUMMARY:\n  Technical:    BULLISH \u2014 Stacked MAs (Bullish Stack), RSI 61.7 equilibrium, price structure holding above key support.\n  Fundamental:  8.0/10 \u2014 ROIC 13.8%, Debt/Equity 0.00, operating margin 111.9%; robust institutional quality balance sheet.\n  Sentiment:    +0.50 (BULLISH) \u2014 BAM SEC Form 8-K Filing \u2014 Other Events of Substantial Importance\n  Historical:   58.2% Win Rate (10 sample size, E[R]: +0.48R)\n  Regime fit:   YES\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nTRADE PLAN:\n  Entry zone:     $76.75 \u2013 $77.90\n  Entry trigger:  Price holds structural pivot ($76.75) followed by volume-backed expansion above $76.75.\n  Stop loss:      $73.58 (4.1% below entry)\n  Target 1 (T1):  $80.81 | Est. 6 days | Take 40% (Stop to BE)\n  Target 2 (T2):  $84.67 | Est. 24 days | Take 40%\n  Target 3 (T3):  $90.06 | Est. 45 days | Runner 20%\n  Risk/Reward:    1 : 2.35\n  Position size:  157 shares on $100,000 portfolio risking 1% ($497.69)\n  Execution:      not measurable \u2014 this platform holds end-of-day prices only, with no order book, quote feed or fill record\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nCONVICTION GRADE: C-Grade\nTRADE THESIS: BAM exhibits high structural confluence with Earnings-Driven aligning above ascending moving averages. In the current WEAK_BULL macro context (20d adverse hazard: 10.2%), measured support at $76.75 offers asymmetric risk/reward into upper channel resistance.\nINVALIDATION: A daily closing price below $73.58 or two consecutive closes back below $76.75 immediately invalidates the trade.",
@@ -1840,9 +1848,9 @@
       "operating_margin": 111.94,
       "margin_trend_bps": 5274.8,
       "debt_to_equity": 0.0,
-      "pe_ratio": 9.0,
+      "pe_ratio": 8.94,
       "pe_flag": null,
-      "fcf_yield_pct": 2.52,
+      "fcf_yield_pct": 2.54,
       "technical_gate_required": false
     },
     "layer_5_sentiment": {
@@ -1907,7 +1915,7 @@
       "action": "GATED_EXCLUDE",
       "size_multiplier": 0.0,
       "primary_driver": "prox_52w (-0.03, impact -)",
-      "calibrated_at": "2026-12-06T19:54:52.771796+00:00"
+      "calibrated_at": "2026-12-07T21:40:43.726130+00:00"
     }
   },
   "disclaimers": {

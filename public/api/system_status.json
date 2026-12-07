@@ -1,35 +1,35 @@
 {
-  "generated_at": "2026-12-06T19:56:35.337288+00:00",
-  "last_pipeline_run": "2026-12-06T19:56:34.895485+00:00",
+  "generated_at": "2026-12-07T21:43:03.351587+00:00",
+  "last_pipeline_run": "2026-12-07T21:43:02.863438+00:00",
   "last_pipeline_run_note": "Most recent generated_at across the written feed files.",
   "data": {
     "bars": 203894,
     "symbols": 163,
     "first_date": "2021-11-26",
     "last_date": "2026-12-04",
-    "age_hours": 67.9,
-    "age_label": "CLOSED_MARKET",
-    "age_reason": "No session since the 2026-12-04 close -- the market is shut for the weekend. This is the most recent close that exists.",
-    "market_closed": true,
+    "age_hours": 93.7,
+    "age_label": "STALE",
+    "age_reason": "1 weekday(s) have passed since the newest bar and lie beyond the end of the ingested history (2026-12-07). None of them is a holiday under the exchange's published holiday rule, so either the exchange closed ad hoc -- which no rule can predict -- or a close was missed. Which cannot be established from the data held, so this is reported as unverified rather than excused as a closed market.",
+    "market_closed": false,
     "holiday_modelled": true,
     "market_detail": {
       "us": {
-        "badge": "CLOSED_MARKET",
-        "state": "CLOSED_WEEKEND",
+        "badge": "UNVERIFIED_GAP",
+        "state": "AFTER_HOURS",
         "holiday": null,
-        "local_time": "2026-12-06 14:56 EST",
+        "local_time": "2026-12-07 16:43 EST",
         "sessions_completed_since_last_bar": 0,
-        "weekdays_unverified": 0,
-        "reason": "No session since the 2026-12-04 close -- the market is shut for the weekend. This is the most recent close that exists."
+        "weekdays_unverified": 1,
+        "reason": "1 weekday(s) have passed since the newest bar and lie beyond the end of the ingested history (2026-12-07). None of them is a holiday under the exchange's published holiday rule, so either the exchange closed ad hoc -- which no rule can predict -- or a close was missed. Which cannot be established from the data held, so this is reported as unverified rather than excused as a closed market."
       },
       "ca": {
-        "badge": "CLOSED_MARKET",
-        "state": "CLOSED_WEEKEND",
+        "badge": "UNVERIFIED_GAP",
+        "state": "AFTER_HOURS",
         "holiday": null,
-        "local_time": "2026-12-06 14:56 EST",
+        "local_time": "2026-12-07 16:43 EST",
         "sessions_completed_since_last_bar": 0,
-        "weekdays_unverified": 0,
-        "reason": "No session since the 2026-12-04 close -- the market is shut for the weekend. This is the most recent close that exists."
+        "weekdays_unverified": 1,
+        "reason": "1 weekday(s) have passed since the newest bar and lie beyond the end of the ingested history (2026-12-07). None of them is a holiday under the exchange's published holiday rule, so either the exchange closed ad hoc -- which no rule can predict -- or a close was missed. Which cannot be established from the data held, so this is reported as unverified rather than excused as a closed market."
       }
     },
     "survivorship_biased": true,

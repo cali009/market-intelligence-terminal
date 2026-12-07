@@ -4,8 +4,8 @@
   "country": "US",
   "currency": "USD",
   "name": "Microsoft Corporation",
-  "as_of_date": "2026-12-06",
-  "generated_at": "2026-12-06T19:53:44.794149+00:00",
+  "as_of_date": "2026-12-07",
+  "generated_at": "2026-12-07T21:39:14.054871+00:00",
   "latest_metrics": {
     "trading_date": "2026-12-04",
     "open": 457.95001220703125,
@@ -306,7 +306,7 @@
   },
   "fundamental_dossier": {
     "symbol": "MSFT",
-    "as_of_date": "2026-12-06",
+    "as_of_date": "2026-12-07",
     "filing_date": "2026-07-29",
     "currency": "USD",
     "fiscal_period": "FY",
@@ -356,7 +356,7 @@
     "amihud_illiquidity": 0.001,
     "dominant_cycle_bars": 14,
     "gjr_garch_gamma": 0.08,
-    "last_updated": "2026-12-06T19:54:44.679189+00:00"
+    "last_updated": "2026-12-07T21:40:33.366452+00:00"
   },
   "conformal_bounds": {
     "symbol": "MSFT",
@@ -373,65 +373,65 @@
     "adapted_alpha": 0.095,
     "volatility_expansion_warning": false,
     "invalidation_status": "BOUNDS_INTACT",
-    "calibrated_at": "2026-12-06T19:54:44.688932+00:00"
+    "calibrated_at": "2026-12-07T21:40:33.381687+00:00"
   },
   "cross_border_parity": null,
   "shap_attribution": {
     "symbol": "MSFT",
-    "base_value": 35.24,
-    "model_score": 31.0,
+    "base_value": 24.32,
+    "model_score": 28.1,
     "top_drivers": [
       {
         "feature_name": "trend_sma200_ratio",
         "feature_label": "Trend vs 200DMA",
-        "feature_value": 1.006,
-        "shap_contribution": 4.98,
+        "feature_value": 1.101,
+        "shap_contribution": 7.27,
         "direction": "POSITIVE"
       },
       {
-        "feature_name": "conformal_rr",
-        "feature_label": "Certified Conformal R:R",
-        "feature_value": 0.86,
-        "shap_contribution": 0.14,
+        "feature_name": "proximity_52w",
+        "feature_label": "Proximity to 52W High",
+        "feature_value": -0.124,
+        "shap_contribution": 0.17,
         "direction": "POSITIVE"
       }
     ],
     "top_detractors": [
       {
-        "feature_name": "proximity_52w",
-        "feature_label": "Proximity to 52W High",
-        "feature_value": -0.195,
-        "shap_contribution": -5.75,
-        "direction": "NEGATIVE"
-      },
-      {
         "feature_name": "momentum_rsi",
         "feature_label": "14-Day RSI Momentum",
-        "feature_value": 27.1,
-        "shap_contribution": -1.96,
+        "feature_value": 38.7,
+        "shap_contribution": -1.95,
         "direction": "NEGATIVE"
       },
       {
-        "feature_name": "fractional_d",
-        "feature_label": "Fractional Memory Order d*",
-        "feature_value": 0.4,
-        "shap_contribution": -1.19,
+        "feature_name": "mtf_confluence",
+        "feature_label": "Multi-Timeframe Confluence",
+        "feature_value": 30.0,
+        "shap_contribution": -1.64,
+        "direction": "NEGATIVE"
+      },
+      {
+        "feature_name": "hurst_persistence",
+        "feature_label": "Lo HAC Hurst Exponent",
+        "feature_value": 0.401,
+        "shap_contribution": -0.1,
         "direction": "NEGATIVE"
       }
     ],
     "all_attributions": {
-      "trend_sma200_ratio": 4.98,
-      "momentum_rsi": -1.96,
-      "proximity_52w": -5.75,
-      "mtf_confluence": -0.45,
+      "trend_sma200_ratio": 7.27,
+      "momentum_rsi": -1.95,
+      "proximity_52w": 0.17,
+      "mtf_confluence": -1.64,
       "roic_pct": 0.0,
       "pe_multiple": 0.0,
       "pe_imputed": 0.0,
-      "hurst_persistence": 0.0,
-      "fractional_d": -1.19,
-      "amihud_illiquidity": 0.0,
-      "conformal_rr": 0.14,
-      "dual_basis_bps": -0.02
+      "hurst_persistence": -0.1,
+      "fractional_d": 0.0,
+      "amihud_illiquidity": 0.03,
+      "conformal_rr": -0.01,
+      "dual_basis_bps": 0.0
     }
   },
   "idiosyncratic_risk": {
@@ -447,7 +447,7 @@
     "cross_border_parity_stretch": false,
     "basis_spread_bps": null,
     "basis_zscore": null,
-    "shap_detractor_drag_pts": -8.9,
+    "shap_detractor_drag_pts": -3.69,
     "primary_risk_driver": "Hurst Memory Flip (H=0.401)",
     "actionable_mitigation": "Idiosyncratic memory flip or volatility expansion active; 50% exposure haircut recommended by systematic risk budget.",
     "as_of_date": "2026-09-25"
@@ -1577,8 +1577,8 @@
     "exchange": "NASDAQ",
     "country": "US",
     "currency": "USD",
-    "as_of_date": "2026-12-06",
-    "generated_at": "2026-12-06T19:54:44.701946+00:00",
+    "as_of_date": "2026-12-07",
+    "generated_at": "2026-12-07T21:40:33.401977+00:00",
     "conviction_grade": "C",
     "aligned_layers_count": 3,
     "formatted_card": "TICKER: MSFT\nREGIME: CONSOLIDATION (VIX: Medium | Risk-OFF | Rates: Paused | Market Trend: Pullback | 20d Adverse Hazard: 15.4%)\nPATTERN TYPE: Archetype A: Mega-Cap Tech (Gamma-Momentum) \u2014 Momentum (Pullback Continuation)\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nSIGNAL SUMMARY:\n  Technical:    BEARISH \u2014 Breakdown below moving average cluster; negative CMF (-0.27) and deteriorating price structure.\n  Fundamental:  10.0/10 \u2014 ROIC 28.2%, Debt/Equity 0.07, operating margin 46.8%; robust institutional quality balance sheet.\n  Sentiment:    +0.30 (BULLISH) \u2014 MSFT SEC Form 8-K Filing \u2014 Regulation FD Disclosure (Investor Presentation / Update)\n  Historical:   55.4% Win Rate (10 sample size, E[R]: +0.44R)\n  Regime fit:   PARTIAL\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nTRADE PLAN:\n  Entry zone:     $454.02 \u2013 $460.83\n  Entry trigger:  Price stabilizes above support zone ($405.99) with 15m candle close above $454.02 and volume > 1.2x 20d average.\n  Stop loss:      $401.90 (11.5% below entry)\n  Target 1 (T1):  $516.56 | Est. 6 days | Take 40% (Stop to BE)\n  Target 2 (T2):  $584.32 | Est. 24 days | Take 40%\n  Target 3 (T3):  $672.92 | Est. 45 days | Runner 20%\n  Risk/Reward:    1 : 2.32\n  Position size:  9 shares on $100,000 portfolio risking 1% ($469.08)\n  Execution:      not measurable \u2014 this platform holds end-of-day prices only, with no order book, quote feed or fill record\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nCONVICTION GRADE: C-Grade\nTRADE THESIS: MSFT exhibits high structural confluence with Momentum (Pullback Continuation) aligning above ascending moving averages. In the current CONSOLIDATION macro context (20d adverse hazard: 15.4%), measured support at $405.99 offers asymmetric risk/reward into upper channel resistance.\nINVALIDATION: A daily closing price below $401.90 or two consecutive closes back below $405.99 immediately invalidates the trade.",
@@ -1711,7 +1711,7 @@
       "action": "GATED_EXCLUDE",
       "size_multiplier": 0.0,
       "primary_driver": "mom_1m (-0.19, impact -)",
-      "calibrated_at": "2026-12-06T19:54:44.967723+00:00"
+      "calibrated_at": "2026-12-07T21:40:33.764353+00:00"
     }
   },
   "disclaimers": {

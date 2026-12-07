@@ -298,6 +298,18 @@ For dual-listed names (e.g., Shopify: `SHOP` on NYSE in USD, `SHOP.TO` on TSX in
 4. Relative Volume (RVOL) is venue-specific (Canadian bank holiday does not suppress US RVOL).
 5. Fundamentals are canonicalized to the issuer's reporting currency (Shopify reports in USD), and converted dynamically for Canadian portfolio displays using Bank of Canada daily `FXUSDCAD` rates.
 
+> **FX persistence (fixed).** `macro_observation` is written by
+> `BankOfCanadaValetAdapter.sync()`, called from the daily pipeline's Step 1.
+> Before this, Step 1 fetched the observations and discarded them, so the table
+> froze and every consumer — the portfolio engine's CAD/USD conversion,
+> cross-border parity, fundamentals, the news engine, the backtester and the
+> macro-regime engine — read a rate that was 73 days old while the Portfolio
+> Intelligence tab advertised "Live FX: BoC Valet Synced". The portfolio engine
+> also carried a hard-coded `1.4136` fallback that published an invented rate
+> whenever the table could not be read; that constant is gone and the engine now
+> fails closed. Published rates always travel with the date they were observed.
+> See `docs/fx_staleness_fix.md`.
+
 ### 2.4 Multi-market expansion design (add LSE/ASX later without rework)
 1. `country`, `primary_venue`, `currency`, `calendar_id` are first-class on `security`.
 2. Canonical fundamental concepts map onto a per-market taxonomy adapter (US-GAAP/IFRS, Canadian IFRS with different line items).

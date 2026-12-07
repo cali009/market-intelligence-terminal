@@ -18,35 +18,21 @@ from src.data.sec_edgar import SecEdgarAdapter
 def sync_macro():
     print("Syncing Bank of Canada Valet macro observations...")
     boc = BankOfCanadaValetAdapter()
-    series_list = ["FXUSDCAD", "BD.CDN.10YR.DQ.YLD", "BD.CDN.2YR.DQ.YLD"]
-    obs_list = boc.fetch_observations(series_list, recent=10)
-
-    conn = db.get_connection()
-    try:
-        cur = conn.cursor()
-        query = """
-            INSERT INTO macro_observation (series_id, observation_date, knowledge_at, value, source, provenance_metadata)
-            VALUES (?, ?, ?, ?, ?, ?)
-            ON CONFLICT(series_id, observation_date) DO UPDATE SET
-                value=excluded.value,
-                knowledge_at=excluded.knowledge_at
-        """
-        data_tuples = [
-            (
-                o.series_id,
-                o.observation_date.isoformat(),
-                o.knowledge_at.isoformat(),
-                o.value,
-                o.source,
-                str(o.provenance_metadata),
-            )
-            for o in obs_list
-        ]
-        cur.executemany(query, data_tuples)
-        conn.commit()
-        print(f"  Successfully synced {len(data_tuples)} Bank of Canada macro observations.")
-    finally:
-        conn.close()
+    # The adapter owns the persistence now, so the INSERT lives in exactly one
+    # place. The previous local copy stored provenance_metadata as str(dict),
+    # which is a Python repr rather than JSON despite the column being
+    # documented as a JSON string.
+    result = boc.sync(recent=30)
+    print(
+        f"  Successfully synced {result['written']} Bank of Canada macro "
+        f"observations (through {result['latest_date']})."
+    )
+    if result.get("vendor_error"):
+        print(
+            f"  WARNING: Bank of Canada Valet was unreachable "
+            f"({result['vendor_error']}); the stored observations through "
+            f"{result['latest_date']} remain in use."
+        )
 
 
 def sync_fundamentals():

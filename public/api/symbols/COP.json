@@ -4,8 +4,8 @@
   "country": "US",
   "currency": "USD",
   "name": "ConocoPhillips",
-  "as_of_date": "2026-12-06",
-  "generated_at": "2026-12-06T19:53:44.794149+00:00",
+  "as_of_date": "2026-12-07",
+  "generated_at": "2026-12-07T21:39:14.054871+00:00",
   "latest_metrics": {
     "trading_date": "2026-12-04",
     "open": 138.00999450683594,
@@ -304,8 +304,8 @@
   },
   "fundamental_dossier": {
     "symbol": "COP",
-    "as_of_date": "2026-12-06",
-    "filing_date": "2026-12-06",
+    "as_of_date": "2026-12-07",
+    "filing_date": "2026-12-07",
     "currency": "USD",
     "fiscal_period": "FY",
     "fiscal_year": 2025,
@@ -364,7 +364,7 @@
     "amihud_illiquidity": 0.001,
     "dominant_cycle_bars": 14,
     "gjr_garch_gamma": 0.08,
-    "last_updated": "2026-12-06T19:55:02.135279+00:00"
+    "last_updated": "2026-12-07T21:40:56.428414+00:00"
   },
   "conformal_bounds": {
     "symbol": "COP",
@@ -381,42 +381,35 @@
     "adapted_alpha": 0.21,
     "volatility_expansion_warning": false,
     "invalidation_status": "BOUNDS_INTACT",
-    "calibrated_at": "2026-12-06T19:55:02.145271+00:00"
+    "calibrated_at": "2026-12-07T21:40:56.443891+00:00"
   },
   "cross_border_parity": null,
   "shap_attribution": {
     "symbol": "COP",
-    "base_value": 35.24,
-    "model_score": 38.0,
+    "base_value": 24.32,
+    "model_score": 28.7,
     "top_drivers": [
       {
         "feature_name": "trend_sma200_ratio",
         "feature_label": "Trend vs 200DMA",
-        "feature_value": 1.096,
-        "shap_contribution": 3.37,
+        "feature_value": 1.084,
+        "shap_contribution": 7.12,
         "direction": "POSITIVE"
       },
       {
         "feature_name": "proximity_52w",
         "feature_label": "Proximity to 52W High",
-        "feature_value": -0.11,
-        "shap_contribution": 1.87,
-        "direction": "POSITIVE"
-      },
-      {
-        "feature_name": "conformal_rr",
-        "feature_label": "Certified Conformal R:R",
-        "feature_value": 0.9,
-        "shap_contribution": 0.08,
+        "feature_value": -0.125,
+        "shap_contribution": 0.17,
         "direction": "POSITIVE"
       }
     ],
     "top_detractors": [
       {
-        "feature_name": "fractional_d",
-        "feature_label": "Fractional Memory Order d*",
-        "feature_value": 0.39,
-        "shap_contribution": -1.19,
+        "feature_name": "momentum_rsi",
+        "feature_label": "14-Day RSI Momentum",
+        "feature_value": 44.5,
+        "shap_contribution": -1.77,
         "direction": "NEGATIVE"
       },
       {
@@ -425,28 +418,21 @@
         "feature_value": 50.0,
         "shap_contribution": -1.15,
         "direction": "NEGATIVE"
-      },
-      {
-        "feature_name": "amihud_illiquidity",
-        "feature_label": "Amihud Price Impact",
-        "feature_value": 0.001,
-        "shap_contribution": -0.14,
-        "direction": "NEGATIVE"
       }
     ],
     "all_attributions": {
-      "trend_sma200_ratio": 3.37,
-      "momentum_rsi": 0.04,
-      "proximity_52w": 1.87,
+      "trend_sma200_ratio": 7.12,
+      "momentum_rsi": -1.77,
+      "proximity_52w": 0.17,
       "mtf_confluence": -1.15,
       "roic_pct": 0.0,
       "pe_multiple": 0.0,
       "pe_imputed": 0.0,
       "hurst_persistence": 0.0,
-      "fractional_d": -1.19,
-      "amihud_illiquidity": -0.14,
-      "conformal_rr": 0.08,
-      "dual_basis_bps": -0.08
+      "fractional_d": 0.0,
+      "amihud_illiquidity": 0.03,
+      "conformal_rr": -0.01,
+      "dual_basis_bps": 0.0
     }
   },
   "idiosyncratic_risk": {
@@ -462,7 +448,7 @@
     "cross_border_parity_stretch": false,
     "basis_spread_bps": null,
     "basis_zscore": null,
-    "shap_detractor_drag_pts": -2.48,
+    "shap_detractor_drag_pts": -2.92,
     "primary_risk_driver": "Hurst Memory Flip (H=0.446)",
     "actionable_mitigation": "Idiosyncratic memory flip or volatility expansion active; 50% exposure haircut recommended by systematic risk budget.",
     "as_of_date": "2026-09-25"
@@ -1483,8 +1469,8 @@
     "exchange": "NASDAQ",
     "country": "US",
     "currency": "USD",
-    "as_of_date": "2026-12-06",
-    "generated_at": "2026-12-06T19:55:02.158624+00:00",
+    "as_of_date": "2026-12-07",
+    "generated_at": "2026-12-07T21:40:56.464463+00:00",
     "conviction_grade": "SKIP",
     "aligned_layers_count": 1,
     "formatted_card": "TICKER: COP\nREGIME: CONSOLIDATION (VIX: Medium | Risk-OFF | Rates: Paused | Market Trend: Pullback | 20d Adverse Hazard: 15.4%)\nPATTERN TYPE: Archetype A: Mega-Cap Tech (Gamma-Momentum) \u2014 Momentum (Pullback Continuation)\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nSIGNAL SUMMARY:\n  Technical:    NEUTRAL \u2014 Consolidation near moving averages; RSI 48.1 with RVOL at 0.65x awaiting directional catalyst.\n  Fundamental:  6.0/10 \u2014 Stable financial quality (Score 6.0/10); P/E N/Ax balanced by operational cash flow.\n  Sentiment:    0.00 (NEUTRAL) \u2014 Routine regulatory reporting schedule; no material catalyst in last 30 days.\n  Historical:   55.4% Win Rate (10 sample size, E[R]: +0.44R)\n  Regime fit:   PARTIAL\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nTRADE PLAN:\n  Entry zone:     $136.56 \u2013 $138.61\n  Entry trigger:  Price stabilizes above support zone ($135.88) with 15m candle close above $136.56 and volume > 1.2x 20d average.\n  Stop loss:      $129.98 (4.8% below entry)\n  Target 1 (T1):  $142.66 | Est. 6 days | Take 40% (Stop to BE)\n  Target 2 (T2):  $153.53 | Est. 24 days | Take 40%\n  Target 3 (T3):  $164.20 | Est. 45 days | Runner 20%\n  Risk/Reward:    1 : 2.24\n  Position size:  0 shares on $100,000 portfolio risking 1% ($0.00)\n  Execution:      not measurable \u2014 this platform holds end-of-day prices only, with no order book, quote feed or fill record\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nCONVICTION GRADE: SKIP-Grade\nTRADE THESIS: COP exhibits high structural confluence with Momentum (Pullback Continuation) aligning above ascending moving averages. In the current CONSOLIDATION macro context (20d adverse hazard: 15.4%), measured support at $135.88 offers asymmetric risk/reward into upper channel resistance.\nINVALIDATION: A daily closing price below $129.98 or two consecutive closes back below $135.88 immediately invalidates the trade.",
@@ -1617,7 +1603,7 @@
       "action": "CAUTION_THROTTLE",
       "size_multiplier": 0.5,
       "primary_driver": "mom_12_1m (+0.49, impact +)",
-      "calibrated_at": "2026-12-06T19:55:02.422218+00:00"
+      "calibrated_at": "2026-12-07T21:40:56.823117+00:00"
     }
   },
   "disclaimers": {

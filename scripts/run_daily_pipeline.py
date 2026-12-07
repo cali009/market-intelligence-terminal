@@ -32,10 +32,32 @@ def run_pipeline():
     print(f"{'='*95}\n")
 
     # Step 1: Macro Ingestion (BoC Valet)
+    # HONESTY FIX: this step used to call fetch_observations() and then discard
+    # the result. Nothing was written to macro_observation, so the table froze
+    # on the last manual run and every consumer read a rate that was up to 73
+    # days stale while the page advertised "Live FX: BoC Valet Synced". The
+    # adapter's sync() persists what it fetches and reports what it wrote.
     print(">>> STEP 1: Ingesting Bank of Canada Macro Observations...")
     boc = BankOfCanadaValetAdapter()
-    boc_obs = boc.fetch_observations(["FXUSDCAD", "BD.CDN.10YR.DQ.YLD", "BD.CDN.2YR.DQ.YLD"], recent=5)
-    print(f"    Synced {len(boc_obs)} BoC observations (CAD/USD FX & Benchmark Bond Yields).")
+    try:
+        boc_sync = boc.sync(recent=30)
+        print(
+            f"    Persisted {boc_sync['written']} BoC observations "
+            f"(CAD/USD FX & Benchmark Bond Yields) "
+            f"through {boc_sync['latest_date']}."
+        )
+        if boc_sync.get("vendor_error"):
+            print(
+                f"    WARNING: Bank of Canada Valet was unreachable "
+                f"({boc_sync['vendor_error']}); using the last stored observations "
+                f"(through {boc_sync['latest_date']}). The published rate is that old."
+            )
+    except Exception as exc:
+        # Every consumer of macro_observation needs one of these series, and a
+        # fabricated fallback rate is worse than a failed run. Surface it and
+        # stop rather than publishing an invented number.
+        print(f"    ERROR: Bank of Canada macro sync failed: {type(exc).__name__}: {exc}")
+        raise
 
     # Step 2: SEC EDGAR Fundamentals
     print("\n>>> STEP 2: Checking SEC EDGAR XBRL Fundamentals...")

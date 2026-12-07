@@ -4,8 +4,8 @@
   "country": "CA",
   "currency": "CAD",
   "name": "Cameco Corporation",
-  "as_of_date": "2026-12-06",
-  "generated_at": "2026-12-06T19:53:44.794149+00:00",
+  "as_of_date": "2026-12-07",
+  "generated_at": "2026-12-07T21:39:14.054871+00:00",
   "latest_metrics": {
     "trading_date": "2026-12-04",
     "open": 94.80999755859375,
@@ -306,8 +306,8 @@
   },
   "fundamental_dossier": {
     "symbol": "CCO",
-    "as_of_date": "2026-12-06",
-    "filing_date": "2026-12-06",
+    "as_of_date": "2026-12-07",
+    "filing_date": "2026-12-07",
     "currency": "CAD",
     "fiscal_period": "FY",
     "fiscal_year": 2025,
@@ -366,7 +366,7 @@
     "amihud_illiquidity": 0.0043,
     "dominant_cycle_bars": 28,
     "gjr_garch_gamma": 0.22,
-    "last_updated": "2026-12-06T19:55:32.609742+00:00"
+    "last_updated": "2026-12-07T21:41:37.321370+00:00"
   },
   "conformal_bounds": {
     "symbol": "CCO",
@@ -383,64 +383,57 @@
     "adapted_alpha": 0.165,
     "volatility_expansion_warning": false,
     "invalidation_status": "BOUNDS_INTACT",
-    "calibrated_at": "2026-12-06T19:55:32.620096+00:00"
+    "calibrated_at": "2026-12-07T21:41:37.336769+00:00"
   },
   "cross_border_parity": null,
   "shap_attribution": {
     "symbol": "CCO",
-    "base_value": 35.24,
-    "model_score": 9.5,
+    "base_value": 24.32,
+    "model_score": 4.0,
     "top_drivers": [
-      {
-        "feature_name": "momentum_rsi",
-        "feature_label": "14-Day RSI Momentum",
-        "feature_value": 44.5,
-        "shap_contribution": 0.48,
-        "direction": "POSITIVE"
-      },
       {
         "feature_name": "conformal_rr",
         "feature_label": "Certified Conformal R:R",
         "feature_value": 0.9,
-        "shap_contribution": 0.28,
+        "shap_contribution": 0.16,
         "direction": "POSITIVE"
       }
     ],
     "top_detractors": [
       {
-        "feature_name": "proximity_52w",
-        "feature_label": "Proximity to 52W High",
-        "feature_value": -0.486,
-        "shap_contribution": -20.54,
-        "direction": "NEGATIVE"
-      },
-      {
         "feature_name": "trend_sma200_ratio",
         "feature_label": "Trend vs 200DMA",
-        "feature_value": 0.689,
-        "shap_contribution": -5.87,
+        "feature_value": 0.639,
+        "shap_contribution": -10.2,
         "direction": "NEGATIVE"
       },
       {
-        "feature_name": "hurst_persistence",
-        "feature_label": "Lo HAC Hurst Exponent",
-        "feature_value": 0.471,
-        "shap_contribution": -0.09,
+        "feature_name": "proximity_52w",
+        "feature_label": "Proximity to 52W High",
+        "feature_value": -0.516,
+        "shap_contribution": -8.39,
+        "direction": "NEGATIVE"
+      },
+      {
+        "feature_name": "mtf_confluence",
+        "feature_label": "Multi-Timeframe Confluence",
+        "feature_value": 0.0,
+        "shap_contribution": -1.2,
         "direction": "NEGATIVE"
       }
     ],
     "all_attributions": {
-      "trend_sma200_ratio": -5.87,
-      "momentum_rsi": 0.48,
-      "proximity_52w": -20.54,
-      "mtf_confluence": 0.0,
+      "trend_sma200_ratio": -10.2,
+      "momentum_rsi": -0.73,
+      "proximity_52w": -8.39,
+      "mtf_confluence": -1.2,
       "roic_pct": 0.0,
       "pe_multiple": 0.0,
       "pe_imputed": 0.0,
-      "hurst_persistence": -0.09,
+      "hurst_persistence": 0.0,
       "fractional_d": 0.0,
       "amihud_illiquidity": 0.0,
-      "conformal_rr": 0.28,
+      "conformal_rr": 0.16,
       "dual_basis_bps": 0.0
     }
   },
@@ -457,8 +450,8 @@
     "cross_border_parity_stretch": false,
     "basis_spread_bps": null,
     "basis_zscore": null,
-    "shap_detractor_drag_pts": -26.5,
-    "primary_risk_driver": "TreeSHAP Factor Detractor Drag (-26.5 pts)",
+    "shap_detractor_drag_pts": -19.79,
+    "primary_risk_driver": "TreeSHAP Factor Detractor Drag (-19.79 pts)",
     "actionable_mitigation": "Minor basis disparity or factor detractor identified; 25% exposure haircut recommended under risk rules.",
     "as_of_date": "2026-09-25"
   },
@@ -1467,8 +1460,8 @@
     "exchange": "TSX",
     "country": "CA",
     "currency": "CAD",
-    "as_of_date": "2026-12-06",
-    "generated_at": "2026-12-06T19:55:32.633678+00:00",
+    "as_of_date": "2026-12-07",
+    "generated_at": "2026-12-07T21:41:37.357842+00:00",
     "conviction_grade": "SKIP",
     "aligned_layers_count": 2,
     "formatted_card": "TICKER: CCO\nREGIME: WEAK_BULL (VIX: Medium | Risk-ON | Rates: Paused | Market Trend: Bull | 20d Adverse Hazard: 10.2%)\nPATTERN TYPE: Archetype B: Natural Resources & Energy (Cycle Mean-Reversion) \u2014 News-Reactive\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nSIGNAL SUMMARY:\n  Technical:    BEARISH \u2014 Breakdown below moving average cluster; negative CMF (-0.15) and deteriorating price structure.\n  Fundamental:  6.0/10 \u2014 Stable financial quality (Score 6.0/10); P/E N/Ax balanced by operational cash flow.\n  Sentiment:    0.00 (NEUTRAL) \u2014 Routine regulatory reporting schedule; no material catalyst in last 30 days.\n  Historical:   58.2% Win Rate (10 sample size, E[R]: +0.48R)\n  Regime fit:   YES\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nTRADE PLAN:\n  Entry zone:     $93.32 \u2013 $94.72\n  Entry trigger:  Price holds structural pivot ($92.52) followed by volume-backed expansion above $93.32.\n  Stop loss:      $87.39 (6.3% below entry)\n  Target 1 (T1):  $107.55 | Est. 6 days | Take 40% (Stop to BE)\n  Target 2 (T2):  $108.35 | Est. 24 days | Take 40%\n  Target 3 (T3):  $120.37 | Est. 45 days | Runner 20%\n  Risk/Reward:    1 : 2.88\n  Position size:  0 shares on $100,000 portfolio risking 1% ($0.00)\n  Execution:      not measurable \u2014 this platform holds end-of-day prices only, with no order book, quote feed or fill record\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nCONVICTION GRADE: SKIP-Grade\nTRADE THESIS: CCO exhibits high structural confluence with News-Reactive aligning above ascending moving averages. In the current WEAK_BULL macro context (20d adverse hazard: 10.2%), measured support at $92.52 offers asymmetric risk/reward into upper channel resistance.\nINVALIDATION: A daily closing price below $87.39 or two consecutive closes back below $92.52 immediately invalidates the trade.",
@@ -1601,7 +1594,7 @@
       "action": "HIGH_CONVICTION_PROCEED",
       "size_multiplier": 1.0,
       "primary_driver": "prox_52w (-0.49, impact +)",
-      "calibrated_at": "2026-12-06T19:55:32.919078+00:00"
+      "calibrated_at": "2026-12-07T21:41:37.722661+00:00"
     }
   },
   "disclaimers": {

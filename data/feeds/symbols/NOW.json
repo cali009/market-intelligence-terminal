@@ -4,8 +4,8 @@
   "country": "US",
   "currency": "USD",
   "name": "ServiceNow",
-  "as_of_date": "2026-12-06",
-  "generated_at": "2026-12-06T19:53:44.794149+00:00",
+  "as_of_date": "2026-12-07",
+  "generated_at": "2026-12-07T21:39:14.054871+00:00",
   "latest_metrics": {
     "trading_date": "2026-12-04",
     "open": 88.05000305175781,
@@ -301,8 +301,8 @@
   },
   "fundamental_dossier": {
     "symbol": "NOW",
-    "as_of_date": "2026-12-06",
-    "filing_date": "2026-12-06",
+    "as_of_date": "2026-12-07",
+    "filing_date": "2026-12-07",
     "currency": "USD",
     "fiscal_period": "FY",
     "fiscal_year": 2025,
@@ -361,7 +361,7 @@
     "amihud_illiquidity": 0.001,
     "dominant_cycle_bars": 20,
     "gjr_garch_gamma": 0.08,
-    "last_updated": "2026-12-06T19:55:18.813465+00:00"
+    "last_updated": "2026-12-07T21:41:18.672613+00:00"
   },
   "conformal_bounds": {
     "symbol": "NOW",
@@ -378,49 +378,49 @@
     "adapted_alpha": 0.125,
     "volatility_expansion_warning": false,
     "invalidation_status": "BOUNDS_INTACT",
-    "calibrated_at": "2026-12-06T19:55:18.823012+00:00"
+    "calibrated_at": "2026-12-07T21:41:18.688256+00:00"
   },
   "cross_border_parity": null,
   "shap_attribution": {
     "symbol": "NOW",
-    "base_value": 35.24,
-    "model_score": 6.9,
+    "base_value": 24.32,
+    "model_score": 3.7,
     "top_drivers": [],
     "top_detractors": [
       {
-        "feature_name": "proximity_52w",
-        "feature_label": "Proximity to 52W High",
-        "feature_value": -0.517,
-        "shap_contribution": -20.79,
-        "direction": "NEGATIVE"
-      },
-      {
         "feature_name": "trend_sma200_ratio",
         "feature_label": "Trend vs 200DMA",
-        "feature_value": 0.75,
-        "shap_contribution": -5.87,
+        "feature_value": 0.815,
+        "shap_contribution": -10.2,
         "direction": "NEGATIVE"
       },
       {
-        "feature_name": "momentum_rsi",
-        "feature_label": "14-Day RSI Momentum",
-        "feature_value": 25.4,
-        "shap_contribution": -1.61,
+        "feature_name": "proximity_52w",
+        "feature_label": "Proximity to 52W High",
+        "feature_value": -0.473,
+        "shap_contribution": -8.39,
+        "direction": "NEGATIVE"
+      },
+      {
+        "feature_name": "mtf_confluence",
+        "feature_label": "Multi-Timeframe Confluence",
+        "feature_value": 0.0,
+        "shap_contribution": -1.2,
         "direction": "NEGATIVE"
       }
     ],
     "all_attributions": {
-      "trend_sma200_ratio": -5.87,
-      "momentum_rsi": -1.61,
-      "proximity_52w": -20.79,
-      "mtf_confluence": 0.0,
+      "trend_sma200_ratio": -10.2,
+      "momentum_rsi": -0.73,
+      "proximity_52w": -8.39,
+      "mtf_confluence": -1.2,
       "roic_pct": 0.0,
       "pe_multiple": 0.0,
       "pe_imputed": 0.0,
-      "hurst_persistence": -0.11,
+      "hurst_persistence": 0.0,
       "fractional_d": 0.0,
       "amihud_illiquidity": 0.0,
-      "conformal_rr": -0.01,
+      "conformal_rr": -0.05,
       "dual_basis_bps": 0.0
     }
   },
@@ -437,7 +437,7 @@
     "cross_border_parity_stretch": false,
     "basis_spread_bps": null,
     "basis_zscore": null,
-    "shap_detractor_drag_pts": -28.27,
+    "shap_detractor_drag_pts": -19.79,
     "primary_risk_driver": "Hurst Memory Flip (H=0.404)",
     "actionable_mitigation": "Idiosyncratic memory flip or volatility expansion active; 50% exposure haircut recommended by systematic risk budget.",
     "as_of_date": "2026-09-25"
@@ -1447,8 +1447,8 @@
     "exchange": "NASDAQ",
     "country": "US",
     "currency": "USD",
-    "as_of_date": "2026-12-06",
-    "generated_at": "2026-12-06T19:55:18.836155+00:00",
+    "as_of_date": "2026-12-07",
+    "generated_at": "2026-12-07T21:41:18.709202+00:00",
     "conviction_grade": "SKIP",
     "aligned_layers_count": 1,
     "formatted_card": "TICKER: NOW\nREGIME: CONSOLIDATION (VIX: Medium | Risk-OFF | Rates: Paused | Market Trend: Pullback | 20d Adverse Hazard: 15.4%)\nPATTERN TYPE: Archetype A: Mega-Cap Tech (Gamma-Momentum) \u2014 Momentum (Pullback Continuation)\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nSIGNAL SUMMARY:\n  Technical:    BEARISH \u2014 Breakdown below moving average cluster; negative CMF (-0.13) and deteriorating price structure.\n  Fundamental:  6.0/10 \u2014 Stable financial quality (Score 6.0/10); P/E N/Ax balanced by operational cash flow.\n  Sentiment:    0.00 (NEUTRAL) \u2014 Routine regulatory reporting schedule; no material catalyst in last 30 days.\n  Historical:   55.4% Win Rate (10 sample size, E[R]: +0.44R)\n  Regime fit:   PARTIAL\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nTRADE PLAN:\n  Entry zone:     $84.35 \u2013 $85.62\n  Entry trigger:  Price stabilizes above support zone ($80.24) with 15m candle close above $84.35 and volume > 1.2x 20d average.\n  Stop loss:      $75.74 (10.2% below entry)\n  Target 1 (T1):  $94.68 | Est. 6 days | Take 40% (Stop to BE)\n  Target 2 (T2):  $105.88 | Est. 24 days | Take 40%\n  Target 3 (T3):  $120.51 | Est. 45 days | Runner 20%\n  Risk/Reward:    1 : 2.32\n  Position size:  0 shares on $100,000 portfolio risking 1% ($0.00)\n  Execution:      not measurable \u2014 this platform holds end-of-day prices only, with no order book, quote feed or fill record\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nCONVICTION GRADE: SKIP-Grade\nTRADE THESIS: NOW exhibits high structural confluence with Momentum (Pullback Continuation) aligning above ascending moving averages. In the current CONSOLIDATION macro context (20d adverse hazard: 15.4%), measured support at $80.24 offers asymmetric risk/reward into upper channel resistance.\nINVALIDATION: A daily closing price below $75.74 or two consecutive closes back below $80.24 immediately invalidates the trade.",
@@ -1581,7 +1581,7 @@
       "action": "MODERATE_PROCEED",
       "size_multiplier": 0.85,
       "primary_driver": "prox_52w (-0.52, impact +)",
-      "calibrated_at": "2026-12-06T19:55:19.104114+00:00"
+      "calibrated_at": "2026-12-07T21:41:19.078016+00:00"
     }
   },
   "disclaimers": {

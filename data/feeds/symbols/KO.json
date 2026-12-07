@@ -4,8 +4,8 @@
   "country": "US",
   "currency": "USD",
   "name": "Coca-Cola Company (The)",
-  "as_of_date": "2026-12-06",
-  "generated_at": "2026-12-06T19:53:44.794149+00:00",
+  "as_of_date": "2026-12-07",
+  "generated_at": "2026-12-07T21:39:14.054871+00:00",
   "latest_metrics": {
     "trading_date": "2026-12-04",
     "open": 95.4000015258789,
@@ -304,8 +304,8 @@
   },
   "fundamental_dossier": {
     "symbol": "KO",
-    "as_of_date": "2026-12-06",
-    "filing_date": "2026-12-06",
+    "as_of_date": "2026-12-07",
+    "filing_date": "2026-12-07",
     "currency": "USD",
     "fiscal_period": "FY",
     "fiscal_year": 2025,
@@ -364,7 +364,7 @@
     "amihud_illiquidity": 0.001,
     "dominant_cycle_bars": 14,
     "gjr_garch_gamma": 0.08,
-    "last_updated": "2026-12-06T19:55:12.009624+00:00"
+    "last_updated": "2026-12-07T21:41:09.544275+00:00"
   },
   "conformal_bounds": {
     "symbol": "KO",
@@ -381,71 +381,56 @@
     "adapted_alpha": 0.105,
     "volatility_expansion_warning": false,
     "invalidation_status": "BOUNDS_INTACT",
-    "calibrated_at": "2026-12-06T19:55:12.019317+00:00"
+    "calibrated_at": "2026-12-07T21:41:09.560043+00:00"
   },
   "cross_border_parity": null,
   "shap_attribution": {
     "symbol": "KO",
-    "base_value": 35.24,
-    "model_score": 44.1,
+    "base_value": 24.32,
+    "model_score": 39.9,
     "top_drivers": [
-      {
-        "feature_name": "proximity_52w",
-        "feature_label": "Proximity to 52W High",
-        "feature_value": -0.048,
-        "shap_contribution": 7.74,
-        "direction": "POSITIVE"
-      },
       {
         "feature_name": "trend_sma200_ratio",
         "feature_label": "Trend vs 200DMA",
-        "feature_value": 1.131,
-        "shap_contribution": 3.1,
+        "feature_value": 1.159,
+        "shap_contribution": 7.23,
+        "direction": "POSITIVE"
+      },
+      {
+        "feature_name": "proximity_52w",
+        "feature_label": "Proximity to 52W High",
+        "feature_value": -0.03,
+        "shap_contribution": 5.68,
         "direction": "POSITIVE"
       },
       {
         "feature_name": "mtf_confluence",
         "feature_label": "Multi-Timeframe Confluence",
-        "feature_value": 60.0,
-        "shap_contribution": 0.54,
+        "feature_value": 75.0,
+        "shap_contribution": 1.71,
         "direction": "POSITIVE"
       }
     ],
-    "top_detractors": [
-      {
-        "feature_name": "fractional_d",
-        "feature_label": "Fractional Memory Order d*",
-        "feature_value": 0.39,
-        "shap_contribution": -2.19,
-        "direction": "NEGATIVE"
-      },
-      {
-        "feature_name": "amihud_illiquidity",
-        "feature_label": "Amihud Price Impact",
-        "feature_value": 0.001,
-        "shap_contribution": -0.36,
-        "direction": "NEGATIVE"
-      }
-    ],
+    "top_detractors": [],
     "all_attributions": {
-      "trend_sma200_ratio": 3.1,
-      "momentum_rsi": 0.04,
-      "proximity_52w": 7.74,
-      "mtf_confluence": 0.54,
+      "trend_sma200_ratio": 7.23,
+      "momentum_rsi": 0.84,
+      "proximity_52w": 5.68,
+      "mtf_confluence": 1.71,
       "roic_pct": 0.0,
       "pe_multiple": 0.0,
       "pe_imputed": 0.0,
-      "hurst_persistence": 0.0,
-      "fractional_d": -2.19,
-      "amihud_illiquidity": -0.36,
+      "hurst_persistence": 0.06,
+      "fractional_d": 0.02,
+      "amihud_illiquidity": 0.05,
       "conformal_rr": 0.0,
-      "dual_basis_bps": -0.01
+      "dual_basis_bps": 0.0
     }
   },
   "idiosyncratic_risk": {
     "symbol": "KO",
-    "risk_posture": "ELEVATED_CAUTION",
-    "position_size_multiplier": 0.75,
+    "risk_posture": "NORMAL_EQUILIBRIUM",
+    "position_size_multiplier": 1.0,
     "hurst_flip_alert": false,
     "hurst_exponent": 0.49,
     "conformal_stop_price": 59.09,
@@ -455,9 +440,9 @@
     "cross_border_parity_stretch": false,
     "basis_spread_bps": null,
     "basis_zscore": null,
-    "shap_detractor_drag_pts": -2.55,
-    "primary_risk_driver": "TreeSHAP Factor Detractor Drag (-2.55 pts)",
-    "actionable_mitigation": "Minor basis disparity or factor detractor identified; 25% exposure haircut recommended under risk rules.",
+    "shap_detractor_drag_pts": 0.0,
+    "primary_risk_driver": "Stable Quantitative Fingerprint",
+    "actionable_mitigation": "All idiosyncratic bounds intact; nominal position sizing permitted under risk framework.",
     "as_of_date": "2026-09-25"
   },
   "score_record": {
@@ -1496,8 +1481,8 @@
     "exchange": "NASDAQ",
     "country": "US",
     "currency": "USD",
-    "as_of_date": "2026-12-06",
-    "generated_at": "2026-12-06T19:55:12.032682+00:00",
+    "as_of_date": "2026-12-07",
+    "generated_at": "2026-12-07T21:41:09.580868+00:00",
     "conviction_grade": "SKIP",
     "aligned_layers_count": 1,
     "formatted_card": "TICKER: KO\nREGIME: CONSOLIDATION (VIX: Medium | Risk-OFF | Rates: Paused | Market Trend: Pullback | 20d Adverse Hazard: 15.4%)\nPATTERN TYPE: Archetype A: Mega-Cap Tech (Gamma-Momentum) \u2014 Momentum (Pullback Continuation)\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nSIGNAL SUMMARY:\n  Technical:    NEUTRAL \u2014 Consolidation near moving averages; RSI 51.1 with RVOL at 1.06x awaiting directional catalyst.\n  Fundamental:  6.0/10 \u2014 Stable financial quality (Score 6.0/10); P/E N/Ax balanced by operational cash flow.\n  Sentiment:    0.00 (NEUTRAL) \u2014 Routine regulatory reporting schedule; no material catalyst in last 30 days.\n  Historical:   55.4% Win Rate (10 sample size, E[R]: +0.44R)\n  Regime fit:   PARTIAL\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nTRADE PLAN:\n  Entry zone:     $94.77 \u2013 $96.19\n  Entry trigger:  Price stabilizes above support zone ($94.74) with 15m candle close above $94.77 and volume > 1.2x 20d average.\n  Stop loss:      $91.41 (3.5% below entry)\n  Target 1 (T1):  $98.08 | Est. 6 days | Take 40% (Stop to BE)\n  Target 2 (T2):  $103.17 | Est. 24 days | Take 40%\n  Target 3 (T3):  $108.88 | Est. 45 days | Runner 20%\n  Risk/Reward:    1 : 2.24\n  Position size:  0 shares on $100,000 portfolio risking 1% ($0.00)\n  Execution:      not measurable \u2014 this platform holds end-of-day prices only, with no order book, quote feed or fill record\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nCONVICTION GRADE: SKIP-Grade\nTRADE THESIS: KO exhibits high structural confluence with Momentum (Pullback Continuation) aligning above ascending moving averages. In the current CONSOLIDATION macro context (20d adverse hazard: 15.4%), measured support at $94.74 offers asymmetric risk/reward into upper channel resistance.\nINVALIDATION: A daily closing price below $91.41 or two consecutive closes back below $94.74 immediately invalidates the trade.",
@@ -1630,7 +1615,7 @@
       "action": "GATED_EXCLUDE",
       "size_multiplier": 0.0,
       "primary_driver": "bb_bandwidth (+5.00, impact +)",
-      "calibrated_at": "2026-12-06T19:55:12.298701+00:00"
+      "calibrated_at": "2026-12-07T21:41:09.933314+00:00"
     }
   },
   "disclaimers": {

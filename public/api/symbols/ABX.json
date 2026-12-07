@@ -4,8 +4,8 @@
   "country": "CA",
   "currency": "CAD",
   "name": "Barrick Mining Corporation",
-  "as_of_date": "2026-12-06",
-  "generated_at": "2026-12-06T19:53:44.794149+00:00",
+  "as_of_date": "2026-12-07",
+  "generated_at": "2026-12-07T21:39:14.054871+00:00",
   "latest_metrics": {
     "trading_date": "2026-12-04",
     "open": 53.0099983215332,
@@ -306,8 +306,8 @@
   },
   "fundamental_dossier": {
     "symbol": "ABX",
-    "as_of_date": "2026-12-06",
-    "filing_date": "2026-12-06",
+    "as_of_date": "2026-12-07",
+    "filing_date": "2026-12-07",
     "currency": "CAD",
     "fiscal_period": "FY",
     "fiscal_year": 2025,
@@ -366,7 +366,7 @@
     "amihud_illiquidity": 0.0016,
     "dominant_cycle_bars": 20,
     "gjr_garch_gamma": 0.22,
-    "last_updated": "2026-12-06T19:55:31.064254+00:00"
+    "last_updated": "2026-12-07T21:41:35.257155+00:00"
   },
   "conformal_bounds": {
     "symbol": "ABX",
@@ -383,64 +383,49 @@
     "adapted_alpha": 0.065,
     "volatility_expansion_warning": false,
     "invalidation_status": "BOUNDS_INTACT",
-    "calibrated_at": "2026-12-06T19:55:31.074884+00:00"
+    "calibrated_at": "2026-12-07T21:41:35.272624+00:00"
   },
   "cross_border_parity": null,
   "shap_attribution": {
     "symbol": "ABX",
-    "base_value": 35.24,
-    "model_score": 18.1,
-    "top_drivers": [
-      {
-        "feature_name": "momentum_rsi",
-        "feature_label": "14-Day RSI Momentum",
-        "feature_value": 54.5,
-        "shap_contribution": 2.25,
-        "direction": "POSITIVE"
-      },
-      {
-        "feature_name": "fractional_d",
-        "feature_label": "Fractional Memory Order d*",
-        "feature_value": 0.49,
-        "shap_contribution": 0.15,
-        "direction": "POSITIVE"
-      }
-    ],
+    "base_value": 24.32,
+    "model_score": 5.8,
+    "top_drivers": [],
     "top_detractors": [
-      {
-        "feature_name": "proximity_52w",
-        "feature_label": "Proximity to 52W High",
-        "feature_value": -0.27,
-        "shap_contribution": -16.26,
-        "direction": "NEGATIVE"
-      },
       {
         "feature_name": "trend_sma200_ratio",
         "feature_label": "Trend vs 200DMA",
-        "feature_value": 0.95,
-        "shap_contribution": -3.22,
+        "feature_value": 0.868,
+        "shap_contribution": -10.2,
         "direction": "NEGATIVE"
       },
       {
-        "feature_name": "hurst_persistence",
-        "feature_label": "Lo HAC Hurst Exponent",
-        "feature_value": 0.477,
-        "shap_contribution": -0.07,
+        "feature_name": "proximity_52w",
+        "feature_label": "Proximity to 52W High",
+        "feature_value": -0.329,
+        "shap_contribution": -6.37,
+        "direction": "NEGATIVE"
+      },
+      {
+        "feature_name": "mtf_confluence",
+        "feature_label": "Multi-Timeframe Confluence",
+        "feature_value": 0.0,
+        "shap_contribution": -1.2,
         "direction": "NEGATIVE"
       }
     ],
     "all_attributions": {
-      "trend_sma200_ratio": -3.22,
-      "momentum_rsi": 2.25,
-      "proximity_52w": -16.26,
-      "mtf_confluence": 0.0,
+      "trend_sma200_ratio": -10.2,
+      "momentum_rsi": -0.73,
+      "proximity_52w": -6.37,
+      "mtf_confluence": -1.2,
       "roic_pct": 0.0,
       "pe_multiple": 0.0,
       "pe_imputed": 0.0,
-      "hurst_persistence": -0.07,
-      "fractional_d": 0.15,
+      "hurst_persistence": 0.0,
+      "fractional_d": 0.0,
       "amihud_illiquidity": 0.0,
-      "conformal_rr": 0.0,
+      "conformal_rr": -0.05,
       "dual_basis_bps": 0.0
     }
   },
@@ -457,8 +442,8 @@
     "cross_border_parity_stretch": false,
     "basis_spread_bps": null,
     "basis_zscore": null,
-    "shap_detractor_drag_pts": -19.55,
-    "primary_risk_driver": "TreeSHAP Factor Detractor Drag (-19.55 pts)",
+    "shap_detractor_drag_pts": -17.77,
+    "primary_risk_driver": "TreeSHAP Factor Detractor Drag (-17.77 pts)",
     "actionable_mitigation": "Minor basis disparity or factor detractor identified; 25% exposure haircut recommended under risk rules.",
     "as_of_date": "2026-09-25"
   },
@@ -1467,8 +1452,8 @@
     "exchange": "TSX",
     "country": "CA",
     "currency": "CAD",
-    "as_of_date": "2026-12-06",
-    "generated_at": "2026-12-06T19:55:31.092131+00:00",
+    "as_of_date": "2026-12-07",
+    "generated_at": "2026-12-07T21:41:35.293679+00:00",
     "conviction_grade": "SKIP",
     "aligned_layers_count": 2,
     "formatted_card": "TICKER: ABX\nREGIME: WEAK_BULL (VIX: Medium | Risk-ON | Rates: Paused | Market Trend: Bull | 20d Adverse Hazard: 10.2%)\nPATTERN TYPE: Archetype B: Natural Resources & Energy (Cycle Mean-Reversion) \u2014 News-Reactive\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nSIGNAL SUMMARY:\n  Technical:    NEUTRAL \u2014 Consolidation near moving averages; RSI 54.5 with RVOL at 0.80x awaiting directional catalyst.\n  Fundamental:  6.0/10 \u2014 Stable financial quality (Score 6.0/10); P/E N/Ax balanced by operational cash flow.\n  Sentiment:    0.00 (NEUTRAL) \u2014 Routine regulatory reporting schedule; no material catalyst in last 30 days.\n  Historical:   58.2% Win Rate (10 sample size, E[R]: +0.48R)\n  Regime fit:   YES\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nTRADE PLAN:\n  Entry zone:     $54.27 \u2013 $55.08\n  Entry trigger:  Price holds structural pivot ($53.04) followed by volume-backed expansion above $54.27.\n  Stop loss:      $51.08 (5.9% below entry)\n  Target 1 (T1):  $58.10 | Est. 6 days | Take 40% (Stop to BE)\n  Target 2 (T2):  $62.25 | Est. 24 days | Take 40%\n  Target 3 (T3):  $67.69 | Est. 45 days | Runner 20%\n  Risk/Reward:    1 : 2.32\n  Position size:  0 shares on $100,000 portfolio risking 1% ($0.00)\n  Execution:      not measurable \u2014 this platform holds end-of-day prices only, with no order book, quote feed or fill record\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nCONVICTION GRADE: SKIP-Grade\nTRADE THESIS: ABX exhibits high structural confluence with News-Reactive aligning above ascending moving averages. In the current WEAK_BULL macro context (20d adverse hazard: 10.2%), measured support at $53.04 offers asymmetric risk/reward into upper channel resistance.\nINVALIDATION: A daily closing price below $51.08 or two consecutive closes back below $53.04 immediately invalidates the trade.",
@@ -1601,7 +1586,7 @@
       "action": "CAUTION_THROTTLE",
       "size_multiplier": 0.5,
       "primary_driver": "prox_52w (-0.27, impact +)",
-      "calibrated_at": "2026-12-06T19:55:31.379090+00:00"
+      "calibrated_at": "2026-12-07T21:41:35.658393+00:00"
     }
   },
   "disclaimers": {

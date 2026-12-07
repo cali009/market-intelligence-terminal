@@ -4,8 +4,8 @@
   "country": "US",
   "currency": "USD",
   "name": "Pfizer",
-  "as_of_date": "2026-12-06",
-  "generated_at": "2026-12-06T19:53:44.794149+00:00",
+  "as_of_date": "2026-12-07",
+  "generated_at": "2026-12-07T21:39:14.054871+00:00",
   "latest_metrics": {
     "trading_date": "2026-12-04",
     "open": 28.559999465942383,
@@ -306,8 +306,8 @@
   },
   "fundamental_dossier": {
     "symbol": "PFE",
-    "as_of_date": "2026-12-06",
-    "filing_date": "2026-12-06",
+    "as_of_date": "2026-12-07",
+    "filing_date": "2026-12-07",
     "currency": "USD",
     "fiscal_period": "FY",
     "fiscal_year": 2025,
@@ -366,7 +366,7 @@
     "amihud_illiquidity": 0.001,
     "dominant_cycle_bars": 14,
     "gjr_garch_gamma": 0.08,
-    "last_updated": "2026-12-06T19:55:20.269543+00:00"
+    "last_updated": "2026-12-07T21:41:20.690744+00:00"
   },
   "conformal_bounds": {
     "symbol": "PFE",
@@ -383,35 +383,35 @@
     "adapted_alpha": 0.105,
     "volatility_expansion_warning": false,
     "invalidation_status": "BOUNDS_INTACT",
-    "calibrated_at": "2026-12-06T19:55:20.279283+00:00"
+    "calibrated_at": "2026-12-07T21:41:20.706324+00:00"
   },
   "cross_border_parity": null,
   "shap_attribution": {
     "symbol": "PFE",
-    "base_value": 35.24,
-    "model_score": 39.5,
+    "base_value": 24.32,
+    "model_score": 29.2,
     "top_drivers": [
-      {
-        "feature_name": "proximity_52w",
-        "feature_label": "Proximity to 52W High",
-        "feature_value": -0.082,
-        "shap_contribution": 3.72,
-        "direction": "POSITIVE"
-      },
       {
         "feature_name": "trend_sma200_ratio",
         "feature_label": "Trend vs 200DMA",
-        "feature_value": 1.066,
-        "shap_contribution": 3.37,
+        "feature_value": 1.053,
+        "shap_contribution": 6.78,
+        "direction": "POSITIVE"
+      },
+      {
+        "feature_name": "proximity_52w",
+        "feature_label": "Proximity to 52W High",
+        "feature_value": -0.095,
+        "shap_contribution": 1.46,
         "direction": "POSITIVE"
       }
     ],
     "top_detractors": [
       {
-        "feature_name": "fractional_d",
-        "feature_label": "Fractional Memory Order d*",
-        "feature_value": 0.39,
-        "shap_contribution": -1.48,
+        "feature_name": "momentum_rsi",
+        "feature_label": "14-Day RSI Momentum",
+        "feature_value": 46.5,
+        "shap_contribution": -2.27,
         "direction": "NEGATIVE"
       },
       {
@@ -420,28 +420,21 @@
         "feature_value": 50.0,
         "shap_contribution": -1.15,
         "direction": "NEGATIVE"
-      },
-      {
-        "feature_name": "amihud_illiquidity",
-        "feature_label": "Amihud Price Impact",
-        "feature_value": 0.001,
-        "shap_contribution": -0.14,
-        "direction": "NEGATIVE"
       }
     ],
     "all_attributions": {
-      "trend_sma200_ratio": 3.37,
-      "momentum_rsi": 0.04,
-      "proximity_52w": 3.72,
+      "trend_sma200_ratio": 6.78,
+      "momentum_rsi": -2.27,
+      "proximity_52w": 1.46,
       "mtf_confluence": -1.15,
       "roic_pct": 0.0,
       "pe_multiple": 0.0,
       "pe_imputed": 0.0,
       "hurst_persistence": 0.0,
-      "fractional_d": -1.48,
-      "amihud_illiquidity": -0.14,
-      "conformal_rr": 0.0,
-      "dual_basis_bps": -0.06
+      "fractional_d": 0.0,
+      "amihud_illiquidity": 0.03,
+      "conformal_rr": -0.01,
+      "dual_basis_bps": 0.0
     }
   },
   "idiosyncratic_risk": {
@@ -457,8 +450,8 @@
     "cross_border_parity_stretch": false,
     "basis_spread_bps": null,
     "basis_zscore": null,
-    "shap_detractor_drag_pts": -2.77,
-    "primary_risk_driver": "TreeSHAP Factor Detractor Drag (-2.77 pts)",
+    "shap_detractor_drag_pts": -3.42,
+    "primary_risk_driver": "TreeSHAP Factor Detractor Drag (-3.42 pts)",
     "actionable_mitigation": "Minor basis disparity or factor detractor identified; 25% exposure haircut recommended under risk rules.",
     "as_of_date": "2026-09-25"
   },
@@ -1478,8 +1471,8 @@
     "exchange": "NASDAQ",
     "country": "US",
     "currency": "USD",
-    "as_of_date": "2026-12-06",
-    "generated_at": "2026-12-06T19:55:20.292501+00:00",
+    "as_of_date": "2026-12-07",
+    "generated_at": "2026-12-07T21:41:20.727068+00:00",
     "conviction_grade": "SKIP",
     "aligned_layers_count": 1,
     "formatted_card": "TICKER: PFE\nREGIME: CONSOLIDATION (VIX: Medium | Risk-OFF | Rates: Paused | Market Trend: Pullback | 20d Adverse Hazard: 15.4%)\nPATTERN TYPE: Archetype A: Mega-Cap Tech (Gamma-Momentum) \u2014 Momentum (Pullback Continuation)\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nSIGNAL SUMMARY:\n  Technical:    NEUTRAL \u2014 Consolidation near moving averages; RSI 52.1 with RVOL at 1.01x awaiting directional catalyst.\n  Fundamental:  6.0/10 \u2014 Stable financial quality (Score 6.0/10); P/E N/Ax balanced by operational cash flow.\n  Sentiment:    0.00 (NEUTRAL) \u2014 Routine regulatory reporting schedule; no material catalyst in last 30 days.\n  Historical:   55.4% Win Rate (10 sample size, E[R]: +0.44R)\n  Regime fit:   PARTIAL\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nTRADE PLAN:\n  Entry zone:     $28.67 \u2013 $29.10\n  Entry trigger:  Price stabilizes above support zone ($28.67) with 15m candle close above $28.67 and volume > 1.2x 20d average.\n  Stop loss:      $27.56 (3.9% below entry)\n  Target 1 (T1):  $30.00 | Est. 6 days | Take 40% (Stop to BE)\n  Target 2 (T2):  $31.45 | Est. 24 days | Take 40%\n  Target 3 (T3):  $33.33 | Est. 45 days | Runner 20%\n  Risk/Reward:    1 : 2.32\n  Position size:  0 shares on $100,000 portfolio risking 1% ($0.00)\n  Execution:      not measurable \u2014 this platform holds end-of-day prices only, with no order book, quote feed or fill record\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nCONVICTION GRADE: SKIP-Grade\nTRADE THESIS: PFE exhibits high structural confluence with Momentum (Pullback Continuation) aligning above ascending moving averages. In the current CONSOLIDATION macro context (20d adverse hazard: 15.4%), measured support at $28.67 offers asymmetric risk/reward into upper channel resistance.\nINVALIDATION: A daily closing price below $27.56 or two consecutive closes back below $28.67 immediately invalidates the trade.",
@@ -1612,7 +1605,7 @@
       "action": "GATED_EXCLUDE",
       "size_multiplier": 0.0,
       "primary_driver": "mom_1m (-0.06, impact -)",
-      "calibrated_at": "2026-12-06T19:55:20.561005+00:00"
+      "calibrated_at": "2026-12-07T21:41:21.111746+00:00"
     }
   },
   "disclaimers": {

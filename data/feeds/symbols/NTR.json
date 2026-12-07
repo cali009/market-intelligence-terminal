@@ -4,8 +4,8 @@
   "country": "CA",
   "currency": "CAD",
   "name": "Nutrien Ltd.",
-  "as_of_date": "2026-12-06",
-  "generated_at": "2026-12-06T19:53:44.794149+00:00",
+  "as_of_date": "2026-12-07",
+  "generated_at": "2026-12-07T21:39:14.054871+00:00",
   "latest_metrics": {
     "trading_date": "2026-12-04",
     "open": 99.06999969482422,
@@ -306,8 +306,8 @@
   },
   "fundamental_dossier": {
     "symbol": "NTR",
-    "as_of_date": "2026-12-06",
-    "filing_date": "2026-12-06",
+    "as_of_date": "2026-12-07",
+    "filing_date": "2026-12-07",
     "currency": "CAD",
     "fiscal_period": "FY",
     "fiscal_year": 2025,
@@ -366,7 +366,7 @@
     "amihud_illiquidity": 0.0016,
     "dominant_cycle_bars": 14,
     "gjr_garch_gamma": 0.22,
-    "last_updated": "2026-12-06T19:55:42.543467+00:00"
+    "last_updated": "2026-12-07T21:41:51.324667+00:00"
   },
   "conformal_bounds": {
     "symbol": "NTR",
@@ -383,33 +383,33 @@
     "adapted_alpha": 0.075,
     "volatility_expansion_warning": false,
     "invalidation_status": "BOUNDS_INTACT",
-    "calibrated_at": "2026-12-06T19:55:42.554707+00:00"
+    "calibrated_at": "2026-12-07T21:41:51.340226+00:00"
   },
   "cross_border_parity": null,
   "shap_attribution": {
     "symbol": "NTR",
-    "base_value": 35.24,
-    "model_score": 33.1,
+    "base_value": 24.32,
+    "model_score": 18.6,
     "top_drivers": [
       {
         "feature_name": "proximity_52w",
         "feature_label": "Proximity to 52W High",
-        "feature_value": -0.164,
-        "shap_contribution": 5.27,
+        "feature_value": -0.179,
+        "shap_contribution": 5.64,
         "direction": "POSITIVE"
       },
       {
         "feature_name": "momentum_rsi",
         "feature_label": "14-Day RSI Momentum",
-        "feature_value": 50.5,
-        "shap_contribution": 1.27,
+        "feature_value": 45.2,
+        "shap_contribution": 0.58,
         "direction": "POSITIVE"
       },
       {
-        "feature_name": "amihud_illiquidity",
-        "feature_label": "Amihud Price Impact",
-        "feature_value": 0.0016,
-        "shap_contribution": 0.37,
+        "feature_name": "hurst_persistence",
+        "feature_label": "Lo HAC Hurst Exponent",
+        "feature_value": 0.484,
+        "shap_contribution": 0.07,
         "direction": "POSITIVE"
       }
     ],
@@ -417,38 +417,31 @@
       {
         "feature_name": "trend_sma200_ratio",
         "feature_label": "Trend vs 200DMA",
-        "feature_value": 0.988,
-        "shap_contribution": -8.47,
+        "feature_value": 0.97,
+        "shap_contribution": -10.63,
         "direction": "NEGATIVE"
       },
       {
         "feature_name": "mtf_confluence",
         "feature_label": "Multi-Timeframe Confluence",
         "feature_value": 0.0,
-        "shap_contribution": -0.7,
-        "direction": "NEGATIVE"
-      },
-      {
-        "feature_name": "hurst_persistence",
-        "feature_label": "Lo HAC Hurst Exponent",
-        "feature_value": 0.484,
-        "shap_contribution": -0.07,
+        "shap_contribution": -1.44,
         "direction": "NEGATIVE"
       }
     ],
     "all_attributions": {
-      "trend_sma200_ratio": -8.47,
-      "momentum_rsi": 1.27,
-      "proximity_52w": 5.27,
-      "mtf_confluence": -0.7,
+      "trend_sma200_ratio": -10.63,
+      "momentum_rsi": 0.58,
+      "proximity_52w": 5.64,
+      "mtf_confluence": -1.44,
       "roic_pct": 0.0,
       "pe_multiple": 0.0,
       "pe_imputed": 0.0,
-      "hurst_persistence": -0.07,
-      "fractional_d": 0.15,
-      "amihud_illiquidity": 0.37,
-      "conformal_rr": 0.08,
-      "dual_basis_bps": -0.07
+      "hurst_persistence": 0.07,
+      "fractional_d": 0.0,
+      "amihud_illiquidity": 0.04,
+      "conformal_rr": 0.03,
+      "dual_basis_bps": 0.0
     }
   },
   "idiosyncratic_risk": {
@@ -464,8 +457,8 @@
     "cross_border_parity_stretch": false,
     "basis_spread_bps": null,
     "basis_zscore": null,
-    "shap_detractor_drag_pts": -9.24,
-    "primary_risk_driver": "TreeSHAP Factor Detractor Drag (-9.24 pts)",
+    "shap_detractor_drag_pts": -12.07,
+    "primary_risk_driver": "TreeSHAP Factor Detractor Drag (-12.07 pts)",
     "actionable_mitigation": "Minor basis disparity or factor detractor identified; 25% exposure haircut recommended under risk rules.",
     "as_of_date": "2026-09-25"
   },
@@ -1474,8 +1467,8 @@
     "exchange": "TSX",
     "country": "CA",
     "currency": "CAD",
-    "as_of_date": "2026-12-06",
-    "generated_at": "2026-12-06T19:55:42.569728+00:00",
+    "as_of_date": "2026-12-07",
+    "generated_at": "2026-12-07T21:41:51.361055+00:00",
     "conviction_grade": "SKIP",
     "aligned_layers_count": 2,
     "formatted_card": "TICKER: NTR\nREGIME: WEAK_BULL (VIX: Medium | Risk-ON | Rates: Paused | Market Trend: Bull | 20d Adverse Hazard: 10.2%)\nPATTERN TYPE: Archetype B: Natural Resources & Energy (Cycle Mean-Reversion) \u2014 Earnings-Driven\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nSIGNAL SUMMARY:\n  Technical:    NEUTRAL \u2014 Consolidation near moving averages; RSI 50.5 with RVOL at 0.81x awaiting directional catalyst.\n  Fundamental:  6.0/10 \u2014 Stable financial quality (Score 6.0/10); P/E N/Ax balanced by operational cash flow.\n  Sentiment:    0.00 (NEUTRAL) \u2014 Routine regulatory reporting schedule; no material catalyst in last 30 days.\n  Historical:   58.2% Win Rate (10 sample size, E[R]: +0.48R)\n  Regime fit:   YES\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nTRADE PLAN:\n  Entry zone:     $96.95 \u2013 $98.40\n  Entry trigger:  Price holds structural pivot ($94.95) followed by volume-backed expansion above $96.95.\n  Stop loss:      $93.17 (3.9% below entry)\n  Target 1 (T1):  $101.49 | Est. 6 days | Take 40% (Stop to BE)\n  Target 2 (T2):  $106.40 | Est. 24 days | Take 40%\n  Target 3 (T3):  $112.83 | Est. 45 days | Runner 20%\n  Risk/Reward:    1 : 2.32\n  Position size:  0 shares on $100,000 portfolio risking 1% ($0.00)\n  Execution:      not measurable \u2014 this platform holds end-of-day prices only, with no order book, quote feed or fill record\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nCONVICTION GRADE: SKIP-Grade\nTRADE THESIS: NTR exhibits high structural confluence with Earnings-Driven aligning above ascending moving averages. In the current WEAK_BULL macro context (20d adverse hazard: 10.2%), measured support at $94.95 offers asymmetric risk/reward into upper channel resistance.\nINVALIDATION: A daily closing price below $93.17 or two consecutive closes back below $94.95 immediately invalidates the trade.",
@@ -1608,7 +1601,7 @@
       "action": "CAUTION_THROTTLE",
       "size_multiplier": 0.5,
       "primary_driver": "prox_52w (-0.16, impact +)",
-      "calibrated_at": "2026-12-06T19:55:42.862190+00:00"
+      "calibrated_at": "2026-12-07T21:41:51.787713+00:00"
     }
   },
   "disclaimers": {

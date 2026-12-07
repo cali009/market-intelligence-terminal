@@ -191,3 +191,40 @@ The Phase 26 subsystem is engineered in strict accordance with North American se
 2. **SEC Publisher Exclusion (*Lowe v. SEC*, 472 U.S. 181; Section 202(a)(11)(D))**:
    - The platform distributes regular, bona fide publications containing impersonal analysis of securities to non-personalized subscribers.
    - The automated `ImpersonalAdviceLinter` runs in CI/CD, guaranteeing zero promotional, promissory, or advisory phrasing violations.
+
+---
+
+## 4. FX PROVENANCE & CURRENCY CONVERSION
+
+Every figure in this subsystem that mixes USD and CAD holdings depends on one
+number: the Bank of Canada `FXUSDCAD` rate used to convert the CAD leg. That
+number is now published with the date it was observed.
+
+### 4.1 Persistence
+
+`macro_observation` is written by `BankOfCanadaValetAdapter.sync()`, called from
+the daily pipeline's Step 1. A BoC vendor outage does not abort the sync: the
+previously stored rows remain the fallback and the observation date published
+alongside the rate says how old it is. Only a total failure that leaves nothing
+stored is fatal.
+
+### 4.2 No fabricated rate
+
+The portfolio engine previously returned a hard-coded `1.4136` whenever the
+`macro_observation` table could not be read, publishing an invented exchange
+rate as though it had been observed. That constant is gone. The engine now
+fails closed with a `RuntimeError` naming the missing series, and the browser
+applies no currency conversion at all when no observed rate is published.
+
+### 4.3 What the tab shows
+
+The Portfolio Intelligence tab's header badge renders the rate and the date it
+was observed — `FX: 1.4239 CAD/USD · 2026-12-07` — and turns amber when the
+observation is more than seven days old. The FX panel repeats the observation
+date and source. The DUAL-CURRENCY disclaimer names the date.
+
+A rate without a date cannot be audited, and a reader cannot distinguish a
+current rate from one that has been sitting in the database for weeks. That
+distinction is what hid this defect.
+
+Full detail: `docs/fx_staleness_fix.md`.

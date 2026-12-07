@@ -6,17 +6,17 @@
       "market": "US",
       "primary_source": "Yahoo Finance via the unofficial chart API (query1.finance.yahoo.com), end-of-day",
       "status": "HEALTHY",
-      "freshness_hours": 67.9,
-      "staleness_badge": "CLOSED_MARKET",
-      "staleness_reason": "No session since the 2026-12-04 close -- the market is shut for the weekend. This is the most recent close that exists.",
-      "market_closed": true,
-      "market_state": "CLOSED_WEEKEND",
+      "freshness_hours": 93.7,
+      "staleness_badge": "UNVERIFIED_GAP",
+      "staleness_reason": "1 weekday(s) have passed since the newest bar and lie beyond the end of the ingested history (2026-12-07). None of them is a holiday under the exchange's published holiday rule, so either the exchange closed ad hoc -- which no rule can predict -- or a close was missed. Which cannot be established from the data held, so this is reported as unverified rather than excused as a closed market.",
+      "market_closed": false,
+      "market_state": "AFTER_HOURS",
       "market_state_detail": {
-        "local_time": "2026-12-06 14:55 EST",
+        "local_time": "2026-12-07 16:42 EST",
         "session_local": "NYSE/Nasdaq regular session 09:30-16:00 ET",
         "holiday_modelled": true,
         "sessions_completed_since_last_bar": 0,
-        "weekdays_unverified": 0
+        "weekdays_unverified": 1
       },
       "last_synced_at": "2026-12-04 (exchange close, end-of-day)",
       "records_count": 128492,
@@ -30,17 +30,17 @@
       "market": "CA",
       "primary_source": "Yahoo Finance via the unofficial chart API (query1.finance.yahoo.com), end-of-day",
       "status": "HEALTHY",
-      "freshness_hours": 67.9,
-      "staleness_badge": "CLOSED_MARKET",
-      "staleness_reason": "No session since the 2026-12-04 close -- the market is shut for the weekend. This is the most recent close that exists.",
-      "market_closed": true,
-      "market_state": "CLOSED_WEEKEND",
+      "freshness_hours": 93.7,
+      "staleness_badge": "UNVERIFIED_GAP",
+      "staleness_reason": "1 weekday(s) have passed since the newest bar and lie beyond the end of the ingested history (2026-12-07). None of them is a holiday under the exchange's published holiday rule, so either the exchange closed ad hoc -- which no rule can predict -- or a close was missed. Which cannot be established from the data held, so this is reported as unverified rather than excused as a closed market.",
+      "market_closed": false,
+      "market_state": "AFTER_HOURS",
       "market_state_detail": {
-        "local_time": "2026-12-06 14:55 EST",
+        "local_time": "2026-12-07 16:42 EST",
         "session_local": "TSX regular session 09:30-16:00 ET",
         "holiday_modelled": true,
         "sessions_completed_since_last_bar": 0,
-        "weekdays_unverified": 0
+        "weekdays_unverified": 1
       },
       "last_synced_at": "2026-12-04 (exchange close, end-of-day)",
       "records_count": 75402,
@@ -54,9 +54,9 @@
       "market": "US",
       "primary_source": "SEC EDGAR (data.sec.gov submissions and companyfacts APIs), public XBRL",
       "status": "HEALTHY",
-      "freshness_hours": 1553.6,
+      "freshness_hours": 1579.4,
       "staleness_badge": "STALE",
-      "last_synced_at": "2026-12-06 19:55:48 EST",
+      "last_synced_at": "2026-12-07 21:42:00 EST",
       "records_count": 67,
       "coverage_pct": null,
       "notes": "Strict 10 req/s rate-limited ingestion with declared User-Agent."
@@ -67,10 +67,10 @@
       "market": "MACRO",
       "primary_source": "Bank of Canada Valet REST API (public, free)",
       "status": "HEALTHY",
-      "freshness_hours": 1771.9,
-      "staleness_badge": "STALE",
-      "last_synced_at": "2026-09-24 16:35:00 EST",
-      "records_count": 30,
+      "freshness_hours": 21.7,
+      "staleness_badge": "FRESH",
+      "last_synced_at": "2026-12-07 16:35:00 EST",
+      "records_count": 120,
       "coverage_pct": null,
       "notes": "Overnight policy rate, GoC benchmark bond yields, and CAD/USD exchange rate."
     }
@@ -116,5 +116,5 @@
       "resolution_notes": "Automated validation gate passed."
     }
   ],
-  "generated_at": "2026-12-06 19:55:48 EST"
+  "generated_at": "2026-12-07 21:42:00 EST"
 }

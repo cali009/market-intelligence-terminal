@@ -4,8 +4,8 @@
   "country": "CA",
   "currency": "CAD",
   "name": "Agnico Eagle Mines Limited",
-  "as_of_date": "2026-12-06",
-  "generated_at": "2026-12-06T19:53:44.794149+00:00",
+  "as_of_date": "2026-12-07",
+  "generated_at": "2026-12-07T21:39:14.054871+00:00",
   "latest_metrics": {
     "trading_date": "2026-12-04",
     "open": 258.4700012207031,
@@ -306,8 +306,8 @@
   },
   "fundamental_dossier": {
     "symbol": "AEM",
-    "as_of_date": "2026-12-06",
-    "filing_date": "2026-12-06",
+    "as_of_date": "2026-12-07",
+    "filing_date": "2026-12-07",
     "currency": "CAD",
     "fiscal_period": "FY",
     "fiscal_year": 2025,
@@ -366,7 +366,7 @@
     "amihud_illiquidity": 0.0027,
     "dominant_cycle_bars": 14,
     "gjr_garch_gamma": 0.22,
-    "last_updated": "2026-12-06T19:55:29.544171+00:00"
+    "last_updated": "2026-12-07T21:41:33.146771+00:00"
   },
   "conformal_bounds": {
     "symbol": "AEM",
@@ -383,64 +383,49 @@
     "adapted_alpha": 0.145,
     "volatility_expansion_warning": false,
     "invalidation_status": "BOUNDS_INTACT",
-    "calibrated_at": "2026-12-06T19:55:29.554359+00:00"
+    "calibrated_at": "2026-12-07T21:41:33.166407+00:00"
   },
   "cross_border_parity": null,
   "shap_attribution": {
     "symbol": "AEM",
-    "base_value": 35.24,
-    "model_score": 35.6,
-    "top_drivers": [
+    "base_value": 24.32,
+    "model_score": 4.8,
+    "top_drivers": [],
+    "top_detractors": [
       {
         "feature_name": "trend_sma200_ratio",
         "feature_label": "Trend vs 200DMA",
-        "feature_value": 1.007,
-        "shap_contribution": 4.97,
-        "direction": "POSITIVE"
-      },
-      {
-        "feature_name": "momentum_rsi",
-        "feature_label": "14-Day RSI Momentum",
-        "feature_value": 57.2,
-        "shap_contribution": 2.02,
-        "direction": "POSITIVE"
-      },
-      {
-        "feature_name": "fractional_d",
-        "feature_label": "Fractional Memory Order d*",
-        "feature_value": 0.5,
-        "shap_contribution": 1.89,
-        "direction": "POSITIVE"
-      }
-    ],
-    "top_detractors": [
-      {
-        "feature_name": "proximity_52w",
-        "feature_label": "Proximity to 52W High",
-        "feature_value": -0.255,
-        "shap_contribution": -9.8,
+        "feature_value": 0.897,
+        "shap_contribution": -10.2,
         "direction": "NEGATIVE"
       },
       {
-        "feature_name": "hurst_persistence",
-        "feature_label": "Lo HAC Hurst Exponent",
-        "feature_value": 0.424,
-        "shap_contribution": -0.07,
+        "feature_name": "proximity_52w",
+        "feature_label": "Proximity to 52W High",
+        "feature_value": -0.333,
+        "shap_contribution": -7.31,
+        "direction": "NEGATIVE"
+      },
+      {
+        "feature_name": "mtf_confluence",
+        "feature_label": "Multi-Timeframe Confluence",
+        "feature_value": 0.0,
+        "shap_contribution": -1.2,
         "direction": "NEGATIVE"
       }
     ],
     "all_attributions": {
-      "trend_sma200_ratio": 4.97,
-      "momentum_rsi": 2.02,
-      "proximity_52w": -9.8,
-      "mtf_confluence": 0.0,
+      "trend_sma200_ratio": -10.2,
+      "momentum_rsi": -0.73,
+      "proximity_52w": -7.31,
+      "mtf_confluence": -1.2,
       "roic_pct": 0.0,
       "pe_multiple": 0.0,
       "pe_imputed": 0.0,
-      "hurst_persistence": -0.07,
-      "fractional_d": 1.89,
-      "amihud_illiquidity": 1.34,
-      "conformal_rr": 0.0,
+      "hurst_persistence": 0.0,
+      "fractional_d": 0.0,
+      "amihud_illiquidity": 0.0,
+      "conformal_rr": -0.05,
       "dual_basis_bps": 0.0
     }
   },
@@ -457,7 +442,7 @@
     "cross_border_parity_stretch": false,
     "basis_spread_bps": null,
     "basis_zscore": null,
-    "shap_detractor_drag_pts": -9.87,
+    "shap_detractor_drag_pts": -18.71,
     "primary_risk_driver": "Hurst Memory Flip (H=0.424)",
     "actionable_mitigation": "Idiosyncratic memory flip or volatility expansion active; 50% exposure haircut recommended by systematic risk budget.",
     "as_of_date": "2026-09-25"
@@ -1473,8 +1458,8 @@
     "exchange": "TSX",
     "country": "CA",
     "currency": "CAD",
-    "as_of_date": "2026-12-06",
-    "generated_at": "2026-12-06T19:55:29.568222+00:00",
+    "as_of_date": "2026-12-07",
+    "generated_at": "2026-12-07T21:41:33.192359+00:00",
     "conviction_grade": "SKIP",
     "aligned_layers_count": 2,
     "formatted_card": "TICKER: AEM\nREGIME: WEAK_BULL (VIX: Medium | Risk-ON | Rates: Paused | Market Trend: Bull | 20d Adverse Hazard: 10.2%)\nPATTERN TYPE: Archetype B: Natural Resources & Energy (Cycle Mean-Reversion) \u2014 Mean-Reversion\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nSIGNAL SUMMARY:\n  Technical:    BULLISH \u2014 Stacked MAs (Short-Term Bullish), RSI 57.2 equilibrium, price structure holding above key support.\n  Fundamental:  6.0/10 \u2014 Stable financial quality (Score 6.0/10); P/E N/Ax balanced by operational cash flow.\n  Sentiment:    0.00 (NEUTRAL) \u2014 Routine regulatory reporting schedule; no material catalyst in last 30 days.\n  Historical:   50.8% Win Rate (10 sample size, E[R]: +0.28R)\n  Regime fit:   YES\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nTRADE PLAN:\n  Entry zone:     $258.71 \u2013 $262.59\n  Entry trigger:  Bullish rejection hammer wick at lower support ($256.64) with RSI recovering above 35.\n  Stop loss:      $240.63 (7.0% below entry)\n  Target 1 (T1):  $280.41 | Est. 6 days | Take 40% (Stop to BE)\n  Target 2 (T2):  $303.91 | Est. 24 days | Take 40%\n  Target 3 (T3):  $334.65 | Est. 45 days | Runner 20%\n  Risk/Reward:    1 : 2.32\n  Position size:  0 shares on $100,000 portfolio risking 1% ($0.00)\n  Execution:      not measurable \u2014 this platform holds end-of-day prices only, with no order book, quote feed or fill record\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nCONVICTION GRADE: SKIP-Grade\nTRADE THESIS: AEM exhibits high structural confluence with Mean-Reversion aligning above ascending moving averages. In the current WEAK_BULL macro context (20d adverse hazard: 10.2%), measured support at $256.64 offers asymmetric risk/reward into upper channel resistance.\nINVALIDATION: A daily closing price below $240.63 or two consecutive closes back below $256.64 immediately invalidates the trade.",
@@ -1607,7 +1592,7 @@
       "action": "CAUTION_THROTTLE",
       "size_multiplier": 0.5,
       "primary_driver": "prox_52w (-0.25, impact +)",
-      "calibrated_at": "2026-12-06T19:55:29.844789+00:00"
+      "calibrated_at": "2026-12-07T21:41:33.580918+00:00"
     }
   },
   "disclaimers": {

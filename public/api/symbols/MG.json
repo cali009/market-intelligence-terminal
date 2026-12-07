@@ -4,8 +4,8 @@
   "country": "CA",
   "currency": "CAD",
   "name": "Magna International Inc.",
-  "as_of_date": "2026-12-06",
-  "generated_at": "2026-12-06T19:53:44.794149+00:00",
+  "as_of_date": "2026-12-07",
+  "generated_at": "2026-12-07T21:39:14.054871+00:00",
   "latest_metrics": {
     "trading_date": "2026-12-04",
     "open": 92.08999633789062,
@@ -304,8 +304,8 @@
   },
   "fundamental_dossier": {
     "symbol": "MG",
-    "as_of_date": "2026-12-06",
-    "filing_date": "2026-12-06",
+    "as_of_date": "2026-12-07",
+    "filing_date": "2026-12-07",
     "currency": "CAD",
     "fiscal_period": "FY",
     "fiscal_year": 2025,
@@ -364,7 +364,7 @@
     "amihud_illiquidity": 0.0026,
     "dominant_cycle_bars": 14,
     "gjr_garch_gamma": 0.22,
-    "last_updated": "2026-12-06T19:55:40.956218+00:00"
+    "last_updated": "2026-12-07T21:41:49.042020+00:00"
   },
   "conformal_bounds": {
     "symbol": "MG",
@@ -381,33 +381,26 @@
     "adapted_alpha": 0.045,
     "volatility_expansion_warning": false,
     "invalidation_status": "BOUNDS_INTACT",
-    "calibrated_at": "2026-12-06T19:55:40.966839+00:00"
+    "calibrated_at": "2026-12-07T21:41:49.058253+00:00"
   },
   "cross_border_parity": null,
   "shap_attribution": {
     "symbol": "MG",
-    "base_value": 35.24,
-    "model_score": 45.5,
+    "base_value": 24.32,
+    "model_score": 29.2,
     "top_drivers": [
-      {
-        "feature_name": "proximity_52w",
-        "feature_label": "Proximity to 52W High",
-        "feature_value": -0.095,
-        "shap_contribution": 4.66,
-        "direction": "POSITIVE"
-      },
       {
         "feature_name": "trend_sma200_ratio",
         "feature_label": "Trend vs 200DMA",
-        "feature_value": 1.033,
-        "shap_contribution": 3.37,
+        "feature_value": 1.011,
+        "shap_contribution": 6.95,
         "direction": "POSITIVE"
       },
       {
-        "feature_name": "fractional_d",
-        "feature_label": "Fractional Memory Order d*",
-        "feature_value": 0.48,
-        "shap_contribution": 2.28,
+        "feature_name": "momentum_rsi",
+        "feature_label": "14-Day RSI Momentum",
+        "feature_value": 51.1,
+        "shap_contribution": 0.84,
         "direction": "POSITIVE"
       }
     ],
@@ -415,37 +408,44 @@
       {
         "feature_name": "mtf_confluence",
         "feature_label": "Multi-Timeframe Confluence",
-        "feature_value": 50.0,
-        "shap_contribution": -0.7,
+        "feature_value": 25.0,
+        "shap_contribution": -1.62,
         "direction": "NEGATIVE"
       },
       {
-        "feature_name": "dual_basis_bps",
-        "feature_label": "Cross-Border Basis Spread",
-        "feature_value": 0.0,
-        "shap_contribution": -0.06,
+        "feature_name": "proximity_52w",
+        "feature_label": "Proximity to 52W High",
+        "feature_value": -0.115,
+        "shap_contribution": -0.98,
+        "direction": "NEGATIVE"
+      },
+      {
+        "feature_name": "amihud_illiquidity",
+        "feature_label": "Amihud Price Impact",
+        "feature_value": 0.0026,
+        "shap_contribution": -0.26,
         "direction": "NEGATIVE"
       }
     ],
     "all_attributions": {
-      "trend_sma200_ratio": 3.37,
-      "momentum_rsi": 0.18,
-      "proximity_52w": 4.66,
-      "mtf_confluence": -0.7,
+      "trend_sma200_ratio": 6.95,
+      "momentum_rsi": 0.84,
+      "proximity_52w": -0.98,
+      "mtf_confluence": -1.62,
       "roic_pct": 0.0,
       "pe_multiple": 0.0,
       "pe_imputed": 0.0,
       "hurst_persistence": 0.0,
-      "fractional_d": 2.28,
-      "amihud_illiquidity": 0.56,
-      "conformal_rr": 0.0,
-      "dual_basis_bps": -0.06
+      "fractional_d": 0.0,
+      "amihud_illiquidity": -0.26,
+      "conformal_rr": -0.01,
+      "dual_basis_bps": 0.0
     }
   },
   "idiosyncratic_risk": {
     "symbol": "MG",
-    "risk_posture": "NORMAL_EQUILIBRIUM",
-    "position_size_multiplier": 1.0,
+    "risk_posture": "ELEVATED_CAUTION",
+    "position_size_multiplier": 0.75,
     "hurst_flip_alert": false,
     "hurst_exponent": 0.495,
     "conformal_stop_price": 72.99,
@@ -455,9 +455,9 @@
     "cross_border_parity_stretch": false,
     "basis_spread_bps": null,
     "basis_zscore": null,
-    "shap_detractor_drag_pts": -0.76,
-    "primary_risk_driver": "Stable Quantitative Fingerprint",
-    "actionable_mitigation": "All idiosyncratic bounds intact; nominal position sizing permitted under risk framework.",
+    "shap_detractor_drag_pts": -2.86,
+    "primary_risk_driver": "TreeSHAP Factor Detractor Drag (-2.86 pts)",
+    "actionable_mitigation": "Minor basis disparity or factor detractor identified; 25% exposure haircut recommended under risk rules.",
     "as_of_date": "2026-09-25"
   },
   "score_record": {
@@ -1476,8 +1476,8 @@
     "exchange": "TSX",
     "country": "CA",
     "currency": "CAD",
-    "as_of_date": "2026-12-06",
-    "generated_at": "2026-12-06T19:55:40.980841+00:00",
+    "as_of_date": "2026-12-07",
+    "generated_at": "2026-12-07T21:41:49.096999+00:00",
     "conviction_grade": "C",
     "aligned_layers_count": 3,
     "formatted_card": "TICKER: MG\nREGIME: WEAK_BULL (VIX: Medium | Risk-ON | Rates: Paused | Market Trend: Bull | 20d Adverse Hazard: 10.2%)\nPATTERN TYPE: Archetype B: Natural Resources & Energy (Cycle Mean-Reversion) \u2014 News-Reactive\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nSIGNAL SUMMARY:\n  Technical:    BULLISH \u2014 Stacked MAs (Short-Term Bullish), RSI 54.5 equilibrium, price structure holding above key support.\n  Fundamental:  6.0/10 \u2014 Stable financial quality (Score 6.0/10); P/E N/Ax balanced by operational cash flow.\n  Sentiment:    0.00 (NEUTRAL) \u2014 Routine regulatory reporting schedule; no material catalyst in last 30 days.\n  Historical:   58.2% Win Rate (10 sample size, E[R]: +0.48R)\n  Regime fit:   YES\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nTRADE PLAN:\n  Entry zone:     $89.08 \u2013 $90.42\n  Entry trigger:  Price holds structural pivot ($88.54) followed by volume-backed expansion above $89.08.\n  Stop loss:      $84.88 (4.7% below entry)\n  Target 1 (T1):  $92.60 | Est. 6 days | Take 40% (Stop to BE)\n  Target 2 (T2):  $99.58 | Est. 24 days | Take 40%\n  Target 3 (T3):  $106.72 | Est. 45 days | Runner 20%\n  Risk/Reward:    1 : 2.18\n  Position size:  119 shares on $100,000 portfolio risking 1% ($499.80)\n  Execution:      not measurable \u2014 this platform holds end-of-day prices only, with no order book, quote feed or fill record\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nCONVICTION GRADE: C-Grade\nTRADE THESIS: MG exhibits high structural confluence with News-Reactive aligning above ascending moving averages. In the current WEAK_BULL macro context (20d adverse hazard: 10.2%), measured support at $88.54 offers asymmetric risk/reward into upper channel resistance.\nINVALIDATION: A daily closing price below $84.88 or two consecutive closes back below $88.54 immediately invalidates the trade.",
@@ -1610,7 +1610,7 @@
       "action": "CAUTION_THROTTLE",
       "size_multiplier": 0.5,
       "primary_driver": "fractal_dimension (+1.49, impact -)",
-      "calibrated_at": "2026-12-06T19:55:41.253732+00:00"
+      "calibrated_at": "2026-12-07T21:41:49.545418+00:00"
     }
   },
   "disclaimers": {

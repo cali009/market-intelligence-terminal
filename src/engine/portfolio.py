@@ -23,6 +23,7 @@ from datetime import datetime, timezone
 from typing import Dict, List, Any, Optional, Tuple, Literal
 
 from src.data.db import db
+from src.data.boc_valet import BankOfCanadaValetAdapter
 from src.engine.exit_engine import exit_signal_engine
 from src.compliance.linter import linter
 from src.models.schemas import PortfolioHoldingRecord, PortfolioAnalyticsReport
@@ -35,26 +36,51 @@ class PortfolioIntelligenceEngine:
     """
 
     def __init__(self):
-        self.default_fx_rate = 1.4136  # CAD per USD fallback
+        # There is deliberately no fallback FX constant. The previous code
+        # returned a hard-coded 1.4136 whenever the macro_observation table
+        # could not be read, which meant a database fault or an empty table
+        # silently published an invented exchange rate as though it had been
+        # observed. The rate now comes from a stored Bank of Canada Valet
+        # observation or the caller is told there is none.
+        self.boc_adapter = BankOfCanadaValetAdapter()
 
     def get_cad_usd_rate(self) -> float:
-        """Fetch the most recent Bank of Canada CAD/USD exchange rate from database."""
-        conn = db.get_connection()
-        try:
-            cur = conn.cursor()
-            cur.execute("""
-                SELECT value FROM macro_observation 
-                WHERE series_id = 'FXUSDCAD' 
-                ORDER BY observation_date DESC LIMIT 1
-            """)
-            row = cur.fetchone()
-            if row and row[0]:
-                return float(row[0])
-            return self.default_fx_rate
-        except Exception:
-            return self.default_fx_rate
-        finally:
-            conn.close()
+        """
+        The most recent stored Bank of Canada CAD/USD rate.
+
+        Raises RuntimeError when no observation is stored. A portfolio whose
+        CAD leg is converted at an invented rate is not a portfolio figure at
+        all, so this fails closed rather than substituting a constant.
+        """
+        obs = self.boc_adapter.latest_observation("FXUSDCAD")
+        if obs is None:
+            raise RuntimeError(
+                "No Bank of Canada CAD/USD observation (FXUSDCAD) is stored in "
+                "macro_observation, so CAD holdings cannot be converted. Run the "
+                "daily pipeline's macro sync, or scripts/sync_macro_and_fundamentals.py."
+            )
+        return float(obs["value"])
+
+    def get_cad_usd_quote(self) -> Dict[str, Any]:
+        """
+        The stored CAD/USD rate together with the date it was observed.
+
+        The date is what makes the number auditable: a rate from three weeks
+        ago is still the best available rate, but the reader has to be able to
+        see that it is three weeks old.
+        """
+        obs = self.boc_adapter.latest_observation("FXUSDCAD")
+        if obs is None:
+            raise RuntimeError(
+                "No Bank of Canada CAD/USD observation (FXUSDCAD) is stored in "
+                "macro_observation, so CAD holdings cannot be converted."
+            )
+        return {
+            "rate": float(obs["value"]),
+            "observation_date": obs["observation_date"],
+            "source": obs["source"],
+            "age_days": self.boc_adapter.observation_age_days("FXUSDCAD"),
+        }
 
     def get_security_metadata(self, symbol: str) -> Optional[Dict[str, Any]]:
         """Fetch security metadata (country, exchange, currency, sector, name)."""
@@ -492,7 +518,8 @@ class PortfolioIntelligenceEngine:
         Execute end-to-end multi-asset portfolio risk analytics,
         reconciling all risk metrics, component VaR, betas, FX exposure, and stress tests.
         """
-        fx_rate = self.get_cad_usd_rate()
+        fx_quote = self.get_cad_usd_quote()
+        fx_rate = fx_quote["rate"]
 
         # Step 1: Benchmark returns for SPY (US) and XIU (CA)
         spy_hist = self.get_price_history_and_metrics("SPY", limit=80)
@@ -656,6 +683,9 @@ class PortfolioIntelligenceEngine:
 
         # FX Exposure
         fx_report = self.calculate_fx_exposure(enriched_holdings, base_currency, fx_rate)
+        fx_report["cad_usd_rate_observation_date"] = fx_quote["observation_date"]
+        fx_report["cad_usd_rate_source"] = fx_quote["source"]
+        fx_report["cad_usd_rate_age_days"] = fx_quote["age_days"]
 
         # Stress Replays
         stress_replays = self.calculate_stress_replays(enriched_holdings, weights, total_market_val_base)
@@ -663,11 +693,25 @@ class PortfolioIntelligenceEngine:
         # Drawdown Circuit Breakers
         circuit_breakers = self.evaluate_circuit_breakers(current_drawdown_pct, risk_profile)
 
+        # The FX observation date is stated explicitly. A rate without its date
+        # cannot be audited, and a reader has no way to tell a current rate
+        # from one that has been sitting in the database for weeks.
+        fx_age_note = (
+            f" (observed {fx_quote['observation_date']})"
+            if fx_quote.get("observation_date")
+            else ""
+        )
+        fx_age_clause = (
+            f" That observation is {fx_quote['age_days']} days old."
+            if isinstance(fx_quote.get("age_days"), int) and fx_quote["age_days"] > 0
+            else ""
+        )
+
         # Disclaimers
         disclaimers = [
             "HYPOTHETICAL PORTFOLIO ANALYTICS: Risk contribution, betas, and stress replays are mathematical approximations based on historical data. They do not forecast future performance.",
             "IMPERSONAL DECISION-SUPPORT ONLY: Outputs constitute impersonal quantitative decision-support research and do not provide suitability determinations under CSA Staff Notice 31-369 or SEC Rule 206(4)-1. Sizing and risk management remain the sole responsibility of the user.",
-            f"DUAL-CURRENCY CONVERSION: Valuations converted at Bank of Canada Valet rate {fx_rate:.4f} CAD per USD. Unhedged foreign currency exchange rate fluctuations may impact realized returns.",
+            f"DUAL-CURRENCY CONVERSION: Valuations converted at Bank of Canada Valet rate {fx_rate:.4f} CAD per USD{fx_age_note}.{fx_age_clause} Unhedged foreign currency exchange rate fluctuations may impact realized returns.",
         ]
 
         # Verify compliance linter clean

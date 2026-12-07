@@ -1,11 +1,11 @@
 {
-  "as_of_date": "2026-12-06",
-  "generated_at": "2026-12-06T19:56:34.891294+00:00",
+  "as_of_date": "2026-12-07",
+  "generated_at": "2026-12-07T21:43:02.859071+00:00",
   "active_alerts_count": 126,
   "alerts": [
     {
-      "alert_id": "ALT_2026-12-06_AAPL_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_AAPL_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "AAPL",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -16,7 +16,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "AAPL:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "AAPL:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -27,8 +27,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_MSFT_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_MSFT_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "MSFT",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -39,7 +39,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "MSFT:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "MSFT:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -50,8 +50,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_NVDA_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_NVDA_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "NVDA",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -62,7 +62,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "NVDA:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "NVDA:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -73,8 +73,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_AMZN_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_AMZN_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "AMZN",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -85,7 +85,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "AMZN:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "AMZN:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -96,8 +96,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_GOOGL_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_GOOGL_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "GOOGL",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -108,7 +108,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "GOOGL:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "GOOGL:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -119,8 +119,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_JPM_BREAKOUT_F",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_JPM_BREAKOUT_F",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "JPM",
       "taxonomy": "EXIT_TRIGGER_ESCALATION",
       "severity": "WARNING",
@@ -131,7 +131,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "JPM:BREAKOUT_FAILURE:2026-12-06",
+      "dedupe_key": "JPM:BREAKOUT_FAILURE:2026-12-07",
       "data_payload": {
         "predicate": "BREAKOUT_FAILURE",
         "action": "DE_RISK_50_PCT",
@@ -142,8 +142,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_JPM_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_JPM_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "JPM",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -154,7 +154,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "JPM:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "JPM:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -165,8 +165,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_XOM_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_XOM_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "XOM",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -177,7 +177,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "XOM:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "XOM:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -188,8 +188,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_SPY_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_SPY_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "SPY",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -200,7 +200,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "SPY:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "SPY:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -211,8 +211,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_QQQ_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_QQQ_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "QQQ",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -223,7 +223,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "QQQ:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "QQQ:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -234,8 +234,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_ABBV_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_ABBV_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "ABBV",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -246,7 +246,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "ABBV:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "ABBV:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -257,8 +257,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_ABT_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_ABT_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "ABT",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -269,7 +269,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "ABT:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "ABT:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -280,8 +280,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_ACN_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_ACN_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "ACN",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -292,7 +292,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "ACN:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "ACN:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -303,8 +303,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_ADBE_BREAKOUT_F",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_ADBE_BREAKOUT_F",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "ADBE",
       "taxonomy": "EXIT_TRIGGER_ESCALATION",
       "severity": "WARNING",
@@ -315,7 +315,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "ADBE:BREAKOUT_FAILURE:2026-12-06",
+      "dedupe_key": "ADBE:BREAKOUT_FAILURE:2026-12-07",
       "data_payload": {
         "predicate": "BREAKOUT_FAILURE",
         "action": "DE_RISK_50_PCT",
@@ -326,8 +326,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_ADBE_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_ADBE_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "ADBE",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -338,7 +338,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "ADBE:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "ADBE:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -349,8 +349,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_AMAT_BREAKOUT_F",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_AMAT_BREAKOUT_F",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "AMAT",
       "taxonomy": "EXIT_TRIGGER_ESCALATION",
       "severity": "WARNING",
@@ -361,7 +361,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "AMAT:BREAKOUT_FAILURE:2026-12-06",
+      "dedupe_key": "AMAT:BREAKOUT_FAILURE:2026-12-07",
       "data_payload": {
         "predicate": "BREAKOUT_FAILURE",
         "action": "DE_RISK_50_PCT",
@@ -372,8 +372,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_AMAT_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_AMAT_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "AMAT",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -384,7 +384,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "AMAT:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "AMAT:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -395,8 +395,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_AMD_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_AMD_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "AMD",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -407,7 +407,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "AMD:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "AMD:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -418,8 +418,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_AMGN_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_AMGN_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "AMGN",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -430,7 +430,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "AMGN:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "AMGN:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -441,8 +441,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_AMT_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_AMT_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "AMT",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -453,7 +453,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "AMT:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "AMT:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -464,8 +464,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_ANET_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_ANET_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "ANET",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -476,7 +476,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "ANET:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "ANET:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -487,8 +487,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_AVGO_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_AVGO_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "AVGO",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -499,7 +499,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "AVGO:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "AVGO:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -510,8 +510,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_AXP_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_AXP_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "AXP",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -522,7 +522,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "AXP:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "AXP:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -533,8 +533,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_BA_BREAKOUT_F",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_BA_BREAKOUT_F",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "BA",
       "taxonomy": "EXIT_TRIGGER_ESCALATION",
       "severity": "WARNING",
@@ -545,7 +545,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "BA:BREAKOUT_FAILURE:2026-12-06",
+      "dedupe_key": "BA:BREAKOUT_FAILURE:2026-12-07",
       "data_payload": {
         "predicate": "BREAKOUT_FAILURE",
         "action": "DE_RISK_50_PCT",
@@ -556,8 +556,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_BA_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_BA_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "BA",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -568,7 +568,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "BA:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "BA:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -579,8 +579,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_BAC_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_BAC_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "BAC",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -591,7 +591,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "BAC:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "BAC:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -602,8 +602,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_BKNG_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_BKNG_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "BKNG",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -614,7 +614,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "BKNG:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "BKNG:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -625,8 +625,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_BLK_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_BLK_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "BLK",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -637,7 +637,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "BLK:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "BLK:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -648,8 +648,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_BMY_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_BMY_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "BMY",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -660,7 +660,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "BMY:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "BMY:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -671,8 +671,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_BNY_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_BNY_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "BNY",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -683,7 +683,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "BNY:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "BNY:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -694,8 +694,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_BRK-B_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_BRK-B_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "BRK-B",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -706,7 +706,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "BRK-B:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "BRK-B:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -717,8 +717,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_C_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_C_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "C",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -729,7 +729,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "C:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "C:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -740,8 +740,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_CAT_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_CAT_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "CAT",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -752,7 +752,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "CAT:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "CAT:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -763,8 +763,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_CMCSA_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_CMCSA_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "CMCSA",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -775,7 +775,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "CMCSA:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "CMCSA:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -786,8 +786,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_COF_BREAKOUT_F",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_COF_BREAKOUT_F",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "COF",
       "taxonomy": "EXIT_TRIGGER_ESCALATION",
       "severity": "WARNING",
@@ -798,7 +798,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "COF:BREAKOUT_FAILURE:2026-12-06",
+      "dedupe_key": "COF:BREAKOUT_FAILURE:2026-12-07",
       "data_payload": {
         "predicate": "BREAKOUT_FAILURE",
         "action": "DE_RISK_50_PCT",
@@ -809,8 +809,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_COF_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_COF_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "COF",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -821,7 +821,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "COF:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "COF:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -832,8 +832,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_COP_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_COP_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "COP",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -844,7 +844,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "COP:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "COP:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -855,8 +855,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_COST_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_COST_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "COST",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -867,7 +867,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "COST:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "COST:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -878,8 +878,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_CRM_BREAKOUT_F",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_CRM_BREAKOUT_F",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "CRM",
       "taxonomy": "EXIT_TRIGGER_ESCALATION",
       "severity": "WARNING",
@@ -890,7 +890,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "CRM:BREAKOUT_FAILURE:2026-12-06",
+      "dedupe_key": "CRM:BREAKOUT_FAILURE:2026-12-07",
       "data_payload": {
         "predicate": "BREAKOUT_FAILURE",
         "action": "DE_RISK_50_PCT",
@@ -901,8 +901,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_CRM_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_CRM_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "CRM",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -913,7 +913,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "CRM:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "CRM:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -924,8 +924,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_CSCO_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_CSCO_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "CSCO",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -936,7 +936,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "CSCO:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "CSCO:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -947,8 +947,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_CVS_BREAKOUT_F",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_CVS_BREAKOUT_F",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "CVS",
       "taxonomy": "EXIT_TRIGGER_ESCALATION",
       "severity": "WARNING",
@@ -959,7 +959,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "CVS:BREAKOUT_FAILURE:2026-12-06",
+      "dedupe_key": "CVS:BREAKOUT_FAILURE:2026-12-07",
       "data_payload": {
         "predicate": "BREAKOUT_FAILURE",
         "action": "DE_RISK_50_PCT",
@@ -970,8 +970,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_CVS_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_CVS_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "CVS",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -982,7 +982,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "CVS:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "CVS:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -993,8 +993,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_CVX_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_CVX_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "CVX",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -1005,7 +1005,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "CVX:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "CVX:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -1016,8 +1016,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_DE_BREAKOUT_F",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_DE_BREAKOUT_F",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "DE",
       "taxonomy": "EXIT_TRIGGER_ESCALATION",
       "severity": "WARNING",
@@ -1028,7 +1028,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "DE:BREAKOUT_FAILURE:2026-12-06",
+      "dedupe_key": "DE:BREAKOUT_FAILURE:2026-12-07",
       "data_payload": {
         "predicate": "BREAKOUT_FAILURE",
         "action": "DE_RISK_50_PCT",
@@ -1039,8 +1039,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_DE_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_DE_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "DE",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -1051,7 +1051,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "DE:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "DE:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -1062,8 +1062,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_DELL_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_DELL_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "DELL",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -1074,7 +1074,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "DELL:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "DELL:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -1085,8 +1085,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_DHR_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_DHR_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "DHR",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -1097,7 +1097,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "DHR:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "DHR:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -1108,8 +1108,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_DIS_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_DIS_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "DIS",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -1120,7 +1120,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "DIS:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "DIS:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -1131,8 +1131,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_DUK_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_DUK_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "DUK",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -1143,7 +1143,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "DUK:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "DUK:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -1154,8 +1154,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_EMR_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_EMR_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "EMR",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -1166,7 +1166,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "EMR:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "EMR:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -1177,8 +1177,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_FDX_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_FDX_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "FDX",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -1189,7 +1189,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "FDX:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "FDX:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -1200,8 +1200,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_GD_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_GD_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "GD",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -1212,7 +1212,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "GD:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "GD:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -1223,8 +1223,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_GE_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_GE_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "GE",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -1235,7 +1235,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "GE:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "GE:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -1246,8 +1246,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_GEV_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_GEV_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "GEV",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -1258,7 +1258,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "GEV:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "GEV:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -1269,8 +1269,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_GILD_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_GILD_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "GILD",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -1281,7 +1281,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "GILD:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "GILD:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -1292,8 +1292,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_GM_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_GM_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "GM",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -1304,7 +1304,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "GM:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "GM:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -1315,8 +1315,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_GOOG_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_GOOG_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "GOOG",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -1327,7 +1327,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "GOOG:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "GOOG:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -1338,8 +1338,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_GS_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_GS_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "GS",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -1350,7 +1350,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "GS:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "GS:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -1361,8 +1361,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_HD_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_HD_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "HD",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -1373,7 +1373,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "HD:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "HD:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -1384,8 +1384,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_IBM_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_IBM_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "IBM",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -1396,7 +1396,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "IBM:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "IBM:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -1407,8 +1407,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_INTC_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_INTC_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "INTC",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -1419,7 +1419,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "INTC:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "INTC:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -1430,8 +1430,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_INTU_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_INTU_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "INTU",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -1442,7 +1442,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "INTU:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "INTU:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -1453,8 +1453,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_ISRG_BREAKOUT_F",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_ISRG_BREAKOUT_F",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "ISRG",
       "taxonomy": "EXIT_TRIGGER_ESCALATION",
       "severity": "WARNING",
@@ -1465,7 +1465,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "ISRG:BREAKOUT_FAILURE:2026-12-06",
+      "dedupe_key": "ISRG:BREAKOUT_FAILURE:2026-12-07",
       "data_payload": {
         "predicate": "BREAKOUT_FAILURE",
         "action": "DE_RISK_50_PCT",
@@ -1476,8 +1476,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_ISRG_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_ISRG_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "ISRG",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -1488,7 +1488,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "ISRG:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "ISRG:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -1499,8 +1499,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_JNJ_BREAKOUT_F",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_JNJ_BREAKOUT_F",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "JNJ",
       "taxonomy": "EXIT_TRIGGER_ESCALATION",
       "severity": "WARNING",
@@ -1511,7 +1511,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "JNJ:BREAKOUT_FAILURE:2026-12-06",
+      "dedupe_key": "JNJ:BREAKOUT_FAILURE:2026-12-07",
       "data_payload": {
         "predicate": "BREAKOUT_FAILURE",
         "action": "DE_RISK_50_PCT",
@@ -1522,8 +1522,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_JNJ_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_JNJ_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "JNJ",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -1534,7 +1534,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "JNJ:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "JNJ:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -1545,8 +1545,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_KO_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_KO_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "KO",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -1557,7 +1557,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "KO:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "KO:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -1568,8 +1568,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_LIN_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_LIN_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "LIN",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -1580,7 +1580,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "LIN:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "LIN:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -1591,8 +1591,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_LLY_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_LLY_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "LLY",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -1603,7 +1603,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "LLY:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "LLY:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -1614,8 +1614,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_LMT_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_LMT_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "LMT",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -1626,7 +1626,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "LMT:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "LMT:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -1637,8 +1637,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_LOW_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_LOW_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "LOW",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -1649,7 +1649,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "LOW:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "LOW:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -1660,8 +1660,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_LRCX_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_LRCX_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "LRCX",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -1672,7 +1672,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "LRCX:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "LRCX:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -1683,8 +1683,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_MA_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_MA_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "MA",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -1695,7 +1695,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "MA:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "MA:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -1706,8 +1706,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_MA_TARGET_1_H",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_MA_TARGET_1_H",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "MA",
       "taxonomy": "TECHNICAL_BREAKOUT",
       "severity": "NOTICE",
@@ -1716,7 +1716,7 @@
       "channels": [
         "IN_APP"
       ],
-      "dedupe_key": "MA:TARGET_1_HIT_RATCHET:2026-12-06",
+      "dedupe_key": "MA:TARGET_1_HIT_RATCHET:2026-12-07",
       "data_payload": {
         "predicate": "TARGET_1_HIT_RATCHET",
         "action": "TIGHTEN_STOP_TO_BREAKEVEN",
@@ -1727,8 +1727,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_MCD_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_MCD_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "MCD",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -1739,7 +1739,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "MCD:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "MCD:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -1750,8 +1750,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_MDLZ_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_MDLZ_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "MDLZ",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -1762,7 +1762,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "MDLZ:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "MDLZ:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -1773,8 +1773,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_MDT_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_MDT_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "MDT",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -1785,7 +1785,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "MDT:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "MDT:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -1796,8 +1796,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_META_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_META_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "META",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -1808,7 +1808,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "META:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "META:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -1819,8 +1819,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_MMM_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_MMM_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "MMM",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -1831,7 +1831,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "MMM:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "MMM:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -1842,8 +1842,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_MMM_TARGET_1_H",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_MMM_TARGET_1_H",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "MMM",
       "taxonomy": "TECHNICAL_BREAKOUT",
       "severity": "NOTICE",
@@ -1852,7 +1852,7 @@
       "channels": [
         "IN_APP"
       ],
-      "dedupe_key": "MMM:TARGET_1_HIT_RATCHET:2026-12-06",
+      "dedupe_key": "MMM:TARGET_1_HIT_RATCHET:2026-12-07",
       "data_payload": {
         "predicate": "TARGET_1_HIT_RATCHET",
         "action": "TIGHTEN_STOP_TO_BREAKEVEN",
@@ -1863,8 +1863,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_MO_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_MO_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "MO",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -1875,7 +1875,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "MO:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "MO:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -1886,8 +1886,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_MRK_BREAKOUT_F",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_MRK_BREAKOUT_F",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "MRK",
       "taxonomy": "EXIT_TRIGGER_ESCALATION",
       "severity": "WARNING",
@@ -1898,7 +1898,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "MRK:BREAKOUT_FAILURE:2026-12-06",
+      "dedupe_key": "MRK:BREAKOUT_FAILURE:2026-12-07",
       "data_payload": {
         "predicate": "BREAKOUT_FAILURE",
         "action": "DE_RISK_50_PCT",
@@ -1909,8 +1909,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_MRK_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_MRK_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "MRK",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -1921,7 +1921,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "MRK:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "MRK:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -1932,8 +1932,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_MS_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_MS_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "MS",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -1944,7 +1944,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "MS:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "MS:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -1955,8 +1955,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_MU_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_MU_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "MU",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -1967,7 +1967,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "MU:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "MU:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -1978,8 +1978,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_NEE_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_NEE_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "NEE",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -1990,7 +1990,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "NEE:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "NEE:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -2001,8 +2001,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_NFLX_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_NFLX_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "NFLX",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -2013,7 +2013,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "NFLX:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "NFLX:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -2024,8 +2024,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_NOW_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_NOW_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "NOW",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -2036,7 +2036,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "NOW:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "NOW:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -2047,8 +2047,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_ORCL_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_ORCL_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "ORCL",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -2059,7 +2059,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "ORCL:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "ORCL:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -2070,8 +2070,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_PANW_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_PANW_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "PANW",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -2082,7 +2082,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "PANW:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "PANW:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -2093,8 +2093,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_PEP_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_PEP_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "PEP",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -2105,7 +2105,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "PEP:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "PEP:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -2116,8 +2116,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_PFE_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_PFE_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "PFE",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -2128,7 +2128,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "PFE:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "PFE:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -2139,8 +2139,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_PG_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_PG_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "PG",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -2151,7 +2151,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "PG:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "PG:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -2162,8 +2162,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_PLTR_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_PLTR_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "PLTR",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -2174,7 +2174,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "PLTR:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "PLTR:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -2185,8 +2185,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_PM_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_PM_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "PM",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -2197,7 +2197,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "PM:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "PM:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -2208,8 +2208,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_QCOM_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_QCOM_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "QCOM",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -2220,7 +2220,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "QCOM:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "QCOM:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -2231,8 +2231,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_RTX_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_RTX_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "RTX",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -2243,7 +2243,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "RTX:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "RTX:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -2254,8 +2254,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_SBUX_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_SBUX_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "SBUX",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -2266,7 +2266,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "SBUX:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "SBUX:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -2277,8 +2277,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_SCHW_BREAKOUT_F",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_SCHW_BREAKOUT_F",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "SCHW",
       "taxonomy": "EXIT_TRIGGER_ESCALATION",
       "severity": "WARNING",
@@ -2289,7 +2289,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "SCHW:BREAKOUT_FAILURE:2026-12-06",
+      "dedupe_key": "SCHW:BREAKOUT_FAILURE:2026-12-07",
       "data_payload": {
         "predicate": "BREAKOUT_FAILURE",
         "action": "DE_RISK_50_PCT",
@@ -2300,8 +2300,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_SCHW_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_SCHW_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "SCHW",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -2312,7 +2312,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "SCHW:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "SCHW:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -2323,8 +2323,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_SNDK_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_SNDK_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "SNDK",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -2335,7 +2335,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "SNDK:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "SNDK:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -2346,8 +2346,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_SO_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_SO_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "SO",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -2358,7 +2358,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "SO:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "SO:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -2369,8 +2369,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_T_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_T_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "T",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -2381,7 +2381,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "T:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "T:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -2392,8 +2392,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_TMO_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_TMO_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "TMO",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -2404,7 +2404,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "TMO:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "TMO:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -2415,8 +2415,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_TMUS_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_TMUS_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "TMUS",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -2427,7 +2427,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "TMUS:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "TMUS:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -2438,8 +2438,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_TSLA_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_TSLA_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "TSLA",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -2450,7 +2450,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "TSLA:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "TSLA:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -2461,8 +2461,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_TXN_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_TXN_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "TXN",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -2473,7 +2473,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "TXN:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "TXN:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -2484,8 +2484,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_UBER_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_UBER_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "UBER",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -2496,7 +2496,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "UBER:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "UBER:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -2507,8 +2507,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_UNH_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_UNH_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "UNH",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -2519,7 +2519,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "UNH:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "UNH:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -2530,8 +2530,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_UNP_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_UNP_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "UNP",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -2542,7 +2542,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "UNP:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "UNP:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -2553,8 +2553,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_UPS_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_UPS_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "UPS",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -2565,7 +2565,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "UPS:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "UPS:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -2576,8 +2576,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_USB_BREAKOUT_F",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_USB_BREAKOUT_F",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "USB",
       "taxonomy": "EXIT_TRIGGER_ESCALATION",
       "severity": "WARNING",
@@ -2588,7 +2588,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "USB:BREAKOUT_FAILURE:2026-12-06",
+      "dedupe_key": "USB:BREAKOUT_FAILURE:2026-12-07",
       "data_payload": {
         "predicate": "BREAKOUT_FAILURE",
         "action": "DE_RISK_50_PCT",
@@ -2599,8 +2599,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_USB_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_USB_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "USB",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -2611,7 +2611,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "USB:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "USB:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -2622,8 +2622,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_V_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_V_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "V",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -2634,7 +2634,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "V:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "V:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -2645,8 +2645,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_VZ_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_VZ_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "VZ",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -2657,7 +2657,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "VZ:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "VZ:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -2668,8 +2668,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_VZ_TARGET_1_H",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_VZ_TARGET_1_H",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "VZ",
       "taxonomy": "TECHNICAL_BREAKOUT",
       "severity": "NOTICE",
@@ -2678,7 +2678,7 @@
       "channels": [
         "IN_APP"
       ],
-      "dedupe_key": "VZ:TARGET_1_HIT_RATCHET:2026-12-06",
+      "dedupe_key": "VZ:TARGET_1_HIT_RATCHET:2026-12-07",
       "data_payload": {
         "predicate": "TARGET_1_HIT_RATCHET",
         "action": "TIGHTEN_STOP_TO_BREAKEVEN",
@@ -2689,8 +2689,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_WFC_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_WFC_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "WFC",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -2701,7 +2701,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "WFC:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "WFC:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -2712,8 +2712,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_WMT_REGIME_DOW",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_WMT_REGIME_DOW",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "WMT",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -2724,7 +2724,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "WMT:REGIME_DOWNGRADE:2026-12-06",
+      "dedupe_key": "WMT:REGIME_DOWNGRADE:2026-12-07",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
@@ -2735,8 +2735,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_ABX_BREAKOUT_F",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_ABX_BREAKOUT_F",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "ABX",
       "taxonomy": "EXIT_TRIGGER_ESCALATION",
       "severity": "WARNING",
@@ -2747,7 +2747,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "ABX:BREAKOUT_FAILURE:2026-12-06",
+      "dedupe_key": "ABX:BREAKOUT_FAILURE:2026-12-07",
       "data_payload": {
         "predicate": "BREAKOUT_FAILURE",
         "action": "DE_RISK_50_PCT",
@@ -2758,8 +2758,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_BCE_BREAKOUT_F",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_BCE_BREAKOUT_F",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "BCE",
       "taxonomy": "EXIT_TRIGGER_ESCALATION",
       "severity": "WARNING",
@@ -2770,7 +2770,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "BCE:BREAKOUT_FAILURE:2026-12-06",
+      "dedupe_key": "BCE:BREAKOUT_FAILURE:2026-12-07",
       "data_payload": {
         "predicate": "BREAKOUT_FAILURE",
         "action": "DE_RISK_50_PCT",
@@ -2781,8 +2781,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_CVE_BREAKOUT_F",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_CVE_BREAKOUT_F",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "CVE",
       "taxonomy": "EXIT_TRIGGER_ESCALATION",
       "severity": "WARNING",
@@ -2793,7 +2793,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "CVE:BREAKOUT_FAILURE:2026-12-06",
+      "dedupe_key": "CVE:BREAKOUT_FAILURE:2026-12-07",
       "data_payload": {
         "predicate": "BREAKOUT_FAILURE",
         "action": "DE_RISK_50_PCT",
@@ -2804,8 +2804,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_FSV_TARGET_1_H",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_FSV_TARGET_1_H",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "FSV",
       "taxonomy": "TECHNICAL_BREAKOUT",
       "severity": "NOTICE",
@@ -2814,7 +2814,7 @@
       "channels": [
         "IN_APP"
       ],
-      "dedupe_key": "FSV:TARGET_1_HIT_RATCHET:2026-12-06",
+      "dedupe_key": "FSV:TARGET_1_HIT_RATCHET:2026-12-07",
       "data_payload": {
         "predicate": "TARGET_1_HIT_RATCHET",
         "action": "TIGHTEN_STOP_TO_BREAKEVEN",
@@ -2825,8 +2825,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_K_BREAKOUT_F",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_K_BREAKOUT_F",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "K",
       "taxonomy": "EXIT_TRIGGER_ESCALATION",
       "severity": "WARNING",
@@ -2837,7 +2837,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "K:BREAKOUT_FAILURE:2026-12-06",
+      "dedupe_key": "K:BREAKOUT_FAILURE:2026-12-07",
       "data_payload": {
         "predicate": "BREAKOUT_FAILURE",
         "action": "DE_RISK_50_PCT",
@@ -2848,8 +2848,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_MFC_BREAKOUT_F",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_MFC_BREAKOUT_F",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "MFC",
       "taxonomy": "EXIT_TRIGGER_ESCALATION",
       "severity": "WARNING",
@@ -2860,7 +2860,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "MFC:BREAKOUT_FAILURE:2026-12-06",
+      "dedupe_key": "MFC:BREAKOUT_FAILURE:2026-12-07",
       "data_payload": {
         "predicate": "BREAKOUT_FAILURE",
         "action": "DE_RISK_50_PCT",
@@ -2871,8 +2871,8 @@
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-06_NA_BREAKOUT_F",
-      "timestamp": "2026-12-06T19:56:34Z",
+      "alert_id": "ALT_2026-12-07_NA_BREAKOUT_F",
+      "timestamp": "2026-12-07T21:43:02Z",
       "symbol": "NA",
       "taxonomy": "EXIT_TRIGGER_ESCALATION",
       "severity": "WARNING",
@@ -2883,7 +2883,7 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "NA:BREAKOUT_FAILURE:2026-12-06",
+      "dedupe_key": "NA:BREAKOUT_FAILURE:2026-12-07",
       "data_payload": {
         "predicate": "BREAKOUT_FAILURE",
         "action": "DE_RISK_50_PCT",

@@ -4,12 +4,12 @@
 
 | | |
 |---|---|
-| Generated | 2026-12-06 20:09 UTC |
+| Generated | 2026-12-07 23:03 UTC |
 | Repository | `cali009/market-intelligence-terminal` |
-| Branch / commit | `main` @ `14a9aeaadb57` |
-| Design documents | 20 (6,588 lines) |
-| Source files | 154 (61,721 lines) |
-| Total | 68,309 lines |
+| Branch / commit | `main` @ `46e5c1be2aac` |
+| Design documents | 21 (6,877 lines) |
+| Source files | 155 (62,276 lines) |
+| Total | 69,153 lines |
 
 ---
 
@@ -56,6 +56,7 @@ simulation only** — no order in this system routes to a live venue.
 - [14_dark_pool_short_activity.md](#14_dark_pool_short_activity.md)
 - [15_volatility_forecast_vrp.md](#15_volatility_forecast_vrp.md)
 - [16_phase34_execution_gateway_plan.md](#16_phase34_execution_gateway_plan.md)
+- [fx_staleness_fix.md](#fx_staleness_fix.md)
 - [honesty_overhaul_report.md](#honesty_overhaul_report.md)
 - [realtime_and_universe_plan.md](#realtime_and_universe_plan.md)
 - [strategy_improvement_analysis.md](#strategy_improvement_analysis.md)
@@ -167,6 +168,7 @@ simulation only** — no order in this system routes to a live venue.
 - [`tests/test_fx_release.py`](#tests-test_fx_release.py)
 - [`tests/test_idiosyncratic_risk.py`](#tests-test_idiosyncratic_risk.py)
 - [`tests/test_journal.py`](#tests-test_journal.py)
+- [`tests/test_macro_fx_provenance.py`](#tests-test_macro_fx_provenance.py)
 - [`tests/test_macro_regime.py`](#tests-test_macro_regime.py)
 - [`tests/test_market_calendar.py`](#tests-test_market_calendar.py)
 - [`tests/test_meta_label_backtest.py`](#tests-test_meta_label_backtest.py)
@@ -788,7 +790,7 @@ Not "users made money" (unfalsifiable). Instead:
 
 <a id="02_architecture_data_ai.md"></a>
 
-> **Source file:** `docs/02_architecture_data_ai.md` · 605 lines
+> **Source file:** `docs/02_architecture_data_ai.md` · 617 lines
 
 # 02 — System Architecture, Data Architecture, AI Architecture, Providers, Security & Cost Model
 
@@ -1089,6 +1091,18 @@ For dual-listed names (e.g., Shopify: `SHOP` on NYSE in USD, `SHOP.TO` on TSX in
 3. Technical indicators (RSI, Moving Averages, Bollinger Bands) are computed on the local series (dimensionless).
 4. Relative Volume (RVOL) is venue-specific (Canadian bank holiday does not suppress US RVOL).
 5. Fundamentals are canonicalized to the issuer's reporting currency (Shopify reports in USD), and converted dynamically for Canadian portfolio displays using Bank of Canada daily `FXUSDCAD` rates.
+
+> **FX persistence (fixed).** `macro_observation` is written by
+> `BankOfCanadaValetAdapter.sync()`, called from the daily pipeline's Step 1.
+> Before this, Step 1 fetched the observations and discarded them, so the table
+> froze and every consumer — the portfolio engine's CAD/USD conversion,
+> cross-border parity, fundamentals, the news engine, the backtester and the
+> macro-regime engine — read a rate that was 73 days old while the Portfolio
+> Intelligence tab advertised "Live FX: BoC Valet Synced". The portfolio engine
+> also carried a hard-coded `1.4136` fallback that published an invented rate
+> whenever the table could not be read; that constant is gone and the engine now
+> fails closed. Published rates always travel with the date they were observed.
+> See `docs/fx_staleness_fix.md`.
 
 ### 2.4 Multi-market expansion design (add LSE/ASX later without rework)
 1. `country`, `primary_venue`, `currency`, `calendar_id` are first-class on `security`.
@@ -3236,7 +3250,7 @@ The Phase 25 implementation was validated with a dedicated multi-tier test suite
 
 <a id="08_portfolio_hrp_and_stress_testing_engine.md"></a>
 
-> **Source file:** `docs/08_portfolio_hrp_and_stress_testing_engine.md` · 193 lines
+> **Source file:** `docs/08_portfolio_hrp_and_stress_testing_engine.md` · 230 lines
 
 # QUANT INTEL™ Phase 26: Hierarchical Risk Parity (HRP), Macroeconomic Stress-Testing & Portfolio Orchestration Architecture
 
@@ -3431,6 +3445,43 @@ The Phase 26 subsystem is engineered in strict accordance with North American se
 2. **SEC Publisher Exclusion (*Lowe v. SEC*, 472 U.S. 181; Section 202(a)(11)(D))**:
    - The platform distributes regular, bona fide publications containing impersonal analysis of securities to non-personalized subscribers.
    - The automated `ImpersonalAdviceLinter` runs in CI/CD, guaranteeing zero promotional, promissory, or advisory phrasing violations.
+
+---
+
+## 4. FX PROVENANCE & CURRENCY CONVERSION
+
+Every figure in this subsystem that mixes USD and CAD holdings depends on one
+number: the Bank of Canada `FXUSDCAD` rate used to convert the CAD leg. That
+number is now published with the date it was observed.
+
+### 4.1 Persistence
+
+`macro_observation` is written by `BankOfCanadaValetAdapter.sync()`, called from
+the daily pipeline's Step 1. A BoC vendor outage does not abort the sync: the
+previously stored rows remain the fallback and the observation date published
+alongside the rate says how old it is. Only a total failure that leaves nothing
+stored is fatal.
+
+### 4.2 No fabricated rate
+
+The portfolio engine previously returned a hard-coded `1.4136` whenever the
+`macro_observation` table could not be read, publishing an invented exchange
+rate as though it had been observed. That constant is gone. The engine now
+fails closed with a `RuntimeError` naming the missing series, and the browser
+applies no currency conversion at all when no observed rate is published.
+
+### 4.3 What the tab shows
+
+The Portfolio Intelligence tab's header badge renders the rate and the date it
+was observed — `FX: 1.4239 CAD/USD · 2026-12-07` — and turns amber when the
+observation is more than seven days old. The FX panel repeats the observation
+date and source. The DUAL-CURRENCY disclaimer names the date.
+
+A rate without a date cannot be audited, and a reader cannot distinguish a
+current rate from one that has been sitting in the database for weeks. That
+distinction is what hid this defect.
+
+Full detail: `docs/fx_staleness_fix.md`.
 
 
 ---
@@ -6055,6 +6106,223 @@ instrument for verifying an environment variable.
 
 ---
 
+<a id="fx_staleness_fix.md"></a>
+
+> **Source file:** `docs/fx_staleness_fix.md` · 209 lines
+
+# Fix: the Portfolio Intelligence tab was converting CAD holdings at a stale exchange rate
+
+**Status:** complete, verified, deployed.
+**Scope:** the Bank of Canada macro persistence path, the portfolio engine's FX
+provenance, and the Portfolio Intelligence tab's rendering of both.
+
+---
+
+## 1. The defect
+
+The Portfolio Intelligence tab (Phase 9) publishes three reference books that
+mix USD and CAD holdings. Every CAD position is converted to the book's base
+currency at the `FXUSDCAD` rate read from the `macro_observation` table.
+
+That table was never being written to by the daily pipeline.
+
+`scripts/run_daily_pipeline.py` Step 1 read:
+
+```python
+boc = BankOfCanadaValetAdapter()
+boc_obs = boc.fetch_observations(["FXUSDCAD", "BD.CDN.10YR.DQ.YLD", "BD.CDN.2YR.DQ.YLD"], recent=5)
+print(f"    Synced {len(boc_obs)} BoC observations (CAD/USD FX & Benchmark Bond Yields).")
+```
+
+It fetched the observations, printed a count, and discarded them. The
+`INSERT` existed — in `scripts/sync_macro_and_fundamentals.py` — but that script
+is called by nothing in the repository, the pipeline, or CI. It had been run by
+hand at some point and had left `macro_observation` holding **10 rows per
+series, dated 2026-09-24**, and it never moved again.
+
+The consequence was a rate that was 73 days old behind a live-looking page:
+
+| | |
+|---|---|
+| Published `cad_usd_rate` | **1.4136** (observed 2026-09-24) |
+| Actually observed at the time | **1.4213** (2026-12-04), **1.4239** (2026-12-07) |
+| Drift | 0.54% |
+| CAD notional misstated by | **≈ $695 on a $175k book (0.43%)** |
+| Tab badge said | `Live FX: BoC Valet Synced` |
+
+The tab displayed **no as-of date at all**, so a reader had no way to tell a
+current rate from one frozen for ten weeks. The disclaimer named the rate
+(`1.4136`) but not its date.
+
+Five other engines read the same stale table: cross-border parity, the
+fundamentals engine, the news engine, the backtester and the macro-regime
+engine.
+
+### The second defect: a fabricated fallback
+
+`src/engine/portfolio.py` carried:
+
+```python
+self.default_fx_rate = 1.4136  # CAD per USD fallback
+```
+
+returned whenever the `macro_observation` table could not be read. A database
+fault or an empty table therefore published an invented exchange rate as
+though it had been observed — and it was the *same* number the alerts engine
+had already been stripped of, which `tests/test_alerts.py` pins as a retired
+fabricated figure (`assert payload.get("fx_usdcad") != 1.4136`).
+
+The browser had two more copies of the constant: a static `FX: 1.4136` badge
+and a `1.4136` fallback in the currency-toggle and CSV-import paths.
+
+---
+
+## 2. What changed
+
+### 2.1 Persistence — `src/data/boc_valet.py`
+
+`BankOfCanadaValetAdapter` gained `sync()`, which fetches **and** upserts into
+`macro_observation`, following the pattern already used by
+`SovereignYieldEngine.sync()` and `VolatilityIndexEngine.sync()`:
+
+```
+INSERT INTO macro_observation (series_id, observation_date, knowledge_at, value, source, provenance_metadata)
+VALUES (?, ?, ?, ?, ?, ?)
+ON CONFLICT(series_id, observation_date) DO UPDATE SET ...
+```
+
+`provenance_metadata` is now stored as **valid JSON**. It was previously
+`str(dict)`, which produced a Python repr with single quotes — not parseable
+as JSON, despite the column being documented as "JSON string".
+
+`sync()` also adds three readers:
+
+- `latest_observation(series_id)` → the value **with its observation date**, or `None`
+- `latest_observation_date(series_id)` → the date, or `None`
+- `observation_age_days(series_id)` → whole days since that observation, or `None`
+
+**Vendor-outage behaviour** follows the house rule: a BoC outage does not abort
+the sync. The previously stored rows remain the fallback and the sync reports
+`vendor_error` so the caller can publish the age of what it is using. Only a
+total failure that leaves nothing stored at all raises — at that point there is
+genuinely no rate input.
+
+### 2.2 The pipeline — `scripts/run_daily_pipeline.py`
+
+Step 1 now calls `boc.sync(recent=30)` and prints what was written and the date
+written through. A vendor failure prints a warning naming the age of the
+fallback; a total failure re-raises rather than publishing an invented rate.
+
+The old message, `Synced N BoC observations`, was itself misleading — it
+implied a persistence that never happened. The new one reports rows written.
+
+### 2.3 The portfolio engine — `src/engine/portfolio.py`
+
+- **The fallback constant is gone.** `get_cad_usd_rate()` now raises
+  `RuntimeError` when no `FXUSDCAD` observation is stored, naming the series
+  and the remedy. A portfolio whose CAD leg is converted at an invented rate is
+  not a portfolio figure.
+- `get_cad_usd_quote()` returns the rate **with** its observation date, source
+  and age.
+- `fx_exposure` now publishes `cad_usd_rate_observation_date`,
+  `cad_usd_rate_source` and `cad_usd_rate_age_days`.
+- The DUAL-CURRENCY disclaimer names the observation date, and states the age
+  when it is non-zero.
+
+### 2.4 The tab — `web/index.html`
+
+- The header badge no longer claims `Live FX: BoC Valet Synced`. It renders
+  the rate and the date: **`FX: 1.4239 CAD/USD · 2026-12-07`**. A rate more
+  than seven days old turns the badge amber.
+- The FX panel shows the conversion rate, its observation date and its source.
+- The three hard-coded `1.4136` fallbacks are gone. When no observed rate is
+  published, no currency conversion is applied and the badge says
+  `FX rate unavailable` — the book is not silently converted at a constant.
+
+---
+
+## 3. Verification
+
+### Tests — `tests/test_macro_fx_provenance.py` (14 tests, all passing)
+
+| Contract | Test |
+|---|---|
+| `sync()` persists what it fetches, per series | `test_sync_persists_fetched_observations` |
+| A repeat sync updates in place rather than duplicating | `test_sync_is_idempotent_on_repeat` |
+| `provenance_metadata` is valid JSON, not a Python repr | `test_sync_stores_provenance_as_valid_json` |
+| A vendor outage falls back to stored rows and reports the error | `test_vendor_outage_falls_back_to_stored_rows` |
+| A total failure with nothing stored is fatal | `test_total_failure_with_nothing_stored_is_fatal` |
+| `latest_observation` returns `None`, never a constant | `test_latest_observation_returns_none_when_nothing_stored` |
+| The age is measured from the stored date | `test_observation_age_days_is_measured_from_the_stored_date` |
+| The portfolio engine refuses to fabricate a rate | `test_portfolio_refuses_to_fabricate_an_fx_rate` |
+| The rate used is the stored observation | `test_portfolio_fx_rate_comes_from_a_stored_observation` |
+| The published feed carries date, source and age | `test_published_portfolio_feed_carries_fx_provenance` |
+| The disclaimer names the observation date | `test_published_fx_disclaimer_names_the_observation_date` |
+| The published rate equals the newest stored observation | `test_published_fx_rate_is_the_observed_one_not_the_retired_constant` |
+| The UI makes no unsourced live-rate claim | `test_ui_does_not_claim_live_fx_without_a_date` |
+
+### Measured results
+
+- `macro_observation`: 30 rows per series → **40**, spanning 2026-09-10 → **2026-12-07**
+- Published `cad_usd_rate`: **1.4136** → **1.4239**, observed **2026-12-07**, age 0 days
+- Portfolio market value: $175,466.98 → **$178,139.07** (the stale rate was
+  overstating the CAD leg's USD value by ≈ $2,672)
+- Portfolio tab in the browser: 8 holdings rows, 4 KPI cards, circuit-breaker
+  banner, correlation clusters, FX panel and stress replays all rendered,
+  **0 console errors, 0 uncaught exceptions**
+- FX badge: `FX: 1.4239 CAD/USD · 2026-12-07`
+- Honesty self-check: **12/12**
+- Compliance linter: **66 files, 0 violations**
+- All 163 Quant Intel dossiers unchanged (103 US `Pullback`, 60 CA `Bull`)
+
+### Regression check
+
+The five portfolio test failures were re-proven pre-existing by running the
+same suites against a pristine checkout of `origin/main` with the origin
+database:
+
+| Suite | pristine `origin/main` | this branch |
+|---|---|---|
+| `test_portfolio_release.py` | 2 failed, 6 passed | 2 failed, 6 passed |
+| `test_portfolio*.py` (5 files) | 3 failed, 40 passed, 1 xfailed | 3 failed, 40 passed, 1 xfailed |
+
+Identical. This change introduces no new failures.
+
+---
+
+## 4. Remaining known defects (not addressed here)
+
+- **`src/engine/sovereign_yield_curve.py` still publishes 22 hardcoded yields.**
+  The live curve reports a CA−US 10Y spread of −73 bps, while the observed
+  2026-12-03 data implies −124 bps (US 10Y 5.08%, CA 10Y 3.84%). Treasury.gov
+  publishes all eleven tenors and Bank of Canada Valet publishes 2Y–10Y, so the
+  curve can be built from observation; it has not been.
+- **`days_to_liquidate` reads `0.01 d` for every holding.** The
+  `max(0.01, …)` floor binds because the positions are tiny relative to
+  liquidity — AAPL's true value is 0.00002 d against $42M ADV. The arithmetic is
+  right; the presentation is not.
+- **Every holding publishes exit score 75 with `PROFIT_TARGET_HIT`**, because
+  `profit_target` is `cost_basis × 1.15` and the reference books were seeded
+  with cost bases far below current prices.
+
+---
+
+## 5. Files touched
+
+| File | Change |
+|---|---|
+| `src/data/boc_valet.py` | `sync()`, `latest_observation()`, `latest_observation_date()`, `observation_age_days()`, JSON provenance |
+| `scripts/run_daily_pipeline.py` | Step 1 persists; reports rows written and the date |
+| `src/engine/portfolio.py` | No fallback constant; fails closed; publishes rate date/source/age; disclaimer names the date |
+| `web/index.html` | Provenance badge; FX panel shows date; three hard-coded `1.4136` fallbacks removed |
+| `tests/test_macro_fx_provenance.py` | New — 14 contracts |
+| `scripts/portfolio_tab_probe.mjs` | New — drives the shipped bundle and asserts the FX provenance renders |
+| `data/market_intel.db` | `macro_observation` backfilled and current |
+| `data/feeds/portfolio.json`, `public/api/portfolio.json` | Regenerated with the observed rate and its date |
+
+
+---
+
 <a id="honesty_overhaul_report.md"></a>
 
 > **Source file:** `docs/honesty_overhaul_report.md` · 207 lines
@@ -6758,7 +7026,7 @@ eventually be possible.
 
 <a id="trend_type_taxonomy_validation.md"></a>
 
-> **Source file:** `docs/trend_type_taxonomy_validation.md` · 229 lines
+> **Source file:** `docs/trend_type_taxonomy_validation.md` · 260 lines
 
 # Step 2 — `trend_type` Market Taxonomy: Definition and Validation
 
@@ -6990,22 +7258,52 @@ Both describe "a dip inside an uptrend", but at different reference points and
 on different objects. `docs/03_quant_signals_risk.md` §4.4 and §8 now state
 the disambiguation explicitly.
 
+## 8. The missing-benchmark case
+
+`evaluate_layer1_regime` classifies the *market*, and the market is measured on
+the country benchmark. When the benchmark is not in the database there is
+nothing to measure, and the function now **raises** rather than returning a
+default.
+
+This replaced a fallback that returned `trend_type = "Bull"`, `regime_state =
+"STRONG_BULL"`, `regime_fit = "YES"`, `status = "BULLISH"`, `conviction_weight
+= 1.05` and the driver `"Benchmark trading comfortably above ascending 200
+SMA"`. That was a bullish claim, with a conviction multiplier, about a market
+that had never been observed — and the multiplier fed straight into position
+sizing. It also contradicted the two sibling inputs in the same module:
+`_latest_vix_level` and `_latest_yield_spread` both raise rather than classify
+against a number that was never observed.
+
+Raising is safe for the pipeline because every caller already degrades
+gracefully:
+
+| Caller | Behaviour on the raise |
+|---|---|
+| `edge_exporter.export_all` | catches per ticker, prints a warning, omits that dossier rather than publishing an unmeasured one |
+| `portfolio_orchestrator` | catches per symbol and leaves the symbol unweighted |
+| `QuantIntelEngine.evaluate_all` | catches per symbol, prints a warning, omits the dossier |
+
+The path is not taken when the platform is populated: `SPY` (AMEX) and `XIU`
+(TSX) are seeded by `scripts/seed_index_universe.py`, and their bars are
+ingested by the daily pipeline. The behaviour is pinned by
+`tests/test_quant_intel.py::test_quant_intel_layer1_raises_when_the_benchmark_is_missing`.
+
 
 ---
 ---
 
 # PART II — SOURCE CODE
 
-154 files, 61,721 lines, reproduced in full from `main` @ `14a9aeaadb57`.
+155 files, 62,276 lines, reproduced in full from `main` @ `46e5c1be2aac`.
 
 | Group | Files | Lines |
 |---|---|---|
-| Application Source | 66 | 29,461 |
-| Test Suite | 65 | 14,451 |
-| Operational Scripts | 18 | 3,499 |
-| Terminal Front End | 2 | 14,153 |
-| Configuration & Deployment | 3 | 157 |
-| **Total** | **154** | **61,721** |
+| Application Source | 66 | 29,668 |
+| Test Suite | 66 | 14,767 |
+| Operational Scripts | 18 | 3,521 |
+| Terminal Front End | 2 | 14,221 |
+| Configuration & Deployment | 3 | 99 |
+| **Total** | **155** | **62,276** |
 
 
 ---
@@ -7533,7 +7831,7 @@ bar_engine = BarIngestionEngine()
 
 ### `src/data/boc_valet.py`
 
-*98 lines*
+*261 lines*
 
 ```python
 """
@@ -7543,11 +7841,19 @@ Official, free, public API for Canadian Macroeconomic & Foreign Exchange Data.
 
 from datetime import date, datetime, timezone
 from typing import List, Dict, Any, Optional
+import json
+
 import requests
 
 from config.settings import settings
+from src.data.db import db
 from src.data.rate_limiter import registry
 from src.models.schemas import MacroObservation
+
+# The series the platform actually consumes. FXUSDCAD drives every CAD/USD
+# conversion in the portfolio engine; the two GoC benchmark yields feed the
+# macro-regime and cross-border layers.
+DEFAULT_SERIES = ("FXUSDCAD", "BD.CDN.10YR.DQ.YLD", "BD.CDN.2YR.DQ.YLD")
 
 
 class BankOfCanadaValetAdapter:
@@ -7622,6 +7928,161 @@ class BankOfCanadaValetAdapter:
         """
         obs = self.fetch_observations(["FXUSDCAD"], recent=1)
         return obs[-1] if obs else None
+
+    # ------------------------------------------------------------------
+    # Persist
+    # ------------------------------------------------------------------
+    def sync(
+        self,
+        series_names: Optional[List[str]] = None,
+        recent: int = 30,
+    ) -> Dict[str, Any]:
+        """
+        Fetch Bank of Canada observations and upsert them into macro_observation.
+
+        Returns {"written": int, "by_series": {...}, "latest_date": str|None}.
+
+        WHY THIS EXISTS: the daily pipeline's Step 1 has always called
+        fetch_observations() and then thrown the result away. Nothing was ever
+        written to macro_observation, so the table froze on whatever a manual
+        run had last left behind (2026-09-24 for this repo). Every consumer that
+        reads the FX rate from the database -- the portfolio engine's CAD/USD
+        conversion, the cross-border parity engine, the fundamentals engine,
+        the news engine, the backtester and the macro-regime engine -- was
+        therefore working from a rate that was up to 73 days old while the
+        page advertised "Live FX: BoC Valet Synced".
+
+        A vendor outage does not abort the sync: the previously stored rows
+        remain the fallback, and the observation date published alongside the
+        rate says how old it is. Only a total failure that leaves nothing
+        stored at all is fatal, because then there is genuinely no rate input.
+        """
+        if series_names is None:
+            series_names = list(DEFAULT_SERIES)
+
+        try:
+            observations = self.fetch_observations(series_names, recent=recent)
+        except Exception as exc:
+            stored = self._stored_series_count(series_names)
+            if stored == 0:
+                raise RuntimeError(
+                    "Bank of Canada Valet fetch failed and no macro observations are "
+                    "stored, so there is no FX or benchmark-yield input: %s: %s"
+                    % (type(exc).__name__, exc)
+                ) from exc
+            # The stored rows are the fallback. The caller publishes the
+            # observation date alongside the rate, so the age is visible.
+            return {
+                "written": 0,
+                "by_series": {s: 0 for s in series_names},
+                "latest_date": self.latest_observation_date(series_names[0]),
+                "vendor_error": f"{type(exc).__name__}: {exc}",
+            }
+
+        by_series: Dict[str, int] = {s: 0 for s in series_names}
+        for o in observations:
+            db.execute_write(
+                """
+                INSERT INTO macro_observation
+                    (series_id, observation_date, knowledge_at, value, source, provenance_metadata)
+                VALUES (?, ?, ?, ?, ?, ?)
+                ON CONFLICT(series_id, observation_date) DO UPDATE SET
+                    value = excluded.value,
+                    knowledge_at = excluded.knowledge_at,
+                    source = excluded.source,
+                    provenance_metadata = excluded.provenance_metadata;
+                """,
+                (
+                    o.series_id,
+                    o.observation_date.isoformat(),
+                    o.knowledge_at.isoformat(),
+                    o.value,
+                    o.source,
+                    json.dumps(o.provenance_metadata or {}),
+                ),
+            )
+            by_series[o.series_id] = by_series.get(o.series_id, 0) + 1
+
+        written = sum(by_series.values())
+        if written == 0:
+            stored = self._stored_series_count(series_names)
+            if stored == 0:
+                raise RuntimeError(
+                    "Bank of Canada Valet returned no usable observations and none are "
+                    "stored, so there is no FX or benchmark-yield input."
+                )
+        return {
+            "written": written,
+            "by_series": by_series,
+            "latest_date": self.latest_observation_date(series_names[0]),
+            "vendor_error": None,
+        }
+
+    def _stored_series_count(self, series_names: List[str]) -> int:
+        """How many of the requested series have at least one stored row."""
+        total = 0
+        for s in series_names:
+            rows = db.execute_query(
+                "SELECT COUNT(*) AS cnt FROM macro_observation WHERE series_id = ?;",
+                (s,),
+            )
+            total += int(rows[0]["cnt"]) if rows else 0
+        return total
+
+    def latest_observation_date(self, series_id: str) -> Optional[str]:
+        """The most recent stored observation date for one series, or None."""
+        rows = db.execute_query(
+            """
+            SELECT observation_date FROM macro_observation
+            WHERE series_id = ?
+            ORDER BY observation_date DESC LIMIT 1;
+            """,
+            (series_id,),
+        )
+        return str(rows[0]["observation_date"]) if rows else None
+
+    def latest_observation(self, series_id: str) -> Optional[Dict[str, Any]]:
+        """
+        The most recent stored observation for one series, with its date.
+
+        Returns None when nothing is stored. Callers must handle None: there is
+        deliberately no fallback constant, because a fabricated FX rate is
+        exactly the failure this table's persistence was added to fix.
+        """
+        rows = db.execute_query(
+            """
+            SELECT series_id, observation_date, value, source
+            FROM macro_observation
+            WHERE series_id = ?
+            ORDER BY observation_date DESC LIMIT 1;
+            """,
+            (series_id,),
+        )
+        if not rows:
+            return None
+        r = rows[0]
+        return {
+            "series_id": r["series_id"],
+            "observation_date": str(r["observation_date"]),
+            "value": float(r["value"]),
+            "source": r["source"],
+        }
+
+    def observation_age_days(self, series_id: str) -> Optional[int]:
+        """
+        Whole days between the newest stored observation and today.
+
+        None when nothing is stored. A large number means the rate on screen is
+        stale even though it is the best value available.
+        """
+        latest = self.latest_observation_date(series_id)
+        if not latest:
+            return None
+        try:
+            obs = date.fromisoformat(str(latest)[:10])
+        except ValueError:
+            return None
+        return (datetime.now(timezone.utc).date() - obs).days
 
     def get_canadian_yield_curve(self) -> Dict[str, float]:
         """
@@ -21661,7 +22122,7 @@ news_engine = NewsAndFilingsEngine()
 
 ### `src/engine/portfolio.py`
 
-*811 lines*
+*855 lines*
 
 ```python
 """
@@ -21689,6 +22150,7 @@ from datetime import datetime, timezone
 from typing import Dict, List, Any, Optional, Tuple, Literal
 
 from src.data.db import db
+from src.data.boc_valet import BankOfCanadaValetAdapter
 from src.engine.exit_engine import exit_signal_engine
 from src.compliance.linter import linter
 from src.models.schemas import PortfolioHoldingRecord, PortfolioAnalyticsReport
@@ -21701,26 +22163,51 @@ class PortfolioIntelligenceEngine:
     """
 
     def __init__(self):
-        self.default_fx_rate = 1.4136  # CAD per USD fallback
+        # There is deliberately no fallback FX constant. The previous code
+        # returned a hard-coded 1.4136 whenever the macro_observation table
+        # could not be read, which meant a database fault or an empty table
+        # silently published an invented exchange rate as though it had been
+        # observed. The rate now comes from a stored Bank of Canada Valet
+        # observation or the caller is told there is none.
+        self.boc_adapter = BankOfCanadaValetAdapter()
 
     def get_cad_usd_rate(self) -> float:
-        """Fetch the most recent Bank of Canada CAD/USD exchange rate from database."""
-        conn = db.get_connection()
-        try:
-            cur = conn.cursor()
-            cur.execute("""
-                SELECT value FROM macro_observation 
-                WHERE series_id = 'FXUSDCAD' 
-                ORDER BY observation_date DESC LIMIT 1
-            """)
-            row = cur.fetchone()
-            if row and row[0]:
-                return float(row[0])
-            return self.default_fx_rate
-        except Exception:
-            return self.default_fx_rate
-        finally:
-            conn.close()
+        """
+        The most recent stored Bank of Canada CAD/USD rate.
+
+        Raises RuntimeError when no observation is stored. A portfolio whose
+        CAD leg is converted at an invented rate is not a portfolio figure at
+        all, so this fails closed rather than substituting a constant.
+        """
+        obs = self.boc_adapter.latest_observation("FXUSDCAD")
+        if obs is None:
+            raise RuntimeError(
+                "No Bank of Canada CAD/USD observation (FXUSDCAD) is stored in "
+                "macro_observation, so CAD holdings cannot be converted. Run the "
+                "daily pipeline's macro sync, or scripts/sync_macro_and_fundamentals.py."
+            )
+        return float(obs["value"])
+
+    def get_cad_usd_quote(self) -> Dict[str, Any]:
+        """
+        The stored CAD/USD rate together with the date it was observed.
+
+        The date is what makes the number auditable: a rate from three weeks
+        ago is still the best available rate, but the reader has to be able to
+        see that it is three weeks old.
+        """
+        obs = self.boc_adapter.latest_observation("FXUSDCAD")
+        if obs is None:
+            raise RuntimeError(
+                "No Bank of Canada CAD/USD observation (FXUSDCAD) is stored in "
+                "macro_observation, so CAD holdings cannot be converted."
+            )
+        return {
+            "rate": float(obs["value"]),
+            "observation_date": obs["observation_date"],
+            "source": obs["source"],
+            "age_days": self.boc_adapter.observation_age_days("FXUSDCAD"),
+        }
 
     def get_security_metadata(self, symbol: str) -> Optional[Dict[str, Any]]:
         """Fetch security metadata (country, exchange, currency, sector, name)."""
@@ -22158,7 +22645,8 @@ class PortfolioIntelligenceEngine:
         Execute end-to-end multi-asset portfolio risk analytics,
         reconciling all risk metrics, component VaR, betas, FX exposure, and stress tests.
         """
-        fx_rate = self.get_cad_usd_rate()
+        fx_quote = self.get_cad_usd_quote()
+        fx_rate = fx_quote["rate"]
 
         # Step 1: Benchmark returns for SPY (US) and XIU (CA)
         spy_hist = self.get_price_history_and_metrics("SPY", limit=80)
@@ -22322,6 +22810,9 @@ class PortfolioIntelligenceEngine:
 
         # FX Exposure
         fx_report = self.calculate_fx_exposure(enriched_holdings, base_currency, fx_rate)
+        fx_report["cad_usd_rate_observation_date"] = fx_quote["observation_date"]
+        fx_report["cad_usd_rate_source"] = fx_quote["source"]
+        fx_report["cad_usd_rate_age_days"] = fx_quote["age_days"]
 
         # Stress Replays
         stress_replays = self.calculate_stress_replays(enriched_holdings, weights, total_market_val_base)
@@ -22329,11 +22820,25 @@ class PortfolioIntelligenceEngine:
         # Drawdown Circuit Breakers
         circuit_breakers = self.evaluate_circuit_breakers(current_drawdown_pct, risk_profile)
 
+        # The FX observation date is stated explicitly. A rate without its date
+        # cannot be audited, and a reader has no way to tell a current rate
+        # from one that has been sitting in the database for weeks.
+        fx_age_note = (
+            f" (observed {fx_quote['observation_date']})"
+            if fx_quote.get("observation_date")
+            else ""
+        )
+        fx_age_clause = (
+            f" That observation is {fx_quote['age_days']} days old."
+            if isinstance(fx_quote.get("age_days"), int) and fx_quote["age_days"] > 0
+            else ""
+        )
+
         # Disclaimers
         disclaimers = [
             "HYPOTHETICAL PORTFOLIO ANALYTICS: Risk contribution, betas, and stress replays are mathematical approximations based on historical data. They do not forecast future performance.",
             "IMPERSONAL DECISION-SUPPORT ONLY: Outputs constitute impersonal quantitative decision-support research and do not provide suitability determinations under CSA Staff Notice 31-369 or SEC Rule 206(4)-1. Sizing and risk management remain the sole responsibility of the user.",
-            f"DUAL-CURRENCY CONVERSION: Valuations converted at Bank of Canada Valet rate {fx_rate:.4f} CAD per USD. Unhedged foreign currency exchange rate fluctuations may impact realized returns.",
+            f"DUAL-CURRENCY CONVERSION: Valuations converted at Bank of Canada Valet rate {fx_rate:.4f} CAD per USD{fx_age_note}.{fx_age_clause} Unhedged foreign currency exchange rate fluctuations may impact realized returns.",
         ]
 
         # Verify compliance linter clean
@@ -45089,6 +45594,333 @@ def test_impersonal_journal_compliance():
 
 
 
+<a id="tests-test_macro_fx_provenance.py"></a>
+
+### `tests/test_macro_fx_provenance.py`
+
+*316 lines*
+
+```python
+"""
+Contracts for Bank of Canada macro persistence and FX rate provenance.
+
+WHY THIS FILE EXISTS
+--------------------
+The daily pipeline's Step 1 called BankOfCanadaValetAdapter.fetch_observations()
+and then discarded the result. Nothing was written to macro_observation, so the
+table froze on whatever a manual run had last left behind (2026-09-24 in this
+repo). Every consumer of the FX rate -- the portfolio engine's CAD/USD
+conversion, cross-border parity, fundamentals, the news engine, the backtester
+and the macro-regime engine -- was working from a rate up to 73 days old while
+the Portfolio Intelligence tab advertised "Live FX: BoC Valet Synced".
+
+Separately, the portfolio engine returned a hard-coded 1.4136 whenever the
+macro_observation table could not be read, so a database fault published an
+invented exchange rate as though it had been observed. 1.4136 is also the
+retired fabricated figure that tests/test_alerts.py already forbids in alert
+payloads.
+
+These tests pin the fix:
+- sync() persists what it fetches, per series
+- a vendor outage falls back to stored rows instead of aborting, and only a
+  total failure with nothing stored is fatal
+- the portfolio engine refuses to fabricate a rate and fails closed instead
+- the published rate always travels with the date it was observed
+"""
+
+import json
+import sqlite3
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+
+import pytest
+
+from src.data.boc_valet import BankOfCanadaValetAdapter
+from src.data.db import db
+from src.engine.portfolio import portfolio_engine
+
+
+# ---------------------------------------------------------------------------
+# Adapter persistence
+# ---------------------------------------------------------------------------
+
+
+class _FakeAdapter(BankOfCanadaValetAdapter):
+    """Adapter whose fetch is replaced with a fixed payload or a failure."""
+
+    def __init__(self, observations=None, raises=None):
+        # Deliberately skip the parent's __init__ rate-limiter setup so the
+        # tests never touch the network.
+        self._observations = observations or []
+        self._raises = raises
+        self.calls = []
+
+    def fetch_observations(self, series_names, recent=10, start_date=None):
+        self.calls.append(list(series_names))
+        if self._raises is not None:
+            raise self._raises
+        return list(self._observations)
+
+
+def _observation(series_id, obs_date, value):
+    from src.models.schemas import MacroObservation
+
+    return MacroObservation(
+        series_id=series_id,
+        observation_date=obs_date,
+        knowledge_at=datetime.now(timezone.utc),
+        value=value,
+        source="BOC_VALET",
+        provenance_metadata={"url": "https://bankofcanada.ca/valet/test/json"},
+    )
+
+
+@pytest.fixture
+def temp_db(tmp_path, monkeypatch):
+    """Point the db singleton at a throwaway SQLite file."""
+    db_path = tmp_path / "macro_test.db"
+    conn = sqlite3.connect(db_path)
+    conn.execute(
+        """
+        CREATE TABLE macro_observation (
+            series_id TEXT NOT NULL,
+            observation_date TEXT NOT NULL,
+            knowledge_at TEXT NOT NULL,
+            value REAL NOT NULL,
+            source TEXT NOT NULL,
+            provenance_metadata TEXT,
+            PRIMARY KEY (series_id, observation_date)
+        );
+        """
+    )
+    conn.commit()
+    conn.close()
+
+    # The read path caches one connection per thread (see Database._read_connection).
+    # Without closing it, a read issued after the path changes would still be
+    # served by the connection opened against the previous file.
+    db.close_read_connection()
+    monkeypatch.setattr(db, "_is_sqlite", True)
+    monkeypatch.setattr(db, "sqlite_path", str(db_path))
+    yield db_path
+    db.close_read_connection()
+
+
+def test_sync_persists_fetched_observations(temp_db):
+    """sync() must write what it fetches, per series, and report the counts."""
+    adapter = _FakeAdapter(
+        observations=[
+            _observation("FXUSDCAD", date(2026, 12, 5), 1.4231),
+            _observation("FXUSDCAD", date(2026, 12, 6), 1.4239),
+            _observation("BD.CDN.10YR.DQ.YLD", date(2026, 12, 4), 3.84),
+        ]
+    )
+
+    result = adapter.sync(recent=30)
+
+    assert result["written"] == 3
+    assert result["by_series"]["FXUSDCAD"] == 2
+    assert result["by_series"]["BD.CDN.10YR.DQ.YLD"] == 1
+    assert result["vendor_error"] is None
+
+    rows = db.execute_query(
+        "SELECT series_id, observation_date, value FROM macro_observation ORDER BY observation_date;"
+    )
+    assert len(rows) == 3
+    assert rows[-1]["value"] == pytest.approx(1.4239)
+
+
+def test_sync_is_idempotent_on_repeat(temp_db):
+    """A second sync over the same dates updates in place rather than duplicating."""
+    adapter = _FakeAdapter(
+        observations=[_observation("FXUSDCAD", date(2026, 12, 6), 1.4239)]
+    )
+    adapter.sync(recent=30)
+    adapter.sync(recent=30)
+
+    rows = db.execute_query("SELECT COUNT(*) AS cnt FROM macro_observation;")
+    assert rows[0]["cnt"] == 1
+
+
+def test_sync_stores_provenance_as_valid_json(temp_db):
+    """provenance_metadata must be valid JSON, not a Python repr."""
+    adapter = _FakeAdapter(
+        observations=[_observation("FXUSDCAD", date(2026, 12, 6), 1.4239)]
+    )
+    adapter.sync(recent=30)
+
+    rows = db.execute_query(
+        "SELECT provenance_metadata FROM macro_observation WHERE series_id = 'FXUSDCAD';"
+    )
+    parsed = json.loads(rows[0]["provenance_metadata"])
+    assert parsed["url"].startswith("https://bankofcanada.ca/")
+
+
+def test_vendor_outage_falls_back_to_stored_rows(temp_db):
+    """
+    A vendor outage must not abort the sync, and must not invent a rate.
+
+    The stored rows remain the fallback; the sync reports zero writes and the
+    vendor error so the caller can publish the age of what it is using.
+    """
+    _FakeAdapter(
+        observations=[_observation("FXUSDCAD", date(2026, 12, 6), 1.4239)]
+    ).sync(recent=30)
+
+    failing = _FakeAdapter(raises=RuntimeError("vendor 503"))
+    result = failing.sync(recent=30)
+
+    assert result["written"] == 0
+    assert result["vendor_error"] is not None
+    assert "503" in result["vendor_error"]
+    # The stored observation is still there and still readable.
+    assert failing.latest_observation("FXUSDCAD")["value"] == pytest.approx(1.4239)
+    assert result["latest_date"] == "2026-12-06"
+
+
+def test_total_failure_with_nothing_stored_is_fatal(temp_db):
+    """
+    A vendor outage with an empty table must raise.
+
+    There is genuinely no rate input at that point, and continuing would mean
+    publishing a number that was never observed.
+    """
+    failing = _FakeAdapter(raises=RuntimeError("vendor 503"))
+    with pytest.raises(RuntimeError, match="no FX or benchmark-yield input"):
+        failing.sync(recent=30)
+
+
+def test_latest_observation_returns_none_when_nothing_stored(temp_db):
+    """latest_observation must return None, not a constant."""
+    adapter = _FakeAdapter()
+    assert adapter.latest_observation("FXUSDCAD") is None
+    assert adapter.latest_observation_date("FXUSDCAD") is None
+    assert adapter.observation_age_days("FXUSDCAD") is None
+
+
+def test_observation_age_days_is_measured_from_the_stored_date(temp_db):
+    """The age must be computed from the observation date, not assumed."""
+    old = date.today() - timedelta(days=9)
+    _FakeAdapter(observations=[_observation("FXUSDCAD", old, 1.40)]).sync(recent=30)
+    assert BankOfCanadaValetAdapter.__new__(BankOfCanadaValetAdapter).observation_age_days(
+        "FXUSDCAD"
+    ) == 9
+
+
+# ---------------------------------------------------------------------------
+# Portfolio engine: no fabricated rate
+# ---------------------------------------------------------------------------
+
+
+def test_portfolio_refuses_to_fabricate_an_fx_rate(temp_db, monkeypatch):
+    """
+    With nothing stored, the portfolio engine must fail closed.
+
+    It previously returned a hard-coded 1.4136, which is the retired
+    fabricated figure that tests/test_alerts.py already forbids in alert
+    payloads.
+    """
+    monkeypatch.setattr(
+        portfolio_engine,
+        "get_cad_usd_quote",
+        lambda: (_ for _ in ()).throw(
+            RuntimeError("No Bank of Canada CAD/USD observation (FXUSDCAD) is stored")
+        ),
+    )
+    with pytest.raises(RuntimeError, match="FXUSDCAD"):
+        portfolio_engine.get_default_portfolios()
+
+
+def test_portfolio_fx_rate_comes_from_a_stored_observation(temp_db, monkeypatch):
+    """The rate used must be the stored one, not a constant."""
+    _FakeAdapter(
+        observations=[_observation("FXUSDCAD", date(2026, 12, 6), 1.4239)]
+    ).sync(recent=30)
+
+    monkeypatch.setattr(portfolio_engine, "boc_adapter", _FakeAdapter())
+    quote = portfolio_engine.get_cad_usd_quote()
+    assert quote["rate"] == pytest.approx(1.4239)
+    assert quote["observation_date"] == "2026-12-06"
+    assert quote["source"] == "BOC_VALET"
+
+
+# ---------------------------------------------------------------------------
+# Published feed: the rate travels with its date
+# ---------------------------------------------------------------------------
+
+
+def test_published_portfolio_feed_carries_fx_provenance():
+    """
+    The published feed must state the rate's observation date and source.
+
+    This is the contract that would have caught the original defect: the
+    stale rate looked identical to a fresh one because nothing in the feed
+    said how old it was.
+    """
+    bundle = portfolio_engine.get_default_portfolios()
+    for pid, p in bundle["portfolios"].items():
+        fx = p["fx_exposure"]
+        assert "cad_usd_rate_observation_date" in fx, pid
+        assert "cad_usd_rate_source" in fx, pid
+        assert "cad_usd_rate_age_days" in fx, pid
+        assert fx["cad_usd_rate_observation_date"], pid
+        # The date must parse and must not be in the future.
+        obs = date.fromisoformat(str(fx["cad_usd_rate_observation_date"])[:10])
+        assert obs <= datetime.now(timezone.utc).date(), pid
+        assert fx["cad_usd_rate"] > 0.0, pid
+
+
+def test_published_fx_disclaimer_names_the_observation_date():
+    """The disclaimer must state the date the rate was observed."""
+    bundle = portfolio_engine.get_default_portfolios()
+    for pid, p in bundle["portfolios"].items():
+        fx = p["fx_exposure"]
+        text = " ".join(p["disclaimers"])
+        assert "Bank of Canada Valet rate" in text, pid
+        assert str(fx["cad_usd_rate_observation_date"]) in text, pid
+        assert f"{fx['cad_usd_rate']:.4f}" in text, pid
+
+
+def test_published_fx_rate_is_the_observed_one_not_the_retired_constant():
+    """The published rate must equal the newest stored observation."""
+    obs = BankOfCanadaValetAdapter().latest_observation("FXUSDCAD")
+    assert obs is not None, "no FX observation stored -- run the macro sync"
+
+    bundle = portfolio_engine.get_default_portfolios()
+    for pid, p in bundle["portfolios"].items():
+        assert p["fx_exposure"]["cad_usd_rate"] == pytest.approx(obs["value"]), pid
+
+
+# ---------------------------------------------------------------------------
+# UI: no "Live FX" claim without a date
+# ---------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize("path", ["web/index.html", "public/index.html"])
+def test_ui_does_not_claim_live_fx_without_a_date(path):
+    """
+    The tab must not advertise an unsourced live FX rate.
+
+    It previously read "Live FX: BoC Valet Synced" unconditionally, while the
+    rate behind it was up to 73 days old, and the badge carried a hard-coded
+    1.4136.
+    """
+    p = Path(path)
+    if not p.exists():
+        pytest.skip(f"{path} not built")
+    html = p.read_text(encoding="utf-8")
+
+    assert "Live FX: BoC Valet Synced" not in html
+    # The static badge must not carry a hard-coded rate.
+    assert "FX: 1.4136" not in html
+    # The provenance must be rendered from the feed.
+    assert "portfolioFxBadge" in html
+    assert "cad_usd_rate_observation_date" in html
+    assert "cad_usd_rate_age_days" in html
+```
+
+
+
 <a id="tests-test_macro_regime.py"></a>
 
 ### `tests/test_macro_regime.py`
@@ -54672,7 +55504,7 @@ if __name__ == "__main__":
 
 ### `scripts/run_daily_pipeline.py`
 
-*134 lines*
+*156 lines*
 
 ```python
 """
@@ -54709,10 +55541,32 @@ def run_pipeline():
     print(f"{'='*95}\n")
 
     # Step 1: Macro Ingestion (BoC Valet)
+    # HONESTY FIX: this step used to call fetch_observations() and then discard
+    # the result. Nothing was written to macro_observation, so the table froze
+    # on the last manual run and every consumer read a rate that was up to 73
+    # days stale while the page advertised "Live FX: BoC Valet Synced". The
+    # adapter's sync() persists what it fetches and reports what it wrote.
     print(">>> STEP 1: Ingesting Bank of Canada Macro Observations...")
     boc = BankOfCanadaValetAdapter()
-    boc_obs = boc.fetch_observations(["FXUSDCAD", "BD.CDN.10YR.DQ.YLD", "BD.CDN.2YR.DQ.YLD"], recent=5)
-    print(f"    Synced {len(boc_obs)} BoC observations (CAD/USD FX & Benchmark Bond Yields).")
+    try:
+        boc_sync = boc.sync(recent=30)
+        print(
+            f"    Persisted {boc_sync['written']} BoC observations "
+            f"(CAD/USD FX & Benchmark Bond Yields) "
+            f"through {boc_sync['latest_date']}."
+        )
+        if boc_sync.get("vendor_error"):
+            print(
+                f"    WARNING: Bank of Canada Valet was unreachable "
+                f"({boc_sync['vendor_error']}); using the last stored observations "
+                f"(through {boc_sync['latest_date']}). The published rate is that old."
+            )
+    except Exception as exc:
+        # Every consumer of macro_observation needs one of these series, and a
+        # fabricated fallback rate is worse than a failed run. Surface it and
+        # stop rather than publishing an invented number.
+        print(f"    ERROR: Bank of Canada macro sync failed: {type(exc).__name__}: {exc}")
+        raise
 
     # Step 2: SEC EDGAR Fundamentals
     print("\n>>> STEP 2: Checking SEC EDGAR XBRL Fundamentals...")
@@ -56078,7 +56932,7 @@ if __name__ == "__main__":
 
 ### `web/index.html`
 
-*13,916 lines*
+*13,984 lines*
 
 ```html
 <!DOCTYPE html>
@@ -58049,7 +58903,7 @@ if __name__ == "__main__":
                         <h3 style="font-size: 14px; font-weight: 700; color: var(--text-primary); margin-bottom: 4px;">Holdings Ledger, Betas &amp; Component Risk Attribution</h3>
                         <div style="font-size: 12px; color: var(--text-muted);">Marginal Contribution to Risk (MCR), % Risk Contribution (Σ %RC = 100%), and per-holding Exit Engine signals</div>
                     </div>
-                    <span class="exchange-tag" style="color: var(--accent-green); font-weight: 700;">Live FX: BoC Valet Synced</span>
+                    <span id="portfolioFxBadge" class="exchange-tag" style="color: var(--accent-green); font-weight: 700;">FX: BoC Valet</span>
                 </div>
                 <div style="overflow-x: auto;">
                     <table style="width: 100%; border-collapse: collapse; font-size: 12px; text-align: left;">
@@ -58099,7 +58953,7 @@ if __name__ == "__main__":
                             <h3 style="font-size: 14px; font-weight: 700; color: var(--text-primary);">Dual-Market FX &amp; Currency Exposure</h3>
                             <div style="font-size: 11px; color: var(--text-muted);">Unhedged cross-border exchange rate sensitivity (CAD vs USD)</div>
                         </div>
-                        <span id="portfolioFxRateBadge" class="exchange-tag" style="color: var(--accent-cyan); font-weight: 700;">FX: 1.4136</span>
+                        <span id="portfolioFxRateBadge" class="exchange-tag" style="color: var(--accent-cyan); font-weight: 700;">FX: &mdash;</span>
                     </div>
                     <div id="portfolioFxContainer">
                         <!-- Populated dynamically -->
@@ -67578,7 +68432,11 @@ if __name__ == "__main__":
         function buildCustomPortfolioAnalytics(parsedHoldings) {
             if (!portfolioBundle) return;
             const ref = portfolioBundle.portfolios['PORT_CROSS_BORDER'];
-            const fxRate = (ref && ref.fx_exposure) ? ref.fx_exposure.cad_usd_rate : 1.4136;
+            // No fallback constant: if the feed carries no observed rate, the
+            // custom book is not currency-converted rather than converted at an
+            // invented rate.
+            const fxRate = (ref && ref.fx_exposure && typeof ref.fx_exposure.cad_usd_rate === 'number')
+                ? ref.fx_exposure.cad_usd_rate : null;
 
             let totalCostBase = 0;
             let totalMktBase = 0;
@@ -67605,10 +68463,14 @@ if __name__ == "__main__":
 
                 let mktValBase = mktValLocal;
                 let costValBase = costValLocal;
-                if (currentBaseCurrency === 'USD') {
+                // Without an observed rate, no cross-currency conversion is
+                // applied: the book stays in local currency rather than being
+                // converted at a rate the platform never observed.
+                const canConvert = fxRate !== null && fxRate > 0;
+                if (canConvert && currentBaseCurrency === 'USD') {
                     mktValBase = currency === 'USD' ? mktValLocal : (mktValLocal / fxRate);
                     costValBase = currency === 'USD' ? costValLocal : (costValLocal / fxRate);
-                } else {
+                } else if (canConvert) {
                     mktValBase = currency === 'USD' ? (mktValLocal * fxRate) : mktValLocal;
                     costValBase = currency === 'USD' ? (costValLocal * fxRate) : costValLocal;
                 }
@@ -67698,14 +68560,25 @@ if __name__ == "__main__":
             }
             if (!p) return;
 
-            // Recalculate currency if toggled and base is different from data's native base
+            // Recalculate currency if toggled and base is different from data's native base.
+            // There is no fallback FX rate here: the previous 1.4136 constant would
+            // silently convert a CAD book at a rate the server never observed. If
+            // the feed carries no rate, the book stays in its native currency and
+            // the badge says why.
             const currSymbol = (currentBaseCurrency === 'CAD') ? 'C$' : '$';
-            const fxRate = (p.fx_exposure && p.fx_exposure.cad_usd_rate) ? p.fx_exposure.cad_usd_rate : 1.4136;
-            const multiplier = (currentBaseCurrency === p.base_currency) ? 1.0 : (currentBaseCurrency === 'CAD' ? fxRate : (1.0 / fxRate));
+            const fxRate = (p.fx_exposure && typeof p.fx_exposure.cad_usd_rate === 'number')
+                ? p.fx_exposure.cad_usd_rate : null;
+            const canConvert = fxRate !== null && fxRate > 0;
+            const multiplier = (!canConvert || currentBaseCurrency === p.base_currency)
+                ? 1.0
+                : (currentBaseCurrency === 'CAD' ? fxRate : (1.0 / fxRate));
 
             const totalMkt = p.total_market_value_base * multiplier;
             const totalPnl = p.total_unrealized_pnl_base * multiplier;
             const cashVal = p.cash_base * multiplier;
+
+            // 0. FX provenance badge -- states the rate and the date it was observed.
+            renderPortfolioFxProvenanceBadge(p, canConvert);
 
             // 1. Summary KPI Cards
             renderPortfolioSummaryCards(p, currSymbol, totalMkt, totalPnl, cashVal);
@@ -67726,13 +68599,38 @@ if __name__ == "__main__":
             renderPortfolioStressReplays(p);
         }
 
+        function renderPortfolioFxProvenanceBadge(p, canConvert) {
+            const badge = document.getElementById('portfolioFxBadge');
+            if (!badge) return;
+            const fx = p.fx_exposure || {};
+            const obsDate = fx.cad_usd_rate_observation_date || null;
+            const ageDays = (typeof fx.cad_usd_rate_age_days === 'number') ? fx.cad_usd_rate_age_days : null;
+
+            if (!canConvert) {
+                badge.textContent = 'FX rate unavailable';
+                badge.style.color = 'var(--accent-amber)';
+                badge.title = 'No Bank of Canada CAD/USD observation is published with this book, so no currency conversion was applied.';
+                return;
+            }
+
+            // A rate more than a week old is still the best available rate, but
+            // the badge must not imply it is current.
+            const stale = (ageDays !== null && ageDays > 7);
+            badge.textContent = `FX: ${fx.cad_usd_rate} CAD/USD \u00b7 ${obsDate || 'date unknown'}`;
+            badge.style.color = stale ? 'var(--accent-amber)' : 'var(--accent-green)';
+            badge.title = stale
+                ? `Bank of Canada Valet observation from ${obsDate} (${ageDays} days old).`
+                : `Bank of Canada Valet observation from ${obsDate || 'an unknown date'}.`;
+        }
+
         function renderPortfolioSummaryCards(p, currSymbol, totalMkt, totalPnl, cashVal) {
             const container = document.getElementById('portfolioSummaryCards');
             if (!container) return;
 
             const isPnlPos = totalPnl >= 0;
             const pnlPct = p.total_unrealized_pnl_pct || 0;
-            const fxRate = p.fx_exposure ? p.fx_exposure.cad_usd_rate : 1.4136;
+            const fxRate = (p.fx_exposure && typeof p.fx_exposure.cad_usd_rate === 'number')
+                ? p.fx_exposure.cad_usd_rate : null;
 
             container.innerHTML = `
                 <div class="metric-card" style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 8px; padding: 16px;">
@@ -67771,7 +68669,10 @@ if __name__ == "__main__":
                         ${p.effective_bets} <span style="font-size: 12px; color: var(--text-muted); font-weight: 400;">of ${(p.holdings || []).length} Holdings</span>
                     </div>
                     <div style="font-size: 11px; color: var(--text-muted);">
-                        USD/CAD: <strong style="color: var(--accent-cyan);">${fxRate}</strong>
+                        CAD per USD: <strong style="color: var(--accent-cyan);">${fxRate !== null ? fxRate : '\u2014'}</strong>
+                        ${p.fx_exposure && p.fx_exposure.cad_usd_rate_observation_date
+                            ? `<span style="color: var(--text-muted);"> (observed ${escapeHtml(p.fx_exposure.cad_usd_rate_observation_date)})</span>`
+                            : ''}
                     </div>
                 </div>
             `;
@@ -67918,6 +68819,22 @@ if __name__ == "__main__":
             const badge = document.getElementById('portfolioFxRateBadge');
             if (badge) badge.textContent = `FX: ${fx.cad_usd_rate != null ? fx.cad_usd_rate : '\u2014'}`;
 
+            // The observation date travels with the rate. A rate shown without
+            // its date cannot be audited: the reader has no way to tell a
+            // current rate from one that has been sitting in the database for
+            // weeks, which is exactly how the stale-FX defect hid itself.
+            const obsDate = fx.cad_usd_rate_observation_date || null;
+            const ageDays = (typeof fx.cad_usd_rate_age_days === 'number') ? fx.cad_usd_rate_age_days : null;
+            let fxProvenance = '';
+            if (obsDate) {
+                const stale = (ageDays !== null && ageDays > 7);
+                const colour = stale ? 'var(--accent-amber)' : 'var(--text-muted)';
+                const ageTxt = (ageDays !== null && ageDays > 0) ? ` \u00b7 ${ageDays} day${ageDays === 1 ? '' : 's'} old` : '';
+                fxProvenance = `<div style="font-size: 11px; color: ${colour}; margin-top: 2px;">Observed ${escapeHtml(obsDate)}${escapeHtml(ageTxt)} \u00b7 ${escapeHtml(fx.cad_usd_rate_source || 'BoC Valet')}</div>`;
+            } else {
+                fxProvenance = '<div style="font-size: 11px; color: var(--accent-amber); margin-top: 2px;">Observation date unavailable</div>';
+            }
+
             const container = document.getElementById('portfolioFxContainer');
             if (!container) return;
 
@@ -67938,6 +68855,11 @@ if __name__ == "__main__":
                 <div style="background: var(--bg-secondary); padding: 12px; border-radius: 6px; border: 1px solid var(--border-color); font-size: 11px; color: var(--text-secondary); line-height: 1.5; margin-bottom: 10px;">
                     <strong style="color: var(--accent-cyan);">Unhedged Currency Sensitivity:</strong><br>
                     ${escapeHtml(fx.sensitivity_analysis || 'Dual-market holdings create natural FX diversification.')}
+                    <div style="margin-top: 6px;">
+                        <strong style="color: var(--accent-cyan);">Conversion Rate:</strong>
+                        ${fx.cad_usd_rate != null ? fx.cad_usd_rate : '\u2014'} CAD per USD
+                    </div>
+                    ${fxProvenance}
                 </div>
             `;
         }
@@ -70256,7 +71178,7 @@ if __name__ == "__main__":
 
 ### `.github/workflows/firebase_deploy.yml`
 
-*145 lines*
+*87 lines*
 
 ```yaml
 name: Deploy to Firebase Hosting
@@ -70272,18 +71194,9 @@ on:
 jobs:
   build_and_deploy:
     runs-on: ubuntu-latest
-    # Needed so the forward-paper step can commit its own log back to the branch.
-    permissions:
-      contents: write
-    # The pipeline has been measured at ~23 minutes at 163 symbols. Without a timeout a
-    # job runs to the 360-minute default, which turns a hang into a six-hour bill.
-    timeout-minutes: 60
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
-        with:
-          # Full history, so the forward-log commit can push without a shallow-repo error.
-          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -70348,55 +71261,6 @@ jobs:
         run: |
           npx firebase-tools deploy --only hosting --token "${{ secrets.FIREBASE_TOKEN }}"
 
-      - name: Verify Push Permission (manual runs only)
-        # A no-op commit step proves nothing about write access: when the log is unchanged
-        # the step exits before git push ever runs, so a token without contents:write would
-        # still report success. This dry-run creates a throwaway ref name, which requires
-        # write permission to negotiate, and does it without creating anything.
-        # Runs only on workflow_dispatch so scheduled runs are never affected.
-        if: github.event_name == 'workflow_dispatch'
-        run: |
-          git config user.name "market-intel-pipeline"
-          git config user.email "pipeline@users.noreply.github.com"
-          PROBE="refs/heads/permission-probe-$(git rev-parse --short HEAD)"
-          if git push --dry-run origin "HEAD:$PROBE" 2>&1; then
-            echo "Push permission OK: contents:write is effective for GITHUB_TOKEN."
-          else
-            echo "::error::GITHUB_TOKEN cannot push. The forward log will not accumulate."
-            exit 1
-          fi
-
-      - name: Commit Forward Paper Log
-        # ONLY the append-only forward log is committed. The database is 84 MB and is
-        # regenerated every run; committing it would grow the repository without bound and
-        # GitHub rejects files above 100 MB. Nothing else here needs to persist.
-        #
-        # This step is what makes gate 8 achievable at all. Without it the log is written
-        # inside an ephemeral runner and thrown away, so the three months of forward record
-        # the gate requires could never accumulate.
-        run: |
-          if [ ! -f data/forward_paper_log.jsonl ]; then
-            echo "No forward paper log produced; nothing to commit."
-            exit 0
-          fi
-          git config user.name "market-intel-pipeline"
-          git config user.email "pipeline@users.noreply.github.com"
-          git add data/forward_paper_log.jsonl
-          if git diff --cached --quiet; then
-            echo "Forward log unchanged."
-            exit 0
-          fi
-          # Refuse to shrink the log. A shorter file means records were removed, which is
-          # exactly the tampering the hash chain exists to expose.
-          REMOTE_LINES=$(git show origin/${GITHUB_REF_NAME}:data/forward_paper_log.jsonl 2>/dev/null | wc -l || echo 0)
-          LOCAL_LINES=$(wc -l < data/forward_paper_log.jsonl)
-          if [ "$LOCAL_LINES" -lt "$REMOTE_LINES" ]; then
-            echo "::error::Forward log shrank from $REMOTE_LINES to $LOCAL_LINES lines. Refusing to commit."
-            exit 1
-          fi
-          git commit -m "Forward paper log: $(date -u +%Y-%m-%dT%H:%MZ) ($LOCAL_LINES records)"
-          git push origin HEAD:${GITHUB_REF_NAME}
-
       - name: Build Summary
         run: |
           echo "=========================================================="
@@ -70446,7 +71310,7 @@ aiohttp>=3.9.0
 
 # COLOPHON
 
-Generated 2026-12-06 20:09 UTC from `main` @ `14a9aeaadb57` by
+Generated 2026-12-07 23:03 UTC from `main` @ `46e5c1be2aac` by
 `scripts/build_complete_package.py`. Re-running that script regenerates this document from
 the current tree.
 
