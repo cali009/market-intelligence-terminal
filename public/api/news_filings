@@ -1,6 +1,6 @@
 {
-  "as_of_date": "2026-12-07",
-  "generated_at": "2026-12-07T21:39:14.054871+00:00",
+  "as_of_date": "2026-12-10",
+  "generated_at": "2026-12-10T06:05:33.879605+00:00",
   "summary": {
     "total_catalysts_analyzed": 63,
     "high_materiality_count": 22,
@@ -168,7 +168,7 @@
       "description": "Azure cloud acceleration, Copilot AI subscription metrics, and capital expenditure trajectory.",
       "importance": "HIGH",
       "proximity_flag": "PAST",
-      "days_until": -41
+      "days_until": -44
     },
     {
       "id": "cal_boc_2026_10",
@@ -181,7 +181,7 @@
       "description": "Governing Council interest rate announcement and full economic projection report.",
       "importance": "HIGH",
       "proximity_flag": "PAST",
-      "days_until": -40
+      "days_until": -43
     },
     {
       "id": "cal_aapl_q4",
@@ -194,7 +194,7 @@
       "description": "Preliminary Q4 revenue, iPhone 17 channel inventory, and FY2027 gross margin guidance.",
       "importance": "HIGH",
       "proximity_flag": "PAST",
-      "days_until": -39
+      "days_until": -42
     },
     {
       "id": "cal_shop_q3",
@@ -207,7 +207,7 @@
       "description": "Gross Merchandise Volume (GMV), merchant solutions attach rate, and free cash flow margin.",
       "importance": "HIGH",
       "proximity_flag": "PAST",
-      "days_until": -32
+      "days_until": -35
     },
     {
       "id": "cal_cnq_q3",
@@ -220,7 +220,7 @@
       "description": "Oil sands mining throughput, synthetic crude realisations, and 100% free cash flow shareholder returns.",
       "importance": "MEDIUM",
       "proximity_flag": "PAST",
-      "days_until": -32
+      "days_until": -35
     },
     {
       "id": "cal_enb_q3",
@@ -233,7 +233,7 @@
       "description": "Mainline system throughput, gas utility integration, and distributable cash flow (DCF) per share.",
       "importance": "MEDIUM",
       "proximity_flag": "PAST",
-      "days_until": -31
+      "days_until": -34
     },
     {
       "id": "cal_nvda_q3",
@@ -246,7 +246,7 @@
       "description": "Data Center GPU revenue, Blackwell architecture delivery rates, and software gross margins.",
       "importance": "HIGH",
       "proximity_flag": "PAST",
-      "days_until": -19
+      "days_until": -22
     },
     {
       "id": "cal_ry_q4",
@@ -259,7 +259,7 @@
       "description": "Canadian banking Net Interest Margin, provision for credit losses (PCL), and capital adequacy.",
       "importance": "HIGH",
       "proximity_flag": "PAST",
-      "days_until": -11
+      "days_until": -14
     },
     {
       "id": "cal_boc_2026_12",
@@ -272,7 +272,7 @@
       "description": "Final scheduled 2026 overnight target rate decision.",
       "importance": "HIGH",
       "proximity_flag": "EVENT_RISK_IMMEDIATE",
-      "days_until": 2
+      "days_until": -1
     }
   ],
   "catalysts": [
@@ -283,10 +283,10 @@
       "market": "MACRO",
       "source": "BOC_VALET",
       "source_url": "https://www.bankofcanada.ca/valet/observations/FXUSDCAD/json",
-      "headline": "Bank of Canada Official Exchange Rate: USD/CAD at 1.4239 CAD per USD",
-      "summary": "Bank of Canada daily noon fixing recorded at 1.4239 on 2026-12-07. USD/CAD exchange rate conditions cross-border earnings translation for dual-listed TSX leaders (CNQ, ENB, SHOP, RY).",
-      "filing_date": "2026-12-07",
-      "published_at": "2026-12-07T16:30:00Z",
+      "headline": "Bank of Canada Official Exchange Rate: USD/CAD at 1.4288 CAD per USD",
+      "summary": "Bank of Canada daily noon fixing recorded at 1.4288 on 2026-12-09. USD/CAD exchange rate conditions cross-border earnings translation for dual-listed TSX leaders (CNQ, ENB, SHOP, RY).",
+      "filing_date": "2026-12-09",
+      "published_at": "2026-12-09T16:30:00Z",
       "event_category": "MACRO_RATE_POLICY",
       "materiality_level": "MEDIUM",
       "materiality_score": 3,
@@ -294,7 +294,7 @@
       "sentiment_score": 0.1,
       "sentiment_label": "LEAN_BULLISH",
       "sentiment_drivers": [
-        "Official BoC FX Rate: 1.4239",
+        "Official BoC FX Rate: 1.4288",
         "Boosts CAD-denominated revenues for Canadian commodity and tech exporters"
       ],
       "horizon": "SHORT_TERM",
@@ -303,8 +303,8 @@
       "reaction_3d_pct": null,
       "rvol_at_event": null,
       "factual_claims": [
-        "BoC Valet series FXUSDCAD: 1.4239",
-        "Observation date: 2026-12-07"
+        "BoC Valet series FXUSDCAD: 1.4288",
+        "Observation date: 2026-12-09"
       ],
       "invalidation_risks": [
         "Excessive CAD depreciation imports inflation via imported goods and machinery"
@@ -319,10 +319,10 @@
       "market": "MACRO",
       "source": "BOC_VALET",
       "source_url": "https://www.bankofcanada.ca/valet/observations/BD.CDN.10YR.DQ.YLD,BD.CDN.2YR.DQ.YLD/json",
-      "headline": "Bank of Canada Sovereign Yield Curve: 10Y-2Y Spread at +0.39% (Normalized)",
-      "summary": "Official Government of Canada benchmark 10-Year yield (3.77%) vs 2-Year yield (3.38%) yields a net term spread of +0.39% as of 2026-12-04. Slope conditions Canadian commercial banking net interest margins and institutional duration allocation.",
-      "filing_date": "2026-12-04",
-      "published_at": "2026-12-04T16:30:00Z",
+      "headline": "Bank of Canada Sovereign Yield Curve: 10Y-2Y Spread at +0.36% (Normalized)",
+      "summary": "Official Government of Canada benchmark 10-Year yield (3.71%) vs 2-Year yield (3.35%) yields a net term spread of +0.36% as of 2026-12-08. Slope conditions Canadian commercial banking net interest margins and institutional duration allocation.",
+      "filing_date": "2026-12-08",
+      "published_at": "2026-12-08T16:30:00Z",
       "event_category": "MACRO_RATE_POLICY",
       "materiality_level": "HIGH",
       "materiality_score": 5,
@@ -330,9 +330,9 @@
       "sentiment_score": 0.25,
       "sentiment_label": "BULLISH",
       "sentiment_drivers": [
-        "GoC 10-Year Benchmark: 3.77%",
-        "GoC 2-Year Benchmark: 3.38%",
-        "Curve Term Spread: +0.39%"
+        "GoC 10-Year Benchmark: 3.71%",
+        "GoC 2-Year Benchmark: 3.35%",
+        "Curve Term Spread: +0.36%"
       ],
       "horizon": "STRUCTURAL",
       "priced_in_status": "PARTIAL",
@@ -340,9 +340,9 @@
       "reaction_3d_pct": null,
       "rvol_at_event": null,
       "factual_claims": [
-        "Bank of Canada Official Valet Series BD.CDN.10YR.DQ.YLD: 3.77%",
-        "Bank of Canada Official Valet Series BD.CDN.2YR.DQ.YLD: 3.38%",
-        "Observation date: 2026-12-04"
+        "Bank of Canada Official Valet Series BD.CDN.10YR.DQ.YLD: 3.71%",
+        "Bank of Canada Official Valet Series BD.CDN.2YR.DQ.YLD: 3.35%",
+        "Observation date: 2026-12-08"
       ],
       "invalidation_risks": [
         "Rapid term premium expansion can steepen curve without underlying economic acceleration",

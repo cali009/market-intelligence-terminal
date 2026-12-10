@@ -1,40 +1,34 @@
 {
-  "as_of_date": "2026-12-07",
-  "generated_at": "2026-12-07T21:39:14.054871+00:00",
+  "as_of_date": "2026-12-10",
+  "generated_at": "2026-12-10T06:05:33.879605+00:00",
   "total_positions_evaluated": 4,
   "exit_verdicts": [
     {
       "position_id": 4,
       "symbol": "NVDA",
-      "state": "WATCH",
+      "state": "REDUCE",
       "active_triggers": [
-        "PROFIT_TARGET_HIT",
-        "MOMENTUM_DETERIORATION"
+        "TREND_REVERSAL_CONFIRMED"
       ],
-      "trigger_severity": "WATCH",
+      "trigger_severity": "REDUCE",
       "trigger_details": [
         {
-          "trigger": "PROFIT_TARGET_HIT",
-          "target_price": 135.0,
-          "current_price": 138.80999755859375,
-          "action": "Target price $135.00 reached (+17.64% / 2.6R). Consider trimming 1/3 position."
-        },
-        {
-          "trigger": "MOMENTUM_DETERIORATION",
-          "rsi": 34.557533724199104,
-          "action": "Short-term momentum weakening below 20-DMA. Position placed on active WATCH."
+          "trigger": "TREND_REVERSAL_CONFIRMED",
+          "sma_50": 188.9598016357422,
+          "macd_hist": -0.11535878374105835,
+          "action": "Closing below 50-day moving average with negative momentum divergence."
         }
       ],
-      "pnl_pct": 17.64,
-      "r_multiple": 2.6,
-      "reversal_condition": "Price recovery above 20-DMA with RSI rising > 50.",
+      "pnl_pct": 12.56,
+      "r_multiple": 1.85,
+      "reversal_condition": "Daily close reclaim above 50-DMA.",
       "escalation_cycles": 1,
-      "timestamp": "2026-12-07T21:41:59.770786+00:00",
-      "primary_trigger": "PROFIT_TARGET_HIT",
-      "action_summary": "WATCH: Elevated caution. Trailing stop tightened; monitor closely for reversal or breach.",
-      "target_allocation_pct": 100.0,
-      "suggested_trailing_stop": 112.76,
-      "recommended_state": "WATCH"
+      "timestamp": "2026-12-10T06:07:17.676213+00:00",
+      "primary_trigger": "TREND_REVERSAL_CONFIRMED",
+      "action_summary": "REDUCE: Trimming recommended to protect gains / mitigate adverse momentum (target 50% allocation).",
+      "target_allocation_pct": 50.0,
+      "suggested_trailing_stop": 110.0,
+      "recommended_state": "REDUCE"
     },
     {
       "position_id": 3,
@@ -48,19 +42,19 @@
         {
           "trigger": "PROFIT_TARGET_HIT",
           "target_price": 55.0,
-          "current_price": 67.0,
-          "action": "Target price $55.00 reached (+40.17% / 5.82R). Consider trimming 1/3 position."
+          "current_price": 68.19999694824219,
+          "action": "Target price $55.00 reached (+42.68% / 6.18R). Consider trimming 1/3 position."
         }
       ],
-      "pnl_pct": 40.17,
-      "r_multiple": 5.82,
+      "pnl_pct": 42.68,
+      "r_multiple": 6.18,
       "reversal_condition": "Trail stop to breakeven or 20-day moving average.",
       "escalation_cycles": 0,
-      "timestamp": "2026-12-07T21:41:59.770894+00:00",
+      "timestamp": "2026-12-10T06:07:17.676299+00:00",
       "primary_trigger": "PROFIT_TARGET_HIT",
       "action_summary": "HOLD: Constructive price structure maintained within expected technical parameters.",
       "target_allocation_pct": 100.0,
-      "suggested_trailing_stop": 63.73,
+      "suggested_trailing_stop": 65.59,
       "recommended_state": "HOLD"
     },
     {
@@ -75,19 +69,19 @@
         {
           "trigger": "PROFIT_TARGET_HIT",
           "target_price": 122.0,
-          "current_price": 201.58999633789062,
-          "action": "Target price $122.00 reached (+93.46% / 14.54R). Consider trimming 1/3 position."
+          "current_price": 220.1199951171875,
+          "action": "Target price $122.00 reached (+111.25% / 17.3R). Consider trimming 1/3 position."
         }
       ],
-      "pnl_pct": 93.46,
-      "r_multiple": 14.54,
+      "pnl_pct": 111.25,
+      "r_multiple": 17.3,
       "reversal_condition": "Trail stop to breakeven or 20-day moving average.",
       "escalation_cycles": 0,
-      "timestamp": "2026-12-07T21:41:59.770929+00:00",
+      "timestamp": "2026-12-10T06:07:17.676325+00:00",
       "primary_trigger": "PROFIT_TARGET_HIT",
       "action_summary": "HOLD: Constructive price structure maintained within expected technical parameters.",
       "target_allocation_pct": 100.0,
-      "suggested_trailing_stop": 179.76,
+      "suggested_trailing_stop": 197.28,
       "recommended_state": "HOLD"
     },
     {
@@ -102,19 +96,19 @@
         {
           "trigger": "PROFIT_TARGET_HIT",
           "target_price": 240.0,
-          "current_price": 345.8699951171875,
-          "action": "Target price $240.00 reached (+55.45% / 18.98R). Consider trimming 1/3 position."
+          "current_price": 352.2699890136719,
+          "action": "Target price $240.00 reached (+58.32% / 19.96R). Consider trimming 1/3 position."
         }
       ],
-      "pnl_pct": 55.45,
-      "r_multiple": 18.98,
+      "pnl_pct": 58.32,
+      "r_multiple": 19.96,
       "reversal_condition": "Trail stop to breakeven or 20-day moving average.",
       "escalation_cycles": 0,
-      "timestamp": "2026-12-07T21:41:59.770956+00:00",
+      "timestamp": "2026-12-10T06:07:17.676343+00:00",
       "primary_trigger": "PROFIT_TARGET_HIT",
       "action_summary": "HOLD: Constructive price structure maintained within expected technical parameters.",
       "target_allocation_pct": 100.0,
-      "suggested_trailing_stop": 331.19,
+      "suggested_trailing_stop": 337.19,
       "recommended_state": "HOLD"
     }
   ]

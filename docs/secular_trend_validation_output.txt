@@ -1,0 +1,204 @@
+================================================================================================
+ SECURAL CHART METHODS -- exploratory measurement on the platform's own data
+================================================================================================
+
+panel: 167822 sessions, 161 symbols, 2022-10-12 .. 2026-12-09
+
+================================================================================================
+ A. SECULAR LOG TREND -- is price below its long-run compound-growth line?
+================================================================================================
+
+  window 250, break threshold +0% (n=127733)
+    above      n=  65528  crash  32.17%  MAE   -5.25%  fwd20   1.37%
+    below      n=  62205  crash  33.72%  MAE   -5.60%  fwd20   2.14%
+    crash diff (below - above) = +1.54pp  95% CI [+0.41, +2.68] *
+
+  window 250, break threshold -10% (n=127733)
+    above      n= 112617  crash  31.87%  MAE   -5.19%  fwd20   1.52%
+    below      n=  15116  crash  40.75%  MAE   -7.17%  fwd20   3.47%
+    crash diff (below - above) = +8.86pp  95% CI [+6.84, +10.92] *
+
+  window 250, break threshold -20% (n=127733)
+    above      n= 124982  crash  32.63%  MAE   -5.34%  fwd20   1.65%
+    below      n=   2751  crash  46.35%  MAE   -9.28%  fwd20   6.20%
+    crash diff (below - above) = +13.75pp  95% CI [+9.88, +17.72] *
+
+  window 500, break threshold +0% (n=87483)
+    above      n=  42561  crash  35.34%  MAE   -5.80%  fwd20   1.28%
+    below      n=  44922  crash  36.98%  MAE   -6.08%  fwd20   1.51%
+    crash diff (below - above) = +1.66pp  95% CI [+0.36, +3.01] *
+
+  window 500, break threshold -10% (n=87483)
+    above      n=  69929  crash  34.43%  MAE   -5.59%  fwd20   1.32%
+    below      n=  17554  crash  43.15%  MAE   -7.38%  fwd20   1.70%
+    crash diff (below - above) = +8.75pp  95% CI [+6.94, +10.57] *
+
+  window 500, break threshold -20% (n=87483)
+    above      n=  82497  crash  35.33%  MAE   -5.74%  fwd20   1.33%
+    below      n=   4986  crash  50.24%  MAE   -9.47%  fwd20   2.60%
+    crash diff (below - above) = +14.94pp  95% CI [+11.74, +18.09] *
+
+  window 750, break threshold +0% (n=47233)
+    above      n=  23515  crash  36.13%  MAE   -6.06%  fwd20   1.44%
+    below      n=  23718  crash  39.12%  MAE   -6.48%  fwd20   1.03%
+    crash diff (below - above) = +2.99pp  95% CI [+1.67, +4.33] *
+
+  window 750, break threshold -10% (n=47233)
+    above      n=  34257  crash  34.89%  MAE   -5.85%  fwd20   1.35%
+    below      n=  12976  crash  44.86%  MAE   -7.37%  fwd20   0.92%
+    crash diff (below - above) = +9.97pp  95% CI [+8.42, +11.53] *
+
+  window 750, break threshold -20% (n=47233)
+    above      n=  41742  crash  35.90%  MAE   -5.96%  fwd20   1.21%
+    below      n=   5491  crash  50.77%  MAE   -8.62%  fwd20   1.42%
+    crash diff (below - above) = +14.87pp  95% CI [+12.45, +17.24] *
+
+  -- conditional on the existing 5-state taxonomy (window 500) --
+    Bull           n=  22073 (below  1742 / above  20331)  crash 47.47% vs 28.84%  diff +18.60pp CI [+15.17,+21.98] *
+    Overextended   n=  30836 (below   507 / above  30329)  crash 60.75% vs 38.29%  diff +22.55pp CI [+18.61,+26.64] *
+    Fading         n=   5439 (below   152 / above   5287)  crash 38.16% vs 34.52%  diff  +3.74pp CI [-3.49,+11.48]  
+    Pullback       n=   9892 (below  5235 / above   4657)  crash 43.99% vs 31.95%  diff +12.08pp CI [+9.32,+14.81] *
+    Bear           n=  19243 (below  9918 / above   9325)  crash 41.13% vs 35.26%  diff  +5.89pp CI [+4.01,+7.75] *
+
+================================================================================================
+ B. DEATH CROSS (50-day under 200-day)
+================================================================================================
+
+  all securities
+    state                              n     crash%       MAE%     fwd20%
+    death_cross                    58168     32.93%     -5.32%      1.90%
+    not                           109654     33.26%     -5.35%      1.44%
+    crash diff = -0.34pp  95% CI [-1.29, +0.61]  
+
+  -- conditional on the existing 5-state taxonomy --
+    Bull           n=  40949 (dc  5797)  crash 25.98% vs 28.95%  diff  -2.97pp CI [-4.53,-1.33] *
+    Overextended   n=  54578 (dc   709)  crash 32.86% vs 35.82%  diff  -3.00pp CI [-6.65,+0.95]  
+    Fading         n=  14788 (dc  7372)  crash 33.15% vs 33.68%  diff  -0.52pp CI [-2.59,+1.59]  
+    Pullback       n=  16426 (dc  7454)  crash 33.94% vs 34.90%  diff  -0.96pp CI [-3.05,+1.10]  
+    Bear           n=  41081 (dc 36836)  crash 33.78% vs 32.27%  diff  +1.50pp CI [-0.35,+3.40]  
+
+  -- 20 sessions after a death-cross EVENT --
+    post-event n=479  crash 32.99%   baseline n=131542  crash 33.93%
+    diff = -0.93pp  95% CI [-5.36, +3.44]  
+
+================================================================================================
+ C. DRAWDOWN EPISODE BASE RATES (peak-to-trough on daily closes)
+================================================================================================
+
+  6220 drawdown episodes across 161 symbols
+
+  episodes >= 20% deep: 329
+    depth      : median -28.4%  mean -32.2%  worst -75.3%
+    peak->trough: median 95 sessions
+    recovery    : median 158 sessions (7.5 months)   mean 217   worst 956
+    recovered   : 243 of 329 (74%)
+
+  episodes >= 40% deep: 67
+    depth      : median -51.6%  mean -52.7%  worst -75.3%
+    peak->trough: median 207 sessions
+    recovery    : median 397 sessions (18.9 months)   mean 400   worst 885
+    recovered   : 27 of 67 (40%)
+
+================================================================================================
+ D. THE BENCHMARKS TODAY (SPY / XIU) -- secular deviation and drawdown
+================================================================================================
+
+  SPY (US)  close 724.75  as of 2026-12-09
+    secular(250) line   776.81  deviation   -6.70%  compound growth   +15.1%/yr
+    secular(500) line   787.08  deviation   -7.92%  compound growth   +18.2%/yr
+    secular(750) line   782.97  deviation   -7.44%  compound growth   +17.1%/yr
+    current drawdown -6.97%   200-day 735.21   death cross: False
+
+  XIU (CA)  close 53.24  as of 2026-12-09
+    secular(250) line    54.89  deviation   -3.01%  compound growth   +16.3%/yr
+    secular(500) line    56.57  deviation   -5.89%  compound growth   +24.6%/yr
+    secular(750) line    55.63  deviation   -4.30%  compound growth   +22.0%/yr
+    current drawdown -3.02%   200-day 51.79   death cross: False
+
+================================================================================================
+ E. CONTROLS -- does the secular break add anything beyond a plain drawdown?
+================================================================================================
+
+  -- within depth vs 250-day SMA <= -10% --
+    stress   n= 10302  secular-below 41.59% (n= 7814) vs above 43.09% (n= 2488)  diff  -1.46pp CI [-4.38,+1.32]  
+    calm     n= 77181  secular-below 44.40% (n= 9740) vs above 34.11% (n=67441)  diff +10.31pp CI [+8.40,+12.15] *
+
+  -- within 52-week drawdown <= -10% --
+    stress   n= 39820  secular-below 43.61% (n=16770) vs above 38.19% (n=23050)  diff  +5.44pp CI [+3.73,+7.13] *
+    calm     n= 47663  secular-below 33.42% (n=  784) vs above 32.58% (n=46879)  diff  +0.86pp CI [-2.20,+3.98]  
+
+  -- within all-time drawdown <= -10% --
+    stress   n= 44751  secular-below 43.61% (n=16770) vs above 38.13% (n=27981)  diff  +5.51pp CI [+3.74,+7.21] *
+    calm     n= 42732  secular-below 33.42% (n=  784) vs above 31.97% (n=41948)  diff  +1.48pp CI [-1.63,+4.63]  
+
+  -- within 20-day return <= -10% --
+    stress   n=  6774  secular-below 42.88% (n= 4478) vs above 41.11% (n= 2296)  diff  +1.84pp CI [-1.67,+5.34]  
+    calm     n= 80709  secular-below 43.25% (n=13076) vs above 34.21% (n=67633)  diff  +9.06pp CI [+7.41,+10.67] *
+
+================================================================================================
+ F. YEAR STABILITY -- conditional on the taxonomy (window 500, -10% threshold)
+================================================================================================
+
+  year 2024 (n=9322)
+    Bull           n=   2290  below 30.56% (n=  180) vs above 32.65% (n= 2110)  diff  -1.87pp CI [-10.50,+6.64]  
+    Overextended   n=   4490  below 47.65% (n=  149) vs above 36.42% (n= 4341)  diff +11.33pp CI [+3.80,+19.38] *
+    Pullback       n=    928  below 54.21% (n=  380) vs above 40.51% (n=  548)  diff +13.85pp CI [+8.43,+19.48] *
+    Bear           n=   1347  below 45.54% (n=  505) vs above 44.30% (n=  842)  diff  +1.36pp CI [-3.01,+6.09]  
+
+  year 2025 (n=40113)
+    Bull           n=  10152  below 44.28% (n=  725) vs above 27.35% (n= 9427)  diff +16.96pp CI [+12.03,+22.15] *
+    Overextended   n=  13587  below 51.67% (n=  180) vs above 32.68% (n=13407)  diff +19.07pp CI [+12.41,+25.46] *
+    Pullback       n=   4474  below 41.79% (n= 2302) vs above 29.74% (n= 2172)  diff +12.16pp CI [+7.74,+16.80] *
+    Bear           n=   9091  below 37.11% (n= 4266) vs above 32.77% (n= 4825)  diff  +4.38pp CI [+1.90,+7.00] *
+
+  year 2026 (n=38048)
+    Bull           n=   9631  below 53.88% (n=  837) vs above 29.53% (n= 8794)  diff +24.35pp CI [+19.29,+29.61] *
+    Overextended   n=  12759  below 80.90% (n=  178) vs above 44.91% (n=12581)  diff +35.94pp CI [+29.82,+41.95] *
+    Pullback       n=   4490  below 44.46% (n= 2553) vs above 32.01% (n= 1937)  diff +12.44pp CI [+8.63,+16.25] *
+    Bear           n=   8805  below 44.03% (n= 5147) vs above 36.47% (n= 3658)  diff  +7.57pp CI [+4.77,+10.43] *
+
+  -- US vs CA split (conditional on taxonomy) --
+
+    US
+      Bull           n=  14453  below 48.70% (n= 1380) vs above 31.29% (n=13073)  diff +17.38pp CI [+13.77,+21.00] *
+      Overextended   n=  21481  below 60.29% (n=  486) vs above 41.74% (n=20995)  diff +18.63pp CI [+14.61,+22.70] *
+      Pullback       n=   7363  below 47.36% (n= 4071) vs above 35.69% (n= 3292)  diff +11.68pp CI [+8.62,+14.73] *
+      Bear           n=  14924  below 40.61% (n= 7757) vs above 35.79% (n= 7167)  diff  +4.85pp CI [+2.82,+6.91] *
+
+    CA
+      Bull           n=   7620  below 42.82% (n=  362) vs above 24.44% (n= 7258)  diff +18.36pp CI [+11.71,+25.62] *
+      Overextended   n=   9355  below 71.43% (n=   21) vs above 30.53% (n= 9334)  diff +41.31pp CI [+19.94,+60.56] *
+      Pullback       n=   2529  below 32.22% (n= 1164) vs above 22.93% (n= 1365)  diff  +9.36pp CI [+5.25,+13.58] *
+      Bear           n=   4319  below 42.99% (n= 2161) vs above 33.50% (n= 2158)  diff  +9.47pp CI [+6.43,+12.55] *
+
+================================================================================================
+ G. BENCHMARK-OWN PANEL -- SPY and XIU on their own forward risk
+================================================================================================
+
+  SPY (n=545)
+    thr    -5%  below n=   85 crash 31.76% MAE  -5.84%   above n=  460 crash 11.30%  diff +20.70pp CI [+11.04,+31.23] *
+    thr   -10%  below n=   25 crash 28.00% MAE  -5.10%   above n=  520 crash 13.85%  diff +14.18pp CI [-3.58,+33.49]  
+    thr   -15%  (never fires: 0 sessions)
+    thr   -20%  (never fires: 0 sessions)
+
+  XIU (n=545)
+    thr    -5%  below n=   26 crash  0.00% MAE  -1.38%   above n=  519 crash 10.40%  diff -10.43pp CI [-13.14,-7.91] *
+    thr   -10%  (never fires: 0 sessions)
+    thr   -15%  (never fires: 0 sessions)
+    thr   -20%  (never fires: 0 sessions)
+
+================================================================================================
+ H. THRESHOLD SWEEP AND REACHABILITY (window 500)
+================================================================================================
+
+  threshold  sessions  symbols     crash%      vs Bull   episodes
+        -5%     29581      161     39.99%       +9.68pp        483
+        -8%     21920      161     41.56%      +11.25pp        442
+       -10%     17554      157     43.15%      +12.84pp        390
+       -12%     13783      149     44.57%      +14.26pp        372
+       -15%      9311      128     46.73%      +16.42pp        280
+       -20%      4986       93     50.24%      +19.93pp        180
+       -25%      2744       68     50.29%      +19.98pp        116
+       -30%      1494       40     50.33%      +20.02pp         67
+
+================================================================================================

@@ -2,76 +2,71 @@
   "metrics": {
     "model_id": "ML_META_ENSEMBLE_V1",
     "model_architecture": "Ensemble (L2-Logistic Regression + Constrained Random Forest)",
-    "train_auc": 0.576,
-    "validation_auc": 0.5241,
-    "test_auc": 0.4959,
+    "train_auc": 0.5759,
+    "validation_auc": 0.5254,
+    "test_auc": 0.4929,
     "brier_score": 0.2479,
-    "total_training_samples": 33744,
+    "total_training_samples": 33903,
     "top_features": [
       {
         "feature_name": "sma200_slope",
-        "importance_weight": 0.122,
+        "importance_weight": 0.12,
         "directional_impact": "NEGATIVE"
       },
       {
         "feature_name": "dist_sma200",
-        "importance_weight": 0.1146,
+        "importance_weight": 0.1139,
         "directional_impact": "POSITIVE"
       },
       {
         "feature_name": "prox_52w",
-        "importance_weight": 0.0973,
+        "importance_weight": 0.0995,
         "directional_impact": "NEGATIVE"
       },
       {
         "feature_name": "dist_sma50",
-        "importance_weight": 0.0967,
+        "importance_weight": 0.0975,
         "directional_impact": "NEGATIVE"
       },
       {
         "feature_name": "mom_3m",
-        "importance_weight": 0.0744,
+        "importance_weight": 0.0736,
         "directional_impact": "NEGATIVE"
       },
       {
         "feature_name": "mom_1m",
-        "importance_weight": 0.0723,
+        "importance_weight": 0.0735,
         "directional_impact": "POSITIVE"
       },
       {
         "feature_name": "atr_pct",
-        "importance_weight": 0.0702,
+        "importance_weight": 0.0715,
         "directional_impact": "POSITIVE"
       },
       {
         "feature_name": "macro_regime_score",
-        "importance_weight": 0.0655,
+        "importance_weight": 0.0654,
         "directional_impact": "NEGATIVE"
       },
       {
         "feature_name": "mom_12_1m",
-        "importance_weight": 0.0615,
+        "importance_weight": 0.0618,
         "directional_impact": "POSITIVE"
       },
       {
         "feature_name": "bb_bandwidth",
-        "importance_weight": 0.0498,
+        "importance_weight": 0.049,
         "directional_impact": "NEGATIVE"
       },
       {
         "feature_name": "mom_6m",
-        "importance_weight": 0.045,
+        "importance_weight": 0.043,
         "directional_impact": "NEGATIVE"
       },
       {
         "feature_name": "rvol_20",
-        "importance_weight": 0.0301,
+        "importance_weight": 0.0307,
         "directional_impact": "NEGATIVE"
-      },
-      {
-        "feature_name": "rsi_14",
-        "importance_weight": 0.0243,
-        "directional_impact": "POSITIVE"
       },
       {
         "feature_name": "fractal_dimension",
@@ -80,27 +75,32 @@
       },
       {
         "feature_name": "cmf_20",
-        "importance_weight": 0.0219,
+        "importance_weight": 0.0227,
+        "directional_impact": "POSITIVE"
+      },
+      {
+        "feature_name": "rsi_14",
+        "importance_weight": 0.0222,
         "directional_impact": "POSITIVE"
       },
       {
         "feature_name": "hurst_exponent",
-        "importance_weight": 0.0134,
+        "importance_weight": 0.0133,
         "directional_impact": "NEGATIVE"
       },
       {
         "feature_name": "amihud_illiquidity",
-        "importance_weight": 0.0102,
+        "importance_weight": 0.0109,
         "directional_impact": "POSITIVE"
       },
       {
         "feature_name": "quality_score",
-        "importance_weight": 0.004,
+        "importance_weight": 0.0041,
         "directional_impact": "POSITIVE"
       },
       {
         "feature_name": "valuation_score",
-        "importance_weight": 0.0031,
+        "importance_weight": 0.0039,
         "directional_impact": "NEGATIVE"
       },
       {
@@ -109,7 +109,7 @@
         "directional_impact": "POSITIVE"
       }
     ],
-    "calibrated_at": "2026-12-07T21:40:33.257547+00:00"
+    "calibrated_at": "2026-12-10T06:06:23.242707+00:00"
   },
   "disclaimers": [
     "Machine learning meta-labeling models generate statistical decision-support probabilities for risk management and trade filtering.",

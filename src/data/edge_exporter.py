@@ -19,6 +19,8 @@ from src.compliance.disclaimers import (
 )
 from src.data.db import db
 from src.engine.technicals import TechnicalAnalysisEngine
+from src.engine.secular_screen import build_secular_screen
+from src.engine.trend_type import trend_type_classifier
 from src.engine.scoring import scoring_engine
 from src.engine.regime import regime_classifier
 from src.engine.scanners import market_scanners
@@ -110,6 +112,7 @@ class EdgeExporter:
 
         # 1. Macro Regimes
         regimes_data = {}
+        market_trend_by_country: Dict[str, str] = {}
         for sym, exch, ctry, label in [("SPY", "AMEX", "US", "US Equities"), ("XIU", "TSX", "CA", "Canadian Equities")]:
             sec_rows = db.execute_query("SELECT security_id FROM security WHERE symbol = ? AND exchange = ?;", (sym, exch))
             if not sec_rows:
@@ -146,6 +149,24 @@ class EdgeExporter:
                 "top_drivers": reg_out.top_drivers,
             }
 
+            # The measured five-state market trend label for this benchmark.
+            # Same classifier the per-symbol Layer 1 card uses, so the number
+            # attached to the secular screen is the one the rest of the
+            # platform publishes -- never a second, divergent definition.
+            try:
+                _tt = trend_type_classifier.classify(
+                    m["close"],
+                    m["sma_200"] or m["close"],
+                    m["sma_200_slope_20d"] or 0.0,
+                )
+                market_trend_by_country[ctry] = _tt.trend_type
+                regimes_data[ctry]["market_trend_type"] = _tt.trend_type
+                regimes_data[ctry]["market_trend_rationale"] = _tt.rationale
+            except Exception:
+                # No benchmark => no trend label. Fail closed: leave the label
+                # absent rather than substituting a default.
+                pass
+
         # 2. Leaderboard & Symbol Details
         securities = db.execute_query("SELECT * FROM security WHERE is_active = 1;")
         leaderboard_items = []
@@ -156,6 +177,8 @@ class EdgeExporter:
         symbol_files_count = 0
         metrics_map: Dict[str, Any] = {}
         quant_intel_map: Dict[str, Any] = {}
+        secular_rows: List[Dict[str, Any]] = []
+        secular_last_bar = ""
 
         # Compile master news & SEC filings intelligence feed
         master_catalysts = news_engine.compile_master_catalyst_feed()
@@ -196,6 +219,22 @@ class EdgeExporter:
             import pandas as pd
             df = pd.DataFrame(bars_raw)
             metrics = TechnicalAnalysisEngine.get_latest_feature_snapshot(df)
+
+            # Collect the close series for the secular trend screen. The
+            # secular measure needs the price path, not just the latest bar,
+            # so it cannot be derived from `metrics` alone.
+            bar_date = metrics.get("trading_date")
+            if bar_date:
+                secular_last_bar = max(secular_last_bar, str(bar_date))
+            secular_rows.append({
+                "symbol": sym,
+                "name": name,
+                "exchange": exch,
+                "country": ctry,
+                "close": metrics.get("close"),
+                "trading_date": bar_date,
+                "closes": df["close"].to_numpy(dtype=float).tolist(),
+            })
 
             # Phase 4 Technical Engine: MTF Confluence, Volume Profile, S/R & Trend Structure
             tech_dossier = TechnicalAnalysisEngine.compile_full_technical_dossier(df)
@@ -497,6 +536,35 @@ class EdgeExporter:
         # Sort leaderboard
         leaderboard_items.sort(key=lambda x: x["composite_score"], reverse=True)
 
+        # Secular trend screen: the universe ranked by how far each security
+        # has broken below its own long-horizon geometric growth path.
+        #
+        # This is a RISK screen, not an opportunity screen. A name on it is
+        # flagged as broken against its own long-run trend -- the platform
+        # makes no claim about which way it goes from there, because the
+        # measured evidence is about elevated crash probability, not direction.
+        secular_screen = build_secular_screen(
+            secular_rows,
+            market_trend_by_country=market_trend_by_country,
+        )
+        secular_screen["as_of_date"] = as_of_date
+        secular_screen["generated_at"] = generated_at
+        # The export date is when the run happened; the measurement date is
+        # when the price path ends. Publishing only the first would imply the
+        # deviations are current as of the export date, which they are not.
+        secular_screen["data_as_of_date"] = secular_last_bar or None
+        secular_screen["measurement_note"] = (
+            "Every deviation, line and growth rate below is measured on the "
+            "last stored daily close (%s). The as_of_date is the date this "
+            "feed was generated." % (secular_last_bar or "unknown")
+        )
+        secular_screen["market_trend_by_country"] = market_trend_by_country
+        secular_screen["disclaimers"] = {
+            "canada": CSA_31_369_GENERAL_ADVICE_DISCLAIMER,
+            "united_states": SEC_PUBLISHER_EXCLUSION_DISCLAIMER,
+            "version": DISCLAIMER_VERSION,
+        }
+
         # Write core edge files to both FEEDS_DIR and DIST_DIR
         for d_dir in [FEEDS_DIR, DIST_DIR]:
             with open(d_dir / "daily_summary.json", "w") as f:
@@ -662,6 +730,9 @@ class EdgeExporter:
                     f,
                     indent=2,
                 )
+
+            with open(d_dir / "secular_trend.json", "w") as f:
+                json.dump(secular_screen, f, indent=2)
 
             feed_health_payload = journal_engine.compile_feed_health_status()
             with open(d_dir / "feed_health.json", "w") as f:

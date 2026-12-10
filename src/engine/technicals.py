@@ -17,6 +17,8 @@ import pandas as pd
 import json
 from datetime import datetime
 from src.data.db import db
+from src.engine.secular_trend import compute_secular_trend as _compute_secular_trend
+from src.engine.secular_trend import secular_trend_series as _secular_trend_series
 
 
 # Timeframes scored for MTF confluence. Only these are measured: the platform ingests
@@ -28,7 +30,7 @@ CONFLUENCE_MAX_POINTS = 25 * len(CONFLUENCE_TIMEFRAMES)
 # Bumped from v4.0: v4.x confluence scores were computed on a 0-100 scale that included a
 # synthesised 1H leg. v5.x scores are 0-75 over three real timeframes. The two scales must
 # never be mixed in one time series.
-FEATURE_VERSION = "v5.0"
+FEATURE_VERSION = "v5.1"
 
 
 class TechnicalAnalysisEngine:
@@ -65,6 +67,16 @@ class TechnicalAnalysisEngine:
             )
         else:
             out["sma_200_slope_20d"] = 0.0
+
+        # 1b. Secular (long-horizon geometric) trend.
+        # A trailing log-linear regression of log(price) on time. On a log axis a
+        # straight line is a constant compound growth rate, so the line is the
+        # security's own long-run growth path and the deviation says how far it
+        # has broken away from it. Measured evidence: docs/secular_trend_validation.md
+        sec = _secular_trend_series(out["close"].to_numpy(dtype=float))
+        out["secular_line"] = sec["line"]
+        out["secular_deviation_pct"] = sec["deviation_pct"]
+        out["secular_compound_growth_pct"] = sec["compound_growth_pct"]
 
         # 2. Average True Range (ATR 14) & ATR%
         high = out["high"]
@@ -417,6 +429,20 @@ class TechnicalAnalysisEngine:
         }
 
     @staticmethod
+    def compute_secular_trend(df: pd.DataFrame) -> Dict[str, Any]:
+        """
+        The security's long-horizon geometric trend: a trailing log-linear
+        regression of log(price) on time, and where price sits against it.
+
+        This is the per-security companion to the market trend taxonomy. The
+        taxonomy says what the market's regime is; this says whether THIS
+        name has broken away from its own long-run compound growth path.
+        Measured evidence: `docs/secular_trend_validation.md`.
+        """
+        closes = df["close"].to_numpy(dtype=float)
+        return _compute_secular_trend(closes)
+
+    @staticmethod
     def compute_anchored_vwap(df: pd.DataFrame) -> Dict[str, Any]:
         """
         Computes VWAP anchored from Year-To-Date (YTD) and 52-Week High session.
@@ -597,6 +623,7 @@ class TechnicalAnalysisEngine:
         trend_struct = cls.compute_trend_structure(df)
         anchored_vwap = cls.compute_anchored_vwap(df)
         mtf_matrix = cls.compute_multi_timeframe_matrix(df)
+        secular = cls.compute_secular_trend(df)
 
         return {
             "snapshot": snapshot,
@@ -605,6 +632,7 @@ class TechnicalAnalysisEngine:
             "trend_structure": trend_struct,
             "anchored_vwap": anchored_vwap,
             "multi_timeframe": mtf_matrix,
+            "secular_trend": secular,
             "confluence_score": mtf_matrix["confluence_score"],
             "confluence_label": mtf_matrix["confluence_label"],
             "feature_version": FEATURE_VERSION
@@ -678,6 +706,7 @@ class TechnicalAnalysisEngine:
             json.dumps({
                 "anchored_vwap": dossier["anchored_vwap"],
                 "trend_structure": dossier["trend_structure"],
+                "secular_trend": dossier["secular_trend"],
                 "timeframes": mtf["timeframes"]
             }),
             FEATURE_VERSION

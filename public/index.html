@@ -5411,7 +5411,10 @@
                 renderSymbolCatalystsInDrawer(data.catalysts_and_filings || []);
 
                 // Draw chart on canvas
-                setTimeout(() => drawCandlestickChart(data.chart_bars), 50);
+                setTimeout(() => drawCandlestickChart(
+                    data.chart_bars,
+                    (data.technical_dossier && data.technical_dossier.secular_trend) || null
+                ), 50);
 
             } catch (err) {
                 content.innerHTML = '<div style="color: var(--accent-red); padding: 20px;">Failed to load dossier.</div>';
@@ -6011,6 +6014,49 @@
             const sr = td.support_resistance || { support_1: 0, support_2: 0, resistance_1: 0, resistance_2: 0, dist_support_pct: 0, dist_resistance_pct: 0 };
             const ts = td.trend_structure || { trend_structure: 'CONSOLIDATION_RANGE', structure_label: 'Consolidation', msb_detected: false };
             const av = td.anchored_vwap || { ytd_vwap: 0, dist_ytd_vwap_pct: 0, high_52w_vwap: 0 };
+            const sec = td.secular_trend || null;
+
+            // Secular (long-horizon geometric) trend panel.
+            // The deviation is a MEASURED risk discriminator, not a direction
+            // call: it says how far price has broken below its own long-run
+            // growth path. It never claims where the price goes next, and the
+            // panel says so rather than letting the number imply a forecast.
+            let secularHtml = '';
+            if (sec && sec.available === true) {
+                const dev = Number(sec.deviation_pct);
+                const broken = sec.secular_break === true;
+                const secColor = broken ? 'var(--accent-red)' : (dev >= 0 ? 'var(--accent-green)' : 'var(--accent-amber)');
+                const secBg = broken ? 'rgba(239, 68, 68, 0.10)' : 'rgba(15, 23, 42, 0.5)';
+                const secBorder = broken ? 'rgba(239, 68, 68, 0.35)' : 'var(--border-color)';
+                secularHtml = `
+                    <div style="background: ${secBg}; border: 1px solid ${secBorder}; border-radius: 6px; padding: 10px; grid-column: 1 / -1;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                            <span style="font-size: 11px; text-transform: uppercase; color: var(--text-muted); font-weight: 700;">Secular (Long-Horizon) Trend</span>
+                            <span class="exchange-tag" style="color: ${secColor}; font-weight: 800; font-size: 9px;">${broken ? 'TREND BROKEN' : 'TREND INTACT'}</span>
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; font-size: 11px; margin-bottom: 6px;">
+                            <div>Vs Secular Line:<br><strong style="color: ${secColor}; font-family: monospace; font-size: 13px;">${dev >= 0 ? '+' : ''}${dev.toFixed(2)}%</strong></div>
+                            <div>Secular Line:<br><strong style="font-family: monospace;">$${Number(sec.line || 0).toFixed(2)}</strong></div>
+                            <div>Compound Growth:<br><strong style="font-family: monospace; color: ${Number(sec.compound_growth_pct) >= 0 ? 'var(--accent-green)' : 'var(--accent-red)'};">${Number(sec.compound_growth_pct) >= 0 ? '+' : ''}${Number(sec.compound_growth_pct || 0).toFixed(1)}%/yr</strong></div>
+                        </div>
+                        <div style="font-size: 10px; color: var(--text-secondary); line-height: 1.5;">
+                            ${sec.state || ''}
+                        </div>
+                        <div style="font-size: 9px; color: var(--text-muted); line-height: 1.5; margin-top: 5px; border-top: 1px solid var(--border-color); padding-top: 5px;">
+                            Trailing ${Number(sec.window_sessions || 0)}-session log-linear regression of log(price) on time. The break threshold is
+                            ${Number(sec.break_threshold_pct || 0).toFixed(0)}% (measured). At or below it, forward crash probability is materially
+                            higher given the same market trend label. This is a risk measure, not a price forecast.
+                        </div>
+                    </div>
+                `;
+            } else if (sec && sec.available === false) {
+                secularHtml = `
+                    <div style="background: rgba(15, 23, 42, 0.5); border: 1px solid var(--border-color); border-radius: 6px; padding: 10px; grid-column: 1 / -1;">
+                        <div style="font-size: 11px; text-transform: uppercase; color: var(--text-muted); font-weight: 700; margin-bottom: 4px;">Secular (Long-Horizon) Trend</div>
+                        <div style="font-size: 10px; color: var(--text-muted);">Not computed — ${sec.reason || 'insufficient price history'}.</div>
+                    </div>
+                `;
+            }
 
             // Scored against the maximum declared by the feed (75 = 3 real timeframes x 25).
             // Never fall back to a midpoint: a missing score renders as an em dash.
@@ -6128,6 +6174,8 @@
                             </div>
                         </div>
                     </div>
+
+                    ${secularHtml}
                 </div>
             `;
         }
@@ -6446,7 +6494,7 @@
             container.innerHTML = html;
         }
 
-        function drawCandlestickChart(bars) {
+        function drawCandlestickChart(bars, secular) {
             const canvas = document.getElementById('candleChart');
             if (!canvas || !bars || bars.length === 0) return;
 
@@ -6498,6 +6546,81 @@
                 const bodyHeight = Math.max(2, Math.abs(closeY - openY));
                 ctx.fillRect(x - candleWidth / 2, bodyY, candleWidth, bodyHeight);
             });
+
+            // Secular trend line overlay.
+            //
+            // The secular line is a straight line in LOG space, so it can be
+            // reconstructed exactly at any earlier bar from the level at the
+            // last bar and the fitted compound growth rate:
+            //     line(t-k) = line(t) / (1 + g)^(k/252)
+            // No extra series has to be published for the overlay to be true.
+            if (secular && secular.available === true && Number(secular.line) > 0) {
+                const lineLast = Number(secular.line);
+                const g = Number(secular.compound_growth_pct) / 100;
+                const perSession = Math.pow(1 + g, 1 / 252);
+                const n = displayBars.length;
+                const lastIdx = n - 1;
+
+                // Extend the y-range so the line is always visible rather than
+                // silently clipped when it sits above every candle.
+                let lineMax = lineLast, lineMin = lineLast;
+                const lineVals = [];
+                for (let i = 0; i < n; i++) {
+                    const k = lastIdx - i;
+                    const v = lineLast / Math.pow(perSession, k);
+                    lineVals.push(v);
+                    if (v > lineMax) lineMax = v;
+                    if (v < lineMin) lineMin = v;
+                }
+                const yMin = Math.min(minP, lineMin);
+                const yMax = Math.max(maxP, lineMax);
+                const yRange = yMax - yMin;
+                const yOf = p => paddingTop + (1 - (p - yMin) / yRange) * (height - paddingTop - paddingBottom);
+
+                // Redraw the candles against the extended range so the overlay
+                // and the candles share one scale.
+                ctx.clearRect(0, 0, width, height);
+                displayBars.forEach((b, i) => {
+                    const x = (i * slotWidth) + (slotWidth / 2);
+                    const isGreen = b.close >= b.open;
+                    const openY = yOf(b.open), closeY = yOf(b.close);
+                    const highY = yOf(b.high), lowY = yOf(b.low);
+                    ctx.strokeStyle = isGreen ? '#10b981' : '#ef4444';
+                    ctx.lineWidth = 1.2;
+                    ctx.beginPath();
+                    ctx.moveTo(x, highY);
+                    ctx.lineTo(x, lowY);
+                    ctx.stroke();
+                    ctx.fillStyle = isGreen ? '#10b981' : '#ef4444';
+                    const bodyY = Math.min(openY, closeY);
+                    const bodyHeight = Math.max(2, Math.abs(closeY - openY));
+                    ctx.fillRect(x - candleWidth / 2, bodyY, candleWidth, bodyHeight);
+                });
+
+                const broken = secular.secular_break === true;
+                ctx.save();
+                ctx.strokeStyle = broken ? 'rgba(239, 68, 68, 0.95)' : 'rgba(59, 130, 246, 0.85)';
+                ctx.lineWidth = 1.8;
+                ctx.setLineDash([6, 4]);
+                ctx.beginPath();
+                lineVals.forEach((v, i) => {
+                    const x = (i * slotWidth) + (slotWidth / 2);
+                    const y = yOf(v);
+                    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+                });
+                ctx.stroke();
+                ctx.restore();
+
+                // Label the line at its right-hand end.
+                const endX = (lastIdx * slotWidth) + (slotWidth / 2);
+                const endY = yOf(lineVals[lastIdx]);
+                ctx.save();
+                ctx.fillStyle = broken ? 'rgba(239, 68, 68, 0.95)' : 'rgba(59, 130, 246, 0.95)';
+                ctx.font = 'bold 10px monospace';
+                ctx.textAlign = 'right';
+                ctx.fillText('SECULAR ' + lineVals[lastIdx].toFixed(2), endX, Math.max(12, endY - 6));
+                ctx.restore();
+            }
         }
 
         function closeDrawer() {

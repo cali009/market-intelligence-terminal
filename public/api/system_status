@@ -1,41 +1,41 @@
 {
-  "generated_at": "2026-12-07T21:43:03.351587+00:00",
-  "last_pipeline_run": "2026-12-07T21:43:02.863438+00:00",
+  "generated_at": "2026-12-10T06:07:57.730699+00:00",
+  "last_pipeline_run": "2026-12-10T06:07:57.360359+00:00",
   "last_pipeline_run_note": "Most recent generated_at across the written feed files.",
   "data": {
-    "bars": 203894,
+    "bars": 204379,
     "symbols": 163,
     "first_date": "2021-11-26",
-    "last_date": "2026-12-04",
-    "age_hours": 93.7,
-    "age_label": "STALE",
-    "age_reason": "1 weekday(s) have passed since the newest bar and lie beyond the end of the ingested history (2026-12-07). None of them is a holiday under the exchange's published holiday rule, so either the exchange closed ad hoc -- which no rule can predict -- or a close was missed. Which cannot be established from the data held, so this is reported as unverified rather than excused as a closed market.",
-    "market_closed": false,
+    "last_date": "2026-12-09",
+    "age_hours": 30.1,
+    "age_label": "CLOSED_MARKET",
+    "age_reason": "No completed session since the 2026-12-09 close as of 2026-12-10 01:07 EST. Data is current; the next close has not happened yet.",
+    "market_closed": true,
     "holiday_modelled": true,
     "market_detail": {
       "us": {
-        "badge": "UNVERIFIED_GAP",
-        "state": "AFTER_HOURS",
+        "badge": "CLOSED_MARKET",
+        "state": "PRE_MARKET",
         "holiday": null,
-        "local_time": "2026-12-07 16:43 EST",
+        "local_time": "2026-12-10 01:07 EST",
         "sessions_completed_since_last_bar": 0,
-        "weekdays_unverified": 1,
-        "reason": "1 weekday(s) have passed since the newest bar and lie beyond the end of the ingested history (2026-12-07). None of them is a holiday under the exchange's published holiday rule, so either the exchange closed ad hoc -- which no rule can predict -- or a close was missed. Which cannot be established from the data held, so this is reported as unverified rather than excused as a closed market."
+        "weekdays_unverified": 0,
+        "reason": "No completed session since the 2026-12-09 close as of 2026-12-10 01:07 EST. Data is current; the next close has not happened yet."
       },
       "ca": {
-        "badge": "UNVERIFIED_GAP",
-        "state": "AFTER_HOURS",
+        "badge": "CLOSED_MARKET",
+        "state": "PRE_MARKET",
         "holiday": null,
-        "local_time": "2026-12-07 16:43 EST",
+        "local_time": "2026-12-10 01:07 EST",
         "sessions_completed_since_last_bar": 0,
-        "weekdays_unverified": 1,
-        "reason": "1 weekday(s) have passed since the newest bar and lie beyond the end of the ingested history (2026-12-07). None of them is a holiday under the exchange's published holiday rule, so either the exchange closed ad hoc -- which no rule can predict -- or a close was missed. Which cannot be established from the data held, so this is reported as unverified rather than excused as a closed market."
+        "weekdays_unverified": 0,
+        "reason": "No completed session since the 2026-12-09 close as of 2026-12-10 01:07 EST. Data is current; the next close has not happened yet."
       }
     },
     "survivorship_biased": true,
     "universe_note": "The universe is 163 currently listed large-cap symbols. It is survivorship-biased: delisted and acquired constituents are absent, so statistics computed across it are optimistically biased."
   },
-  "feeds_written": 39,
+  "feeds_written": 40,
   "feed_files": [
     "ai_deep_read.json",
     "alerts.json",
@@ -69,6 +69,7 @@
     "quant_intel.json",
     "quantlab_status.json",
     "scanners.json",
+    "secular_trend.json",
     "shap_attributions.json",
     "signals.json",
     "sovereign_yield_curve.json",

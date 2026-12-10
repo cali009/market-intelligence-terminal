@@ -57,6 +57,8 @@ def build_firebase_bundle():
         ("fundamentals_coverage.json", "fundamentals_coverage"),
         ("exit_signals.json", "exit_signals.json"),
         ("exit_signals.json", "exit_signals"),
+        ("secular_trend.json", "secular_trend.json"),
+        ("secular_trend.json", "secular_trend"),
         ("strategy_validation.json", "strategy_validation.json"),
         ("strategy_validation.json", "strategy_validation"),
         ("portfolio.json", "portfolio.json"),

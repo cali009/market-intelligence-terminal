@@ -103,6 +103,18 @@ Every trade plan produced by the engine contains:
 
 Downstream use: `Bull` and `Overextended` are the Risk-ON set; `Fading`, `Pullback` and `Bear` are the risk-off set that widens stops and trips the `REGIME_DOWNGRADE` sentinel; `Bull`/`Overextended` map to `regime_fit = YES`, `Pullback` to `PARTIAL`, `Fading`/`Bear` to `NO`.
 
+#### 2.1b Secular trend (`secular_trend`) — the per-security growth path
+
+`trend_type` is a market-level label fanned out to every dossier, so it cannot distinguish a healthy name from a broken one inside a healthy market. `secular_trend` is the **per-security** companion, published on Layer 3 as reported context.
+
+It is a trailing 500-session log-linear regression of `log(price)` on session index. On a log axis a straight line is a constant compound growth rate, so the fitted line is the security's own long-run growth path:
+
+$$\text{deviation\_pct}(t) = \left(\frac{\text{close}(t)}{\text{secular\_line}(t)} - 1\right) \times 100$$
+
+The break flag is set at a **measured** −10% deviation: over 167,822 sessions across 161 securities, being at or below it raises 20-day forward crash probability by +8.75pp [+6.94, +10.57], and the effect holds inside every market trend label tested (`Bull` +18.60pp, `Overextended` +22.55pp, `Pullback` +12.08pp, `Bear` +5.89pp).
+
+It is deliberately **not** a scoring input. The measured evidence is a conditional *risk* discriminator, not a directional one, so it is published alongside the Layer 3 verdict and never moves it, the composite score, the trade plan or position sizing. Evidence, controls, stability splits, and the two elements of the source method that were measured and rejected (the 50/200 death cross as a risk signal; the benchmark-fan-out variant): `docs/secular_trend_validation.md`. Implementation: `src/engine/secular_trend.py`.
+
 ### 2.2 Layer 2: Asset Fingerprint & Microstructure
 *Classifies the intrinsic behavioral archetype and memory characteristics of the specific ticker.*
 - **Hurst Exponent ($H$) via HAC Variance**:

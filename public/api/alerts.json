@@ -1,11 +1,11 @@
 {
-  "as_of_date": "2026-12-07",
-  "generated_at": "2026-12-07T21:43:02.859071+00:00",
-  "active_alerts_count": 126,
+  "as_of_date": "2026-12-10",
+  "generated_at": "2026-12-10T06:07:57.356777+00:00",
+  "active_alerts_count": 138,
   "alerts": [
     {
-      "alert_id": "ALT_2026-12-07_AAPL_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_AAPL_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "AAPL",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -16,19 +16,19 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "AAPL:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "AAPL:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 345.8699951171875
+        "current_price": 352.2699890136719
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_MSFT_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_MSFT_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "MSFT",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -39,19 +39,42 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "MSFT:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "MSFT:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 450.0
+        "current_price": 457.8900146484375
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_NVDA_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_NVDA_BREAKOUT_F",
+      "timestamp": "2026-12-10T06:07:57Z",
+      "symbol": "NVDA",
+      "taxonomy": "EXIT_TRIGGER_ESCALATION",
+      "severity": "WARNING",
+      "headline": "NVDA: Support Pivot Slipped \u2014 Breakout Failure Warning",
+      "body": "Two consecutive closes ($129.86, $132.82) below ideal entry pivot of $135.32. Setup momentum has stalled; consider reducing position size by 50% or moving stop to defense.",
+      "channels": [
+        "IN_APP",
+        "EMAIL",
+        "WEB_PUSH"
+      ],
+      "dedupe_key": "NVDA:BREAKOUT_FAILURE:2026-12-10",
+      "data_payload": {
+        "predicate": "BREAKOUT_FAILURE",
+        "action": "DE_RISK_50_PCT",
+        "trigger_level": 135.32,
+        "current_price": 132.82000732421875
+      },
+      "is_quiet_hours_eligible": true,
+      "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
+    },
+    {
+      "alert_id": "ALT_2026-12-10_NVDA_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "NVDA",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -62,19 +85,19 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "NVDA:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "NVDA:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 138.80999755859375
+        "current_price": 132.82000732421875
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_AMZN_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_AMZN_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "AMZN",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -85,19 +108,19 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "AMZN:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "AMZN:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 254.52000427246094
+        "current_price": 257.54998779296875
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_GOOGL_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_GOOGL_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "GOOGL",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -108,42 +131,42 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "GOOGL:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "GOOGL:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 285.3900146484375
+        "current_price": 282.5400085449219
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_JPM_BREAKOUT_F",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_JPM_BREAKOUT_F",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "JPM",
       "taxonomy": "EXIT_TRIGGER_ESCALATION",
       "severity": "WARNING",
       "headline": "JPM: Support Pivot Slipped \u2014 Breakout Failure Warning",
-      "body": "Two consecutive closes ($320.91, $317.85) below ideal entry pivot of $321.57. Setup momentum has stalled; consider reducing position size by 50% or moving stop to defense.",
+      "body": "Two consecutive closes ($311.53, $312.69) below ideal entry pivot of $321.57. Setup momentum has stalled; consider reducing position size by 50% or moving stop to defense.",
       "channels": [
         "IN_APP",
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "JPM:BREAKOUT_FAILURE:2026-12-07",
+      "dedupe_key": "JPM:BREAKOUT_FAILURE:2026-12-10",
       "data_payload": {
         "predicate": "BREAKOUT_FAILURE",
         "action": "DE_RISK_50_PCT",
         "trigger_level": 321.57,
-        "current_price": 317.8500061035156
+        "current_price": 312.69000244140625
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_JPM_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_JPM_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "JPM",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -154,19 +177,19 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "JPM:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "JPM:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 317.8500061035156
+        "current_price": 312.69000244140625
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_XOM_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_XOM_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "XOM",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -177,19 +200,42 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "XOM:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "XOM:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 162.3000030517578
+        "current_price": 163.30999755859375
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_SPY_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_SPY_BREAKOUT_F",
+      "timestamp": "2026-12-10T06:07:57Z",
+      "symbol": "SPY",
+      "taxonomy": "EXIT_TRIGGER_ESCALATION",
+      "severity": "WARNING",
+      "headline": "SPY: Support Pivot Slipped \u2014 Breakout Failure Warning",
+      "body": "Two consecutive closes ($724.36, $724.75) below ideal entry pivot of $737.57. Setup momentum has stalled; consider reducing position size by 50% or moving stop to defense.",
+      "channels": [
+        "IN_APP",
+        "EMAIL",
+        "WEB_PUSH"
+      ],
+      "dedupe_key": "SPY:BREAKOUT_FAILURE:2026-12-10",
+      "data_payload": {
+        "predicate": "BREAKOUT_FAILURE",
+        "action": "DE_RISK_50_PCT",
+        "trigger_level": 737.57,
+        "current_price": 724.75
+      },
+      "is_quiet_hours_eligible": true,
+      "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
+    },
+    {
+      "alert_id": "ALT_2026-12-10_SPY_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "SPY",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -200,19 +246,42 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "SPY:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "SPY:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 728.0800170898438
+        "current_price": 724.75
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_QQQ_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_QQQ_BREAKOUT_F",
+      "timestamp": "2026-12-10T06:07:57Z",
+      "symbol": "QQQ",
+      "taxonomy": "EXIT_TRIGGER_ESCALATION",
+      "severity": "WARNING",
+      "headline": "QQQ: Support Pivot Slipped \u2014 Breakout Failure Warning",
+      "body": "Two consecutive closes ($649.73, $653.69) below ideal entry pivot of $654.35. Setup momentum has stalled; consider reducing position size by 50% or moving stop to defense.",
+      "channels": [
+        "IN_APP",
+        "EMAIL",
+        "WEB_PUSH"
+      ],
+      "dedupe_key": "QQQ:BREAKOUT_FAILURE:2026-12-10",
+      "data_payload": {
+        "predicate": "BREAKOUT_FAILURE",
+        "action": "DE_RISK_50_PCT",
+        "trigger_level": 654.35,
+        "current_price": 653.6900024414062
+      },
+      "is_quiet_hours_eligible": true,
+      "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
+    },
+    {
+      "alert_id": "ALT_2026-12-10_QQQ_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "QQQ",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -223,19 +292,19 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "QQQ:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "QQQ:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 654.4099731445312
+        "current_price": 653.6900024414062
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_ABBV_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_ABBV_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "ABBV",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -246,19 +315,19 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "ABBV:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "ABBV:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 289.54998779296875
+        "current_price": 291.5400085449219
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_ABT_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_ABT_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "ABT",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -269,19 +338,19 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "ABT:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "ABT:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 103.80999755859375
+        "current_price": 105.08000183105469
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_ACN_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_ACN_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "ACN",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -292,42 +361,19 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "ACN:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "ACN:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 256.6300048828125
+        "current_price": 243.6999969482422
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_ADBE_BREAKOUT_F",
-      "timestamp": "2026-12-07T21:43:02Z",
-      "symbol": "ADBE",
-      "taxonomy": "EXIT_TRIGGER_ESCALATION",
-      "severity": "WARNING",
-      "headline": "ADBE: Support Pivot Slipped \u2014 Breakout Failure Warning",
-      "body": "Two consecutive closes ($217.81, $218.60) below ideal entry pivot of $222.49. Setup momentum has stalled; consider reducing position size by 50% or moving stop to defense.",
-      "channels": [
-        "IN_APP",
-        "EMAIL",
-        "WEB_PUSH"
-      ],
-      "dedupe_key": "ADBE:BREAKOUT_FAILURE:2026-12-07",
-      "data_payload": {
-        "predicate": "BREAKOUT_FAILURE",
-        "action": "DE_RISK_50_PCT",
-        "trigger_level": 222.49,
-        "current_price": 218.60000610351562
-      },
-      "is_quiet_hours_eligible": true,
-      "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
-    },
-    {
-      "alert_id": "ALT_2026-12-07_ADBE_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_ADBE_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "ADBE",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -338,42 +384,42 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "ADBE:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "ADBE:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 218.60000610351562
+        "current_price": 208.10000610351562
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_AMAT_BREAKOUT_F",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_AMAT_BREAKOUT_F",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "AMAT",
       "taxonomy": "EXIT_TRIGGER_ESCALATION",
       "severity": "WARNING",
       "headline": "AMAT: Support Pivot Slipped \u2014 Breakout Failure Warning",
-      "body": "Two consecutive closes ($344.08, $321.60) below ideal entry pivot of $347.36. Setup momentum has stalled; consider reducing position size by 50% or moving stop to defense.",
+      "body": "Two consecutive closes ($316.38, $325.98) below ideal entry pivot of $334.58. Setup momentum has stalled; consider reducing position size by 50% or moving stop to defense.",
       "channels": [
         "IN_APP",
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "AMAT:BREAKOUT_FAILURE:2026-12-07",
+      "dedupe_key": "AMAT:BREAKOUT_FAILURE:2026-12-10",
       "data_payload": {
         "predicate": "BREAKOUT_FAILURE",
         "action": "DE_RISK_50_PCT",
-        "trigger_level": 347.36,
-        "current_price": 321.6000061035156
+        "trigger_level": 334.58,
+        "current_price": 325.9800109863281
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_AMAT_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_AMAT_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "AMAT",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -384,19 +430,19 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "AMAT:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "AMAT:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 321.6000061035156
+        "current_price": 325.9800109863281
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_AMD_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_AMD_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "AMD",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -407,19 +453,19 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "AMD:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "AMD:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 451.1400146484375
+        "current_price": 437.8500061035156
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_AMGN_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_AMGN_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "AMGN",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -430,19 +476,19 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "AMGN:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "AMGN:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 485.3500061035156
+        "current_price": 481.9200134277344
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_AMT_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_AMT_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "AMT",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -453,19 +499,19 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "AMT:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "AMT:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 187.77999877929688
+        "current_price": 190.64999389648438
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_ANET_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_ANET_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "ANET",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -476,19 +522,19 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "ANET:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "ANET:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 196.0500030517578
+        "current_price": 195.0
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_AVGO_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_AVGO_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "AVGO",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -499,19 +545,42 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "AVGO:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "AVGO:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 317.17999267578125
+        "current_price": 316.3699951171875
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_AXP_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_AXP_BREAKOUT_F",
+      "timestamp": "2026-12-10T06:07:57Z",
+      "symbol": "AXP",
+      "taxonomy": "EXIT_TRIGGER_ESCALATION",
+      "severity": "WARNING",
+      "headline": "AXP: Support Pivot Slipped \u2014 Breakout Failure Warning",
+      "body": "Two consecutive closes ($309.88, $311.72) below ideal entry pivot of $314.04. Setup momentum has stalled; consider reducing position size by 50% or moving stop to defense.",
+      "channels": [
+        "IN_APP",
+        "EMAIL",
+        "WEB_PUSH"
+      ],
+      "dedupe_key": "AXP:BREAKOUT_FAILURE:2026-12-10",
+      "data_payload": {
+        "predicate": "BREAKOUT_FAILURE",
+        "action": "DE_RISK_50_PCT",
+        "trigger_level": 314.04,
+        "current_price": 311.7200012207031
+      },
+      "is_quiet_hours_eligible": true,
+      "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
+    },
+    {
+      "alert_id": "ALT_2026-12-10_AXP_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "AXP",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -522,42 +591,19 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "AXP:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "AXP:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 309.0400085449219
+        "current_price": 311.7200012207031
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_BA_BREAKOUT_F",
-      "timestamp": "2026-12-07T21:43:02Z",
-      "symbol": "BA",
-      "taxonomy": "EXIT_TRIGGER_ESCALATION",
-      "severity": "WARNING",
-      "headline": "BA: Support Pivot Slipped \u2014 Breakout Failure Warning",
-      "body": "Two consecutive closes ($173.57, $169.49) below ideal entry pivot of $173.99. Setup momentum has stalled; consider reducing position size by 50% or moving stop to defense.",
-      "channels": [
-        "IN_APP",
-        "EMAIL",
-        "WEB_PUSH"
-      ],
-      "dedupe_key": "BA:BREAKOUT_FAILURE:2026-12-07",
-      "data_payload": {
-        "predicate": "BREAKOUT_FAILURE",
-        "action": "DE_RISK_50_PCT",
-        "trigger_level": 173.99,
-        "current_price": 169.49000549316406
-      },
-      "is_quiet_hours_eligible": true,
-      "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
-    },
-    {
-      "alert_id": "ALT_2026-12-07_BA_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_BA_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "BA",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -568,19 +614,19 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "BA:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "BA:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 169.49000549316406
+        "current_price": 162.39999389648438
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_BAC_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_BAC_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "BAC",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -591,19 +637,42 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "BAC:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "BAC:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 46.79999923706055
+        "current_price": 46.439998626708984
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_BKNG_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_BKNG_BREAKOUT_F",
+      "timestamp": "2026-12-10T06:07:57Z",
+      "symbol": "BKNG",
+      "taxonomy": "EXIT_TRIGGER_ESCALATION",
+      "severity": "WARNING",
+      "headline": "BKNG: Support Pivot Slipped \u2014 Breakout Failure Warning",
+      "body": "Two consecutive closes ($151.32, $155.42) below ideal entry pivot of $158.25. Setup momentum has stalled; consider reducing position size by 50% or moving stop to defense.",
+      "channels": [
+        "IN_APP",
+        "EMAIL",
+        "WEB_PUSH"
+      ],
+      "dedupe_key": "BKNG:BREAKOUT_FAILURE:2026-12-10",
+      "data_payload": {
+        "predicate": "BREAKOUT_FAILURE",
+        "action": "DE_RISK_50_PCT",
+        "trigger_level": 158.25,
+        "current_price": 155.4199981689453
+      },
+      "is_quiet_hours_eligible": true,
+      "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
+    },
+    {
+      "alert_id": "ALT_2026-12-10_BKNG_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "BKNG",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -614,19 +683,19 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "BKNG:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "BKNG:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 150.5
+        "current_price": 155.4199981689453
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_BLK_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_BLK_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "BLK",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -637,19 +706,42 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "BLK:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "BLK:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 1144.699951171875
+        "current_price": 1139.510009765625
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_BMY_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_BMY_BREAKOUT_F",
+      "timestamp": "2026-12-10T06:07:57Z",
+      "symbol": "BMY",
+      "taxonomy": "EXIT_TRIGGER_ESCALATION",
+      "severity": "WARNING",
+      "headline": "BMY: Support Pivot Slipped \u2014 Breakout Failure Warning",
+      "body": "Two consecutive closes ($62.08, $62.35) below ideal entry pivot of $62.49. Setup momentum has stalled; consider reducing position size by 50% or moving stop to defense.",
+      "channels": [
+        "IN_APP",
+        "EMAIL",
+        "WEB_PUSH"
+      ],
+      "dedupe_key": "BMY:BREAKOUT_FAILURE:2026-12-10",
+      "data_payload": {
+        "predicate": "BREAKOUT_FAILURE",
+        "action": "DE_RISK_50_PCT",
+        "trigger_level": 62.49,
+        "current_price": 62.349998474121094
+      },
+      "is_quiet_hours_eligible": true,
+      "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
+    },
+    {
+      "alert_id": "ALT_2026-12-10_BMY_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "BMY",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -660,19 +752,19 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "BMY:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "BMY:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 64.87999725341797
+        "current_price": 62.349998474121094
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_BNY_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_BNY_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "BNY",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -683,19 +775,19 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "BNY:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "BNY:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 146.13999938964844
+        "current_price": 142.42999267578125
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_BRK-B_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_BRK-B_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "BRK-B",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -706,19 +798,42 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "BRK-B:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "BRK-B:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 581.9500122070312
+        "current_price": 571.489990234375
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_C_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_C_BREAKOUT_F",
+      "timestamp": "2026-12-10T06:07:57Z",
+      "symbol": "C",
+      "taxonomy": "EXIT_TRIGGER_ESCALATION",
+      "severity": "WARNING",
+      "headline": "C: Support Pivot Slipped \u2014 Breakout Failure Warning",
+      "body": "Two consecutive closes ($113.36, $112.55) below ideal entry pivot of $114.29. Setup momentum has stalled; consider reducing position size by 50% or moving stop to defense.",
+      "channels": [
+        "IN_APP",
+        "EMAIL",
+        "WEB_PUSH"
+      ],
+      "dedupe_key": "C:BREAKOUT_FAILURE:2026-12-10",
+      "data_payload": {
+        "predicate": "BREAKOUT_FAILURE",
+        "action": "DE_RISK_50_PCT",
+        "trigger_level": 114.29,
+        "current_price": 112.55000305175781
+      },
+      "is_quiet_hours_eligible": true,
+      "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
+    },
+    {
+      "alert_id": "ALT_2026-12-10_C_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "C",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -729,19 +844,19 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "C:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "C:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 116.58999633789062
+        "current_price": 112.55000305175781
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_CAT_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_CAT_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "CAT",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -752,19 +867,19 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "CAT:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "CAT:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 586.4400024414062
+        "current_price": 574.8699951171875
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_CMCSA_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_CMCSA_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "CMCSA",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -775,42 +890,19 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "CMCSA:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "CMCSA:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 24.450000762939453
+        "current_price": 27.170000076293945
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_COF_BREAKOUT_F",
-      "timestamp": "2026-12-07T21:43:02Z",
-      "symbol": "COF",
-      "taxonomy": "EXIT_TRIGGER_ESCALATION",
-      "severity": "WARNING",
-      "headline": "COF: Support Pivot Slipped \u2014 Breakout Failure Warning",
-      "body": "Two consecutive closes ($179.46, $177.09) below ideal entry pivot of $182.69. Setup momentum has stalled; consider reducing position size by 50% or moving stop to defense.",
-      "channels": [
-        "IN_APP",
-        "EMAIL",
-        "WEB_PUSH"
-      ],
-      "dedupe_key": "COF:BREAKOUT_FAILURE:2026-12-07",
-      "data_payload": {
-        "predicate": "BREAKOUT_FAILURE",
-        "action": "DE_RISK_50_PCT",
-        "trigger_level": 182.69,
-        "current_price": 177.08999633789062
-      },
-      "is_quiet_hours_eligible": true,
-      "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
-    },
-    {
-      "alert_id": "ALT_2026-12-07_COF_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_COF_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "COF",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -821,19 +913,19 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "COF:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "COF:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 177.08999633789062
+        "current_price": 173.66000366210938
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_COP_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_COP_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "COP",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -844,19 +936,42 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "COP:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "COP:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 137.3300018310547
+        "current_price": 136.1199951171875
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_COST_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_COST_BREAKOUT_F",
+      "timestamp": "2026-12-10T06:07:57Z",
+      "symbol": "COST",
+      "taxonomy": "EXIT_TRIGGER_ESCALATION",
+      "severity": "WARNING",
+      "headline": "COST: Support Pivot Slipped \u2014 Breakout Failure Warning",
+      "body": "Two consecutive closes ($1085.86, $1081.25) below ideal entry pivot of $1090.42. Setup momentum has stalled; consider reducing position size by 50% or moving stop to defense.",
+      "channels": [
+        "IN_APP",
+        "EMAIL",
+        "WEB_PUSH"
+      ],
+      "dedupe_key": "COST:BREAKOUT_FAILURE:2026-12-10",
+      "data_payload": {
+        "predicate": "BREAKOUT_FAILURE",
+        "action": "DE_RISK_50_PCT",
+        "trigger_level": 1090.42,
+        "current_price": 1081.25
+      },
+      "is_quiet_hours_eligible": true,
+      "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
+    },
+    {
+      "alert_id": "ALT_2026-12-10_COST_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "COST",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -867,42 +982,19 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "COST:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "COST:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 1105.0400390625
+        "current_price": 1081.25
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_CRM_BREAKOUT_F",
-      "timestamp": "2026-12-07T21:43:02Z",
-      "symbol": "CRM",
-      "taxonomy": "EXIT_TRIGGER_ESCALATION",
-      "severity": "WARNING",
-      "headline": "CRM: Support Pivot Slipped \u2014 Breakout Failure Warning",
-      "body": "Two consecutive closes ($182.88, $180.23) below ideal entry pivot of $184.31. Setup momentum has stalled; consider reducing position size by 50% or moving stop to defense.",
-      "channels": [
-        "IN_APP",
-        "EMAIL",
-        "WEB_PUSH"
-      ],
-      "dedupe_key": "CRM:BREAKOUT_FAILURE:2026-12-07",
-      "data_payload": {
-        "predicate": "BREAKOUT_FAILURE",
-        "action": "DE_RISK_50_PCT",
-        "trigger_level": 184.31,
-        "current_price": 180.22999572753906
-      },
-      "is_quiet_hours_eligible": true,
-      "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
-    },
-    {
-      "alert_id": "ALT_2026-12-07_CRM_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_CRM_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "CRM",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -913,19 +1005,19 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "CRM:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "CRM:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 180.22999572753906
+        "current_price": 174.77000427246094
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_CSCO_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_CSCO_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "CSCO",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -936,42 +1028,19 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "CSCO:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "CSCO:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 109.45999908447266
+        "current_price": 120.56999969482422
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_CVS_BREAKOUT_F",
-      "timestamp": "2026-12-07T21:43:02Z",
-      "symbol": "CVS",
-      "taxonomy": "EXIT_TRIGGER_ESCALATION",
-      "severity": "WARNING",
-      "headline": "CVS: Support Pivot Slipped \u2014 Breakout Failure Warning",
-      "body": "Two consecutive closes ($85.31, $86.05) below ideal entry pivot of $86.39. Setup momentum has stalled; consider reducing position size by 50% or moving stop to defense.",
-      "channels": [
-        "IN_APP",
-        "EMAIL",
-        "WEB_PUSH"
-      ],
-      "dedupe_key": "CVS:BREAKOUT_FAILURE:2026-12-07",
-      "data_payload": {
-        "predicate": "BREAKOUT_FAILURE",
-        "action": "DE_RISK_50_PCT",
-        "trigger_level": 86.39,
-        "current_price": 86.05000305175781
-      },
-      "is_quiet_hours_eligible": true,
-      "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
-    },
-    {
-      "alert_id": "ALT_2026-12-07_CVS_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_CVS_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "CVS",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -982,19 +1051,19 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "CVS:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "CVS:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 86.05000305175781
+        "current_price": 83.76000213623047
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_CVX_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_CVX_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "CVX",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -1005,42 +1074,42 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "CVX:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "CVX:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 212.30999755859375
+        "current_price": 212.3699951171875
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_DE_BREAKOUT_F",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_DE_BREAKOUT_F",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "DE",
       "taxonomy": "EXIT_TRIGGER_ESCALATION",
       "severity": "WARNING",
       "headline": "DE: Support Pivot Slipped \u2014 Breakout Failure Warning",
-      "body": "Two consecutive closes ($665.79, $670.16) below ideal entry pivot of $672.48. Setup momentum has stalled; consider reducing position size by 50% or moving stop to defense.",
+      "body": "Two consecutive closes ($652.69, $663.88) below ideal entry pivot of $672.26. Setup momentum has stalled; consider reducing position size by 50% or moving stop to defense.",
       "channels": [
         "IN_APP",
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "DE:BREAKOUT_FAILURE:2026-12-07",
+      "dedupe_key": "DE:BREAKOUT_FAILURE:2026-12-10",
       "data_payload": {
         "predicate": "BREAKOUT_FAILURE",
         "action": "DE_RISK_50_PCT",
-        "trigger_level": 672.48,
-        "current_price": 670.1599731445312
+        "trigger_level": 672.26,
+        "current_price": 663.8800048828125
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_DE_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_DE_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "DE",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -1051,19 +1120,19 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "DE:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "DE:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 670.1599731445312
+        "current_price": 663.8800048828125
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_DELL_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_DELL_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "DELL",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -1074,19 +1143,19 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "DELL:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "DELL:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 355.1700134277344
+        "current_price": 354.010009765625
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_DHR_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_DHR_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "DHR",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -1097,19 +1166,19 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "DHR:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "DHR:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 232.60000610351562
+        "current_price": 230.64999389648438
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_DIS_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_DIS_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "DIS",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -1120,19 +1189,19 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "DIS:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "DIS:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 130.02999877929688
+        "current_price": 133.1699981689453
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_DUK_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_DUK_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "DUK",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -1143,19 +1212,19 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "DUK:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "DUK:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 132.1699981689453
+        "current_price": 129.77999877929688
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_EMR_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_EMR_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "EMR",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -1166,19 +1235,19 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "EMR:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "EMR:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 166.97999572753906
+        "current_price": 161.4600067138672
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_FDX_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_FDX_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "FDX",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -1189,19 +1258,19 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "FDX:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "FDX:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 324.2799987792969
+        "current_price": 307.1600036621094
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_GD_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_GD_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "GD",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -1212,19 +1281,19 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "GD:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "GD:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 377.1099853515625
+        "current_price": 379.4200134277344
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_GE_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_GE_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "GE",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -1235,19 +1304,19 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "GE:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "GE:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 336.82000732421875
+        "current_price": 346.1199951171875
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_GEV_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_GEV_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "GEV",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -1258,19 +1327,19 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "GEV:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "GEV:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 785.1699829101562
+        "current_price": 741.489990234375
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_GILD_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_GILD_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "GILD",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -1281,19 +1350,19 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "GILD:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "GILD:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 174.9199981689453
+        "current_price": 171.57000732421875
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_GM_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_GM_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "GM",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -1304,19 +1373,19 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "GM:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "GM:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 84.38999938964844
+        "current_price": 83.08000183105469
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_GOOG_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_GOOG_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "GOOG",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -1327,19 +1396,42 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "GOOG:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "GOOG:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 281.75
+        "current_price": 278.5899963378906
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_GS_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_GS_BREAKOUT_F",
+      "timestamp": "2026-12-10T06:07:57Z",
+      "symbol": "GS",
+      "taxonomy": "EXIT_TRIGGER_ESCALATION",
+      "severity": "WARNING",
+      "headline": "GS: Support Pivot Slipped \u2014 Breakout Failure Warning",
+      "body": "Two consecutive closes ($806.23, $816.21) below ideal entry pivot of $830.18. Setup momentum has stalled; consider reducing position size by 50% or moving stop to defense.",
+      "channels": [
+        "IN_APP",
+        "EMAIL",
+        "WEB_PUSH"
+      ],
+      "dedupe_key": "GS:BREAKOUT_FAILURE:2026-12-10",
+      "data_payload": {
+        "predicate": "BREAKOUT_FAILURE",
+        "action": "DE_RISK_50_PCT",
+        "trigger_level": 830.18,
+        "current_price": 816.2100219726562
+      },
+      "is_quiet_hours_eligible": true,
+      "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
+    },
+    {
+      "alert_id": "ALT_2026-12-10_GS_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "GS",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -1350,19 +1442,19 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "GS:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "GS:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 819.5
+        "current_price": 816.2100219726562
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_HD_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_HD_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "HD",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -1373,19 +1465,19 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "HD:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "HD:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 356.7900085449219
+        "current_price": 350.6199951171875
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_IBM_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_IBM_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "IBM",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -1396,19 +1488,40 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "IBM:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "IBM:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 270.6099853515625
+        "current_price": 283.5899963378906
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_INTC_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_IBM_TARGET_1_H",
+      "timestamp": "2026-12-10T06:07:57Z",
+      "symbol": "IBM",
+      "taxonomy": "TECHNICAL_BREAKOUT",
+      "severity": "NOTICE",
+      "headline": "IBM: Target 1 Achieved ($290.34 >= $284.44) \u2014 Stop Ratchet to Breakeven",
+      "body": "Price has attained Target 1 ($284.44). Systematic rules mandate taking 40% off and ratcheting stop loss up to Breakeven ($258.08) to eliminate left-tail capital risk.",
+      "channels": [
+        "IN_APP"
+      ],
+      "dedupe_key": "IBM:TARGET_1_HIT_RATCHET:2026-12-10",
+      "data_payload": {
+        "predicate": "TARGET_1_HIT_RATCHET",
+        "action": "TIGHTEN_STOP_TO_BREAKEVEN",
+        "trigger_level": 284.44,
+        "current_price": 283.5899963378906
+      },
+      "is_quiet_hours_eligible": true,
+      "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
+    },
+    {
+      "alert_id": "ALT_2026-12-10_INTC_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "INTC",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -1419,19 +1532,19 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "INTC:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "INTC:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 58.5099983215332
+        "current_price": 57.54999923706055
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_INTU_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_INTU_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "INTU",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -1442,42 +1555,19 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "INTU:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "INTU:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 276.6499938964844
+        "current_price": 284.44000244140625
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_ISRG_BREAKOUT_F",
-      "timestamp": "2026-12-07T21:43:02Z",
-      "symbol": "ISRG",
-      "taxonomy": "EXIT_TRIGGER_ESCALATION",
-      "severity": "WARNING",
-      "headline": "ISRG: Support Pivot Slipped \u2014 Breakout Failure Warning",
-      "body": "Two consecutive closes ($419.00, $421.63) below ideal entry pivot of $424.72. Setup momentum has stalled; consider reducing position size by 50% or moving stop to defense.",
-      "channels": [
-        "IN_APP",
-        "EMAIL",
-        "WEB_PUSH"
-      ],
-      "dedupe_key": "ISRG:BREAKOUT_FAILURE:2026-12-07",
-      "data_payload": {
-        "predicate": "BREAKOUT_FAILURE",
-        "action": "DE_RISK_50_PCT",
-        "trigger_level": 424.72,
-        "current_price": 421.6300048828125
-      },
-      "is_quiet_hours_eligible": true,
-      "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
-    },
-    {
-      "alert_id": "ALT_2026-12-07_ISRG_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_ISRG_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "ISRG",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -1488,42 +1578,42 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "ISRG:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "ISRG:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 421.6300048828125
+        "current_price": 412.6300048828125
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_JNJ_BREAKOUT_F",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_JNJ_BREAKOUT_F",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "JNJ",
       "taxonomy": "EXIT_TRIGGER_ESCALATION",
       "severity": "WARNING",
       "headline": "JNJ: Support Pivot Slipped \u2014 Breakout Failure Warning",
-      "body": "Two consecutive closes ($264.38, $268.29) below ideal entry pivot of $268.84. Setup momentum has stalled; consider reducing position size by 50% or moving stop to defense.",
+      "body": "Two consecutive closes ($267.84, $266.58) below ideal entry pivot of $268.84. Setup momentum has stalled; consider reducing position size by 50% or moving stop to defense.",
       "channels": [
         "IN_APP",
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "JNJ:BREAKOUT_FAILURE:2026-12-07",
+      "dedupe_key": "JNJ:BREAKOUT_FAILURE:2026-12-10",
       "data_payload": {
         "predicate": "BREAKOUT_FAILURE",
         "action": "DE_RISK_50_PCT",
         "trigger_level": 268.84,
-        "current_price": 268.2900085449219
+        "current_price": 266.5799865722656
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_JNJ_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_JNJ_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "JNJ",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -1534,19 +1624,19 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "JNJ:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "JNJ:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 268.2900085449219
+        "current_price": 266.5799865722656
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_KO_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_KO_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "KO",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -1557,19 +1647,42 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "KO:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "KO:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 95.72000122070312
+        "current_price": 96.08000183105469
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_LIN_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_LIN_BREAKOUT_F",
+      "timestamp": "2026-12-10T06:07:57Z",
+      "symbol": "LIN",
+      "taxonomy": "EXIT_TRIGGER_ESCALATION",
+      "severity": "WARNING",
+      "headline": "LIN: Support Pivot Slipped \u2014 Breakout Failure Warning",
+      "body": "Two consecutive closes ($517.40, $519.96) below ideal entry pivot of $519.98. Setup momentum has stalled; consider reducing position size by 50% or moving stop to defense.",
+      "channels": [
+        "IN_APP",
+        "EMAIL",
+        "WEB_PUSH"
+      ],
+      "dedupe_key": "LIN:BREAKOUT_FAILURE:2026-12-10",
+      "data_payload": {
+        "predicate": "BREAKOUT_FAILURE",
+        "action": "DE_RISK_50_PCT",
+        "trigger_level": 519.98,
+        "current_price": 519.9600219726562
+      },
+      "is_quiet_hours_eligible": true,
+      "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
+    },
+    {
+      "alert_id": "ALT_2026-12-10_LIN_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "LIN",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -1580,19 +1693,19 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "LIN:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "LIN:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 528.9199829101562
+        "current_price": 519.9600219726562
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_LLY_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_LLY_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "LLY",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -1603,19 +1716,19 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "LLY:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "LLY:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 1424.0699462890625
+        "current_price": 1407.68994140625
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_LMT_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_LMT_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "LMT",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -1626,19 +1739,19 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "LMT:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "LMT:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 627.1099853515625
+        "current_price": 621.8099975585938
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_LOW_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_LOW_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "LOW",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -1649,19 +1762,42 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "LOW:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "LOW:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 239.52999877929688
+        "current_price": 235.14999389648438
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_LRCX_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_LRCX_BREAKOUT_F",
+      "timestamp": "2026-12-10T06:07:57Z",
+      "symbol": "LRCX",
+      "taxonomy": "EXIT_TRIGGER_ESCALATION",
+      "severity": "WARNING",
+      "headline": "LRCX: Support Pivot Slipped \u2014 Breakout Failure Warning",
+      "body": "Two consecutive closes ($188.97, $191.72) below ideal entry pivot of $194.40. Setup momentum has stalled; consider reducing position size by 50% or moving stop to defense.",
+      "channels": [
+        "IN_APP",
+        "EMAIL",
+        "WEB_PUSH"
+      ],
+      "dedupe_key": "LRCX:BREAKOUT_FAILURE:2026-12-10",
+      "data_payload": {
+        "predicate": "BREAKOUT_FAILURE",
+        "action": "DE_RISK_50_PCT",
+        "trigger_level": 194.4,
+        "current_price": 191.72000122070312
+      },
+      "is_quiet_hours_eligible": true,
+      "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
+    },
+    {
+      "alert_id": "ALT_2026-12-10_LRCX_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "LRCX",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -1672,19 +1808,19 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "LRCX:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "LRCX:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 196.5
+        "current_price": 191.72000122070312
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_MA_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_MA_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "MA",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -1695,40 +1831,19 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "MA:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "MA:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 668.0599975585938
+        "current_price": 676.7000122070312
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_MA_TARGET_1_H",
-      "timestamp": "2026-12-07T21:43:02Z",
-      "symbol": "MA",
-      "taxonomy": "TECHNICAL_BREAKOUT",
-      "severity": "NOTICE",
-      "headline": "MA: Target 1 Achieved ($676.49 >= $674.02) \u2014 Stop Ratchet to Breakeven",
-      "body": "Price has attained Target 1 ($674.02). Systematic rules mandate taking 40% off and ratcheting stop loss up to Breakeven ($642.14) to eliminate left-tail capital risk.",
-      "channels": [
-        "IN_APP"
-      ],
-      "dedupe_key": "MA:TARGET_1_HIT_RATCHET:2026-12-07",
-      "data_payload": {
-        "predicate": "TARGET_1_HIT_RATCHET",
-        "action": "TIGHTEN_STOP_TO_BREAKEVEN",
-        "trigger_level": 674.02,
-        "current_price": 668.0599975585938
-      },
-      "is_quiet_hours_eligible": true,
-      "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
-    },
-    {
-      "alert_id": "ALT_2026-12-07_MCD_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_MCD_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "MCD",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -1739,19 +1854,19 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "MCD:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "MCD:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 284.6400146484375
+        "current_price": 282.29998779296875
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_MDLZ_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_MDLZ_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "MDLZ",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -1762,19 +1877,19 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "MDLZ:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "MDLZ:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 66.52999877929688
+        "current_price": 66.5
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_MDT_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_MDT_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "MDT",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -1785,19 +1900,19 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "MDT:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "MDT:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 94.05999755859375
+        "current_price": 93.0
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_META_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_META_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "META",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -1808,19 +1923,19 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "META:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "META:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 625.7000122070312
+        "current_price": 651.1699829101562
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_MMM_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_MMM_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "MMM",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -1831,40 +1946,19 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "MMM:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "MMM:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 192.0399932861328
+        "current_price": 192.72999572753906
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_MMM_TARGET_1_H",
-      "timestamp": "2026-12-07T21:43:02Z",
-      "symbol": "MMM",
-      "taxonomy": "TECHNICAL_BREAKOUT",
-      "severity": "NOTICE",
-      "headline": "MMM: Target 1 Achieved ($194.50 >= $192.45) \u2014 Stop Ratchet to Breakeven",
-      "body": "Price has attained Target 1 ($192.45). Systematic rules mandate taking 40% off and ratcheting stop loss up to Breakeven ($184.90) to eliminate left-tail capital risk.",
-      "channels": [
-        "IN_APP"
-      ],
-      "dedupe_key": "MMM:TARGET_1_HIT_RATCHET:2026-12-07",
-      "data_payload": {
-        "predicate": "TARGET_1_HIT_RATCHET",
-        "action": "TIGHTEN_STOP_TO_BREAKEVEN",
-        "trigger_level": 192.45,
-        "current_price": 192.0399932861328
-      },
-      "is_quiet_hours_eligible": true,
-      "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
-    },
-    {
-      "alert_id": "ALT_2026-12-07_MO_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_MO_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "MO",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -1875,42 +1969,42 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "MO:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "MO:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 79.27999877929688
+        "current_price": 78.55999755859375
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_MRK_BREAKOUT_F",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_MRK_BREAKOUT_F",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "MRK",
       "taxonomy": "EXIT_TRIGGER_ESCALATION",
       "severity": "WARNING",
       "headline": "MRK: Support Pivot Slipped \u2014 Breakout Failure Warning",
-      "body": "Two consecutive closes ($142.75, $144.56) below ideal entry pivot of $144.66. Setup momentum has stalled; consider reducing position size by 50% or moving stop to defense.",
+      "body": "Two consecutive closes ($143.85, $141.91) below ideal entry pivot of $143.95. Setup momentum has stalled; consider reducing position size by 50% or moving stop to defense.",
       "channels": [
         "IN_APP",
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "MRK:BREAKOUT_FAILURE:2026-12-07",
+      "dedupe_key": "MRK:BREAKOUT_FAILURE:2026-12-10",
       "data_payload": {
         "predicate": "BREAKOUT_FAILURE",
         "action": "DE_RISK_50_PCT",
-        "trigger_level": 144.66,
-        "current_price": 144.55999755859375
+        "trigger_level": 143.95,
+        "current_price": 141.91000366210938
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_MRK_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_MRK_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "MRK",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -1921,19 +2015,42 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "MRK:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "MRK:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 144.55999755859375
+        "current_price": 141.91000366210938
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_MS_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_MS_BREAKOUT_F",
+      "timestamp": "2026-12-10T06:07:57Z",
+      "symbol": "MS",
+      "taxonomy": "EXIT_TRIGGER_ESCALATION",
+      "severity": "WARNING",
+      "headline": "MS: Support Pivot Slipped \u2014 Breakout Failure Warning",
+      "body": "Two consecutive closes ($168.50, $168.44) below ideal entry pivot of $172.00. Setup momentum has stalled; consider reducing position size by 50% or moving stop to defense.",
+      "channels": [
+        "IN_APP",
+        "EMAIL",
+        "WEB_PUSH"
+      ],
+      "dedupe_key": "MS:BREAKOUT_FAILURE:2026-12-10",
+      "data_payload": {
+        "predicate": "BREAKOUT_FAILURE",
+        "action": "DE_RISK_50_PCT",
+        "trigger_level": 172.0,
+        "current_price": 168.44000244140625
+      },
+      "is_quiet_hours_eligible": true,
+      "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
+    },
+    {
+      "alert_id": "ALT_2026-12-10_MS_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "MS",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -1944,19 +2061,19 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "MS:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "MS:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 169.89999389648438
+        "current_price": 168.44000244140625
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_MU_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_MU_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "MU",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -1967,19 +2084,19 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "MU:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "MU:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 727.0800170898438
+        "current_price": 739.0800170898438
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_NEE_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_NEE_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "NEE",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -1990,19 +2107,42 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "NEE:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "NEE:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 87.44000244140625
+        "current_price": 84.91000366210938
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_NFLX_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_NFLX_BREAKOUT_F",
+      "timestamp": "2026-12-10T06:07:57Z",
+      "symbol": "NFLX",
+      "taxonomy": "EXIT_TRIGGER_ESCALATION",
+      "severity": "WARNING",
+      "headline": "NFLX: Support Pivot Slipped \u2014 Breakout Failure Warning",
+      "body": "Two consecutive closes ($59.46, $59.94) below ideal entry pivot of $60.01. Setup momentum has stalled; consider reducing position size by 50% or moving stop to defense.",
+      "channels": [
+        "IN_APP",
+        "EMAIL",
+        "WEB_PUSH"
+      ],
+      "dedupe_key": "NFLX:BREAKOUT_FAILURE:2026-12-10",
+      "data_payload": {
+        "predicate": "BREAKOUT_FAILURE",
+        "action": "DE_RISK_50_PCT",
+        "trigger_level": 60.01,
+        "current_price": 59.939998626708984
+      },
+      "is_quiet_hours_eligible": true,
+      "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
+    },
+    {
+      "alert_id": "ALT_2026-12-10_NFLX_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "NFLX",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -2013,19 +2153,19 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "NFLX:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "NFLX:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 57.97999954223633
+        "current_price": 59.939998626708984
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_NOW_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_NOW_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "NOW",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -2036,19 +2176,19 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "NOW:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "NOW:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 84.45999908447266
+        "current_price": 83.9800033569336
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_ORCL_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_ORCL_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "ORCL",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -2059,19 +2199,19 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "ORCL:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "ORCL:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 97.5199966430664
+        "current_price": 99.3499984741211
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_PANW_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_PANW_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "PANW",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -2082,19 +2222,42 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "PANW:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "PANW:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 466.6099853515625
+        "current_price": 455.8699951171875
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_PEP_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_PEP_BREAKOUT_F",
+      "timestamp": "2026-12-10T06:07:57Z",
+      "symbol": "PEP",
+      "taxonomy": "EXIT_TRIGGER_ESCALATION",
+      "severity": "WARNING",
+      "headline": "PEP: Support Pivot Slipped \u2014 Breakout Failure Warning",
+      "body": "Two consecutive closes ($137.10, $136.46) below ideal entry pivot of $138.52. Setup momentum has stalled; consider reducing position size by 50% or moving stop to defense.",
+      "channels": [
+        "IN_APP",
+        "EMAIL",
+        "WEB_PUSH"
+      ],
+      "dedupe_key": "PEP:BREAKOUT_FAILURE:2026-12-10",
+      "data_payload": {
+        "predicate": "BREAKOUT_FAILURE",
+        "action": "DE_RISK_50_PCT",
+        "trigger_level": 138.52,
+        "current_price": 136.4600067138672
+      },
+      "is_quiet_hours_eligible": true,
+      "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
+    },
+    {
+      "alert_id": "ALT_2026-12-10_PEP_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "PEP",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -2105,19 +2268,19 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "PEP:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "PEP:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 138.1699981689453
+        "current_price": 136.4600067138672
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_PFE_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_PFE_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "PFE",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -2128,19 +2291,19 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "PFE:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "PFE:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 28.860000610351562
+        "current_price": 28.3700008392334
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_PG_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_PG_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "PG",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -2151,19 +2314,42 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "PG:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "PG:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 175.8800048828125
+        "current_price": 176.52999877929688
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_PLTR_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_PLTR_BREAKOUT_F",
+      "timestamp": "2026-12-10T06:07:57Z",
+      "symbol": "PLTR",
+      "taxonomy": "EXIT_TRIGGER_ESCALATION",
+      "severity": "WARNING",
+      "headline": "PLTR: Support Pivot Slipped \u2014 Breakout Failure Warning",
+      "body": "Two consecutive closes ($184.42, $188.41) below ideal entry pivot of $189.98. Setup momentum has stalled; consider reducing position size by 50% or moving stop to defense.",
+      "channels": [
+        "IN_APP",
+        "EMAIL",
+        "WEB_PUSH"
+      ],
+      "dedupe_key": "PLTR:BREAKOUT_FAILURE:2026-12-10",
+      "data_payload": {
+        "predicate": "BREAKOUT_FAILURE",
+        "action": "DE_RISK_50_PCT",
+        "trigger_level": 189.98,
+        "current_price": 188.41000366210938
+      },
+      "is_quiet_hours_eligible": true,
+      "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
+    },
+    {
+      "alert_id": "ALT_2026-12-10_PLTR_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "PLTR",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -2174,19 +2360,42 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "PLTR:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "PLTR:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 177.9199981689453
+        "current_price": 188.41000366210938
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_PM_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_PM_BREAKOUT_F",
+      "timestamp": "2026-12-10T06:07:57Z",
+      "symbol": "PM",
+      "taxonomy": "EXIT_TRIGGER_ESCALATION",
+      "severity": "WARNING",
+      "headline": "PM: Support Pivot Slipped \u2014 Breakout Failure Warning",
+      "body": "Two consecutive closes ($188.61, $187.47) below ideal entry pivot of $189.42. Setup momentum has stalled; consider reducing position size by 50% or moving stop to defense.",
+      "channels": [
+        "IN_APP",
+        "EMAIL",
+        "WEB_PUSH"
+      ],
+      "dedupe_key": "PM:BREAKOUT_FAILURE:2026-12-10",
+      "data_payload": {
+        "predicate": "BREAKOUT_FAILURE",
+        "action": "DE_RISK_50_PCT",
+        "trigger_level": 189.42,
+        "current_price": 187.47000122070312
+      },
+      "is_quiet_hours_eligible": true,
+      "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
+    },
+    {
+      "alert_id": "ALT_2026-12-10_PM_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "PM",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -2197,19 +2406,19 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "PM:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "PM:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 190.6199951171875
+        "current_price": 187.47000122070312
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_QCOM_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_QCOM_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "QCOM",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -2220,19 +2429,19 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "QCOM:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "QCOM:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 161.97000122070312
+        "current_price": 160.97000122070312
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_RTX_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_RTX_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "RTX",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -2243,19 +2452,19 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "RTX:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "RTX:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 206.25999450683594
+        "current_price": 205.6199951171875
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_SBUX_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_SBUX_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "SBUX",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -2266,42 +2475,19 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "SBUX:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "SBUX:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 109.37000274658203
+        "current_price": 108.08000183105469
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_SCHW_BREAKOUT_F",
-      "timestamp": "2026-12-07T21:43:02Z",
-      "symbol": "SCHW",
-      "taxonomy": "EXIT_TRIGGER_ESCALATION",
-      "severity": "WARNING",
-      "headline": "SCHW: Support Pivot Slipped \u2014 Breakout Failure Warning",
-      "body": "Two consecutive closes ($90.53, $89.89) below ideal entry pivot of $91.46. Setup momentum has stalled; consider reducing position size by 50% or moving stop to defense.",
-      "channels": [
-        "IN_APP",
-        "EMAIL",
-        "WEB_PUSH"
-      ],
-      "dedupe_key": "SCHW:BREAKOUT_FAILURE:2026-12-07",
-      "data_payload": {
-        "predicate": "BREAKOUT_FAILURE",
-        "action": "DE_RISK_50_PCT",
-        "trigger_level": 91.46,
-        "current_price": 89.88999938964844
-      },
-      "is_quiet_hours_eligible": true,
-      "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
-    },
-    {
-      "alert_id": "ALT_2026-12-07_SCHW_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_SCHW_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "SCHW",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -2312,19 +2498,19 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "SCHW:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "SCHW:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 89.88999938964844
+        "current_price": 93.41000366210938
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_SNDK_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_SNDK_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "SNDK",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -2335,19 +2521,19 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "SNDK:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "SNDK:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 102.45999908447266
+        "current_price": 93.41999816894531
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_SO_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_SO_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "SO",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -2358,19 +2544,19 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "SO:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "SO:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 95.81999969482422
+        "current_price": 94.54000091552734
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_T_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_T_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "T",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -2381,19 +2567,19 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "T:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "T:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 22.899999618530273
+        "current_price": 22.329999923706055
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_TMO_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_TMO_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "TMO",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -2404,19 +2590,19 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "TMO:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "TMO:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 705.9199829101562
+        "current_price": 696.4000244140625
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_TMUS_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_TMUS_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "TMUS",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -2427,19 +2613,19 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "TMUS:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "TMUS:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 168.1699981689453
+        "current_price": 163.14999389648438
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_TSLA_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_TSLA_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "TSLA",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -2450,19 +2636,19 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "TSLA:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "TSLA:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 410.6499938964844
+        "current_price": 349.0199890136719
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_TXN_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_TXN_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "TXN",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -2473,19 +2659,19 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "TXN:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "TXN:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 282.19000244140625
+        "current_price": 284.5199890136719
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_UBER_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_UBER_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "UBER",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -2496,19 +2682,19 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "UBER:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "UBER:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 64.55999755859375
+        "current_price": 61.56999969482422
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_UNH_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_UNH_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "UNH",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -2519,19 +2705,42 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "UNH:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "UNH:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 362.1600036621094
+        "current_price": 359.67999267578125
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_UNP_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_UNP_BREAKOUT_F",
+      "timestamp": "2026-12-10T06:07:57Z",
+      "symbol": "UNP",
+      "taxonomy": "EXIT_TRIGGER_ESCALATION",
+      "severity": "WARNING",
+      "headline": "UNP: Support Pivot Slipped \u2014 Breakout Failure Warning",
+      "body": "Two consecutive closes ($294.00, $293.05) below ideal entry pivot of $299.87. Setup momentum has stalled; consider reducing position size by 50% or moving stop to defense.",
+      "channels": [
+        "IN_APP",
+        "EMAIL",
+        "WEB_PUSH"
+      ],
+      "dedupe_key": "UNP:BREAKOUT_FAILURE:2026-12-10",
+      "data_payload": {
+        "predicate": "BREAKOUT_FAILURE",
+        "action": "DE_RISK_50_PCT",
+        "trigger_level": 299.87,
+        "current_price": 293.04998779296875
+      },
+      "is_quiet_hours_eligible": true,
+      "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
+    },
+    {
+      "alert_id": "ALT_2026-12-10_UNP_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "UNP",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -2542,19 +2751,19 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "UNP:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "UNP:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 302.239990234375
+        "current_price": 293.04998779296875
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_UPS_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_UPS_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "UPS",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -2565,42 +2774,19 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "UPS:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "UPS:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 119.0999984741211
+        "current_price": 113.80000305175781
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_USB_BREAKOUT_F",
-      "timestamp": "2026-12-07T21:43:02Z",
-      "symbol": "USB",
-      "taxonomy": "EXIT_TRIGGER_ESCALATION",
-      "severity": "WARNING",
-      "headline": "USB: Support Pivot Slipped \u2014 Breakout Failure Warning",
-      "body": "Two consecutive closes ($56.94, $56.72) below ideal entry pivot of $57.08. Setup momentum has stalled; consider reducing position size by 50% or moving stop to defense.",
-      "channels": [
-        "IN_APP",
-        "EMAIL",
-        "WEB_PUSH"
-      ],
-      "dedupe_key": "USB:BREAKOUT_FAILURE:2026-12-07",
-      "data_payload": {
-        "predicate": "BREAKOUT_FAILURE",
-        "action": "DE_RISK_50_PCT",
-        "trigger_level": 57.08,
-        "current_price": 56.720001220703125
-      },
-      "is_quiet_hours_eligible": true,
-      "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
-    },
-    {
-      "alert_id": "ALT_2026-12-07_USB_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_USB_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "USB",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -2611,19 +2797,19 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "USB:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "USB:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 56.720001220703125
+        "current_price": 55.369998931884766
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_V_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_V_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "V",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -2634,19 +2820,19 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "V:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "V:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 430.9700012207031
+        "current_price": 439.7200012207031
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_VZ_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_VZ_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "VZ",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -2657,40 +2843,42 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "VZ:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "VZ:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 48.45000076293945
+        "current_price": 48.400001525878906
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_VZ_TARGET_1_H",
-      "timestamp": "2026-12-07T21:43:02Z",
-      "symbol": "VZ",
-      "taxonomy": "TECHNICAL_BREAKOUT",
-      "severity": "NOTICE",
-      "headline": "VZ: Target 1 Achieved ($49.35 >= $48.97) \u2014 Stop Ratchet to Breakeven",
-      "body": "Price has attained Target 1 ($48.97). Systematic rules mandate taking 40% off and ratcheting stop loss up to Breakeven ($47.16) to eliminate left-tail capital risk.",
+      "alert_id": "ALT_2026-12-10_WFC_BREAKOUT_F",
+      "timestamp": "2026-12-10T06:07:57Z",
+      "symbol": "WFC",
+      "taxonomy": "EXIT_TRIGGER_ESCALATION",
+      "severity": "WARNING",
+      "headline": "WFC: Support Pivot Slipped \u2014 Breakout Failure Warning",
+      "body": "Two consecutive closes ($79.40, $79.37) below ideal entry pivot of $80.02. Setup momentum has stalled; consider reducing position size by 50% or moving stop to defense.",
       "channels": [
-        "IN_APP"
+        "IN_APP",
+        "EMAIL",
+        "WEB_PUSH"
       ],
-      "dedupe_key": "VZ:TARGET_1_HIT_RATCHET:2026-12-07",
+      "dedupe_key": "WFC:BREAKOUT_FAILURE:2026-12-10",
       "data_payload": {
-        "predicate": "TARGET_1_HIT_RATCHET",
-        "action": "TIGHTEN_STOP_TO_BREAKEVEN",
-        "trigger_level": 48.97,
-        "current_price": 48.45000076293945
+        "predicate": "BREAKOUT_FAILURE",
+        "action": "DE_RISK_50_PCT",
+        "trigger_level": 80.02,
+        "current_price": 79.37000274658203
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_WFC_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_WFC_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "WFC",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -2701,19 +2889,42 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "WFC:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "WFC:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 80.58999633789062
+        "current_price": 79.37000274658203
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_WMT_REGIME_DOW",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_WMT_BREAKOUT_F",
+      "timestamp": "2026-12-10T06:07:57Z",
+      "symbol": "WMT",
+      "taxonomy": "EXIT_TRIGGER_ESCALATION",
+      "severity": "WARNING",
+      "headline": "WMT: Support Pivot Slipped \u2014 Breakout Failure Warning",
+      "body": "Two consecutive closes ($126.31, $126.22) below ideal entry pivot of $126.49. Setup momentum has stalled; consider reducing position size by 50% or moving stop to defense.",
+      "channels": [
+        "IN_APP",
+        "EMAIL",
+        "WEB_PUSH"
+      ],
+      "dedupe_key": "WMT:BREAKOUT_FAILURE:2026-12-10",
+      "data_payload": {
+        "predicate": "BREAKOUT_FAILURE",
+        "action": "DE_RISK_50_PCT",
+        "trigger_level": 126.49,
+        "current_price": 126.22000122070312
+      },
+      "is_quiet_hours_eligible": true,
+      "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
+    },
+    {
+      "alert_id": "ALT_2026-12-10_WMT_REGIME_DOW",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "WMT",
       "taxonomy": "REGIME_SHIFT",
       "severity": "WARNING",
@@ -2724,171 +2935,232 @@
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "WMT:REGIME_DOWNGRADE:2026-12-07",
+      "dedupe_key": "WMT:REGIME_DOWNGRADE:2026-12-10",
       "data_payload": {
         "predicate": "REGIME_DOWNGRADE",
         "action": "WIDEN_STOP_OR_DE_RISK",
         "trigger_level": 0.0,
-        "current_price": 126.76000213623047
+        "current_price": 126.22000122070312
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_ABX_BREAKOUT_F",
-      "timestamp": "2026-12-07T21:43:02Z",
-      "symbol": "ABX",
+      "alert_id": "ALT_2026-12-10_BMO_BREAKOUT_F",
+      "timestamp": "2026-12-10T06:07:57Z",
+      "symbol": "BMO",
       "taxonomy": "EXIT_TRIGGER_ESCALATION",
       "severity": "WARNING",
-      "headline": "ABX: Support Pivot Slipped \u2014 Breakout Failure Warning",
-      "body": "Two consecutive closes ($52.91, $53.99) below ideal entry pivot of $54.27. Setup momentum has stalled; consider reducing position size by 50% or moving stop to defense.",
+      "headline": "BMO: Support Pivot Slipped \u2014 Breakout Failure Warning",
+      "body": "Two consecutive closes ($227.68, $226.27) below ideal entry pivot of $228.88. Setup momentum has stalled; consider reducing position size by 50% or moving stop to defense.",
       "channels": [
         "IN_APP",
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "ABX:BREAKOUT_FAILURE:2026-12-07",
+      "dedupe_key": "BMO:BREAKOUT_FAILURE:2026-12-10",
       "data_payload": {
         "predicate": "BREAKOUT_FAILURE",
         "action": "DE_RISK_50_PCT",
-        "trigger_level": 54.27,
-        "current_price": 53.9900016784668
+        "trigger_level": 228.88,
+        "current_price": 226.27000427246094
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_BCE_BREAKOUT_F",
-      "timestamp": "2026-12-07T21:43:02Z",
-      "symbol": "BCE",
+      "alert_id": "ALT_2026-12-10_CTC-A_TARGET_1_H",
+      "timestamp": "2026-12-10T06:07:57Z",
+      "symbol": "CTC-A",
+      "taxonomy": "TECHNICAL_BREAKOUT",
+      "severity": "NOTICE",
+      "headline": "CTC-A: Target 1 Achieved ($224.40 >= $223.83) \u2014 Stop Ratchet to Breakeven",
+      "body": "Price has attained Target 1 ($223.83). Systematic rules mandate taking 40% off and ratcheting stop loss up to Breakeven ($215.52) to eliminate left-tail capital risk.",
+      "channels": [
+        "IN_APP"
+      ],
+      "dedupe_key": "CTC-A:TARGET_1_HIT_RATCHET:2026-12-10",
+      "data_payload": {
+        "predicate": "TARGET_1_HIT_RATCHET",
+        "action": "TIGHTEN_STOP_TO_BREAKEVEN",
+        "trigger_level": 223.83,
+        "current_price": 221.5
+      },
+      "is_quiet_hours_eligible": true,
+      "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
+    },
+    {
+      "alert_id": "ALT_2026-12-10_CLS_BREAKOUT_F",
+      "timestamp": "2026-12-10T06:07:57Z",
+      "symbol": "CLS",
       "taxonomy": "EXIT_TRIGGER_ESCALATION",
       "severity": "WARNING",
-      "headline": "BCE: Support Pivot Slipped \u2014 Breakout Failure Warning",
-      "body": "Two consecutive closes ($30.01, $30.38) below ideal entry pivot of $30.53. Setup momentum has stalled; consider reducing position size by 50% or moving stop to defense.",
+      "headline": "CLS: Support Pivot Slipped \u2014 Breakout Failure Warning",
+      "body": "Two consecutive closes ($272.73, $289.53) below ideal entry pivot of $297.47. Setup momentum has stalled; consider reducing position size by 50% or moving stop to defense.",
       "channels": [
         "IN_APP",
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "BCE:BREAKOUT_FAILURE:2026-12-07",
+      "dedupe_key": "CLS:BREAKOUT_FAILURE:2026-12-10",
       "data_payload": {
         "predicate": "BREAKOUT_FAILURE",
         "action": "DE_RISK_50_PCT",
-        "trigger_level": 30.53,
-        "current_price": 30.3799991607666
+        "trigger_level": 297.47,
+        "current_price": 289.5299987792969
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_CVE_BREAKOUT_F",
-      "timestamp": "2026-12-07T21:43:02Z",
+      "alert_id": "ALT_2026-12-10_CVE_BREAKOUT_F",
+      "timestamp": "2026-12-10T06:07:57Z",
       "symbol": "CVE",
       "taxonomy": "EXIT_TRIGGER_ESCALATION",
       "severity": "WARNING",
       "headline": "CVE: Support Pivot Slipped \u2014 Breakout Failure Warning",
-      "body": "Two consecutive closes ($40.60, $40.29) below ideal entry pivot of $40.88. Setup momentum has stalled; consider reducing position size by 50% or moving stop to defense.",
+      "body": "Two consecutive closes ($39.97, $40.44) below ideal entry pivot of $40.88. Setup momentum has stalled; consider reducing position size by 50% or moving stop to defense.",
       "channels": [
         "IN_APP",
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "CVE:BREAKOUT_FAILURE:2026-12-07",
+      "dedupe_key": "CVE:BREAKOUT_FAILURE:2026-12-10",
       "data_payload": {
         "predicate": "BREAKOUT_FAILURE",
         "action": "DE_RISK_50_PCT",
         "trigger_level": 40.88,
-        "current_price": 40.290000915527344
+        "current_price": 40.439998626708984
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_FSV_TARGET_1_H",
-      "timestamp": "2026-12-07T21:43:02Z",
-      "symbol": "FSV",
+      "alert_id": "ALT_2026-12-10_CSU_BREAKOUT_F",
+      "timestamp": "2026-12-10T06:07:57Z",
+      "symbol": "CSU",
+      "taxonomy": "EXIT_TRIGGER_ESCALATION",
+      "severity": "WARNING",
+      "headline": "CSU: Support Pivot Slipped \u2014 Breakout Failure Warning",
+      "body": "Two consecutive closes ($3052.76, $3070.00) below ideal entry pivot of $3085.80. Setup momentum has stalled; consider reducing position size by 50% or moving stop to defense.",
+      "channels": [
+        "IN_APP",
+        "EMAIL",
+        "WEB_PUSH"
+      ],
+      "dedupe_key": "CSU:BREAKOUT_FAILURE:2026-12-10",
+      "data_payload": {
+        "predicate": "BREAKOUT_FAILURE",
+        "action": "DE_RISK_50_PCT",
+        "trigger_level": 3085.8,
+        "current_price": 3070.0
+      },
+      "is_quiet_hours_eligible": true,
+      "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
+    },
+    {
+      "alert_id": "ALT_2026-12-10_WN_TARGET_1_H",
+      "timestamp": "2026-12-10T06:07:57Z",
+      "symbol": "WN",
       "taxonomy": "TECHNICAL_BREAKOUT",
       "severity": "NOTICE",
-      "headline": "FSV: Target 1 Achieved ($233.54 >= $232.05) \u2014 Stop Ratchet to Breakeven",
-      "body": "Price has attained Target 1 ($232.05). Systematic rules mandate taking 40% off and ratcheting stop loss up to Breakeven ($222.80) to eliminate left-tail capital risk.",
+      "headline": "WN: Target 1 Achieved ($120.09 >= $119.70) \u2014 Stop Ratchet to Breakeven",
+      "body": "Price has attained Target 1 ($119.70). Systematic rules mandate taking 40% off and ratcheting stop loss up to Breakeven ($114.60) to eliminate left-tail capital risk.",
       "channels": [
         "IN_APP"
       ],
-      "dedupe_key": "FSV:TARGET_1_HIT_RATCHET:2026-12-07",
+      "dedupe_key": "WN:TARGET_1_HIT_RATCHET:2026-12-10",
       "data_payload": {
         "predicate": "TARGET_1_HIT_RATCHET",
         "action": "TIGHTEN_STOP_TO_BREAKEVEN",
-        "trigger_level": 232.05,
-        "current_price": 228.3699951171875
+        "trigger_level": 119.7,
+        "current_price": 119.16999816894531
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_K_BREAKOUT_F",
-      "timestamp": "2026-12-07T21:43:02Z",
-      "symbol": "K",
-      "taxonomy": "EXIT_TRIGGER_ESCALATION",
-      "severity": "WARNING",
-      "headline": "K: Support Pivot Slipped \u2014 Breakout Failure Warning",
-      "body": "Two consecutive closes ($28.60, $28.84) below ideal entry pivot of $29.67. Setup momentum has stalled; consider reducing position size by 50% or moving stop to defense.",
+      "alert_id": "ALT_2026-12-10_IFC_TARGET_1_H",
+      "timestamp": "2026-12-10T06:07:57Z",
+      "symbol": "IFC",
+      "taxonomy": "TECHNICAL_BREAKOUT",
+      "severity": "NOTICE",
+      "headline": "IFC: Target 1 Achieved ($284.81 >= $283.82) \u2014 Stop Ratchet to Breakeven",
+      "body": "Price has attained Target 1 ($283.82). Systematic rules mandate taking 40% off and ratcheting stop loss up to Breakeven ($276.27) to eliminate left-tail capital risk.",
       "channels": [
-        "IN_APP",
-        "EMAIL",
-        "WEB_PUSH"
+        "IN_APP"
       ],
-      "dedupe_key": "K:BREAKOUT_FAILURE:2026-12-07",
+      "dedupe_key": "IFC:TARGET_1_HIT_RATCHET:2026-12-10",
       "data_payload": {
-        "predicate": "BREAKOUT_FAILURE",
-        "action": "DE_RISK_50_PCT",
-        "trigger_level": 29.67,
-        "current_price": 28.84000015258789
+        "predicate": "TARGET_1_HIT_RATCHET",
+        "action": "TIGHTEN_STOP_TO_BREAKEVEN",
+        "trigger_level": 283.82,
+        "current_price": 282.7300109863281
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_MFC_BREAKOUT_F",
-      "timestamp": "2026-12-07T21:43:02Z",
-      "symbol": "MFC",
-      "taxonomy": "EXIT_TRIGGER_ESCALATION",
-      "severity": "WARNING",
-      "headline": "MFC: Support Pivot Slipped \u2014 Breakout Failure Warning",
-      "body": "Two consecutive closes ($60.57, $60.02) below ideal entry pivot of $60.62. Setup momentum has stalled; consider reducing position size by 50% or moving stop to defense.",
+      "alert_id": "ALT_2026-12-10_L_TARGET_1_H",
+      "timestamp": "2026-12-10T06:07:57Z",
+      "symbol": "L",
+      "taxonomy": "TECHNICAL_BREAKOUT",
+      "severity": "NOTICE",
+      "headline": "L: Target 1 Achieved ($71.22 >= $70.79) \u2014 Stop Ratchet to Breakeven",
+      "body": "Price has attained Target 1 ($70.79). Systematic rules mandate taking 40% off and ratcheting stop loss up to Breakeven ($68.50) to eliminate left-tail capital risk.",
       "channels": [
-        "IN_APP",
-        "EMAIL",
-        "WEB_PUSH"
+        "IN_APP"
       ],
-      "dedupe_key": "MFC:BREAKOUT_FAILURE:2026-12-07",
+      "dedupe_key": "L:TARGET_1_HIT_RATCHET:2026-12-10",
       "data_payload": {
-        "predicate": "BREAKOUT_FAILURE",
-        "action": "DE_RISK_50_PCT",
-        "trigger_level": 60.62,
-        "current_price": 60.02000045776367
+        "predicate": "TARGET_1_HIT_RATCHET",
+        "action": "TIGHTEN_STOP_TO_BREAKEVEN",
+        "trigger_level": 70.79,
+        "current_price": 70.08000183105469
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
     },
     {
-      "alert_id": "ALT_2026-12-07_NA_BREAKOUT_F",
-      "timestamp": "2026-12-07T21:43:02Z",
-      "symbol": "NA",
+      "alert_id": "ALT_2026-12-10_MRU_TARGET_1_H",
+      "timestamp": "2026-12-10T06:07:57Z",
+      "symbol": "MRU",
+      "taxonomy": "TECHNICAL_BREAKOUT",
+      "severity": "NOTICE",
+      "headline": "MRU: Target 1 Achieved ($95.45 >= $95.44) \u2014 Stop Ratchet to Breakeven",
+      "body": "Price has attained Target 1 ($95.44). Systematic rules mandate taking 40% off and ratcheting stop loss up to Breakeven ($92.31) to eliminate left-tail capital risk.",
+      "channels": [
+        "IN_APP"
+      ],
+      "dedupe_key": "MRU:TARGET_1_HIT_RATCHET:2026-12-10",
+      "data_payload": {
+        "predicate": "TARGET_1_HIT_RATCHET",
+        "action": "TIGHTEN_STOP_TO_BREAKEVEN",
+        "trigger_level": 95.44,
+        "current_price": 94.51000213623047
+      },
+      "is_quiet_hours_eligible": true,
+      "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."
+    },
+    {
+      "alert_id": "ALT_2026-12-10_NTR_BREAKOUT_F",
+      "timestamp": "2026-12-10T06:07:57Z",
+      "symbol": "NTR",
       "taxonomy": "EXIT_TRIGGER_ESCALATION",
       "severity": "WARNING",
-      "headline": "NA: Support Pivot Slipped \u2014 Breakout Failure Warning",
-      "body": "Two consecutive closes ($202.07, $206.93) below ideal entry pivot of $208.32. Setup momentum has stalled; consider reducing position size by 50% or moving stop to defense.",
+      "headline": "NTR: Support Pivot Slipped \u2014 Breakout Failure Warning",
+      "body": "Two consecutive closes ($94.50, $95.91) below ideal entry pivot of $96.95. Setup momentum has stalled; consider reducing position size by 50% or moving stop to defense.",
       "channels": [
         "IN_APP",
         "EMAIL",
         "WEB_PUSH"
       ],
-      "dedupe_key": "NA:BREAKOUT_FAILURE:2026-12-07",
+      "dedupe_key": "NTR:BREAKOUT_FAILURE:2026-12-10",
       "data_payload": {
         "predicate": "BREAKOUT_FAILURE",
         "action": "DE_RISK_50_PCT",
-        "trigger_level": 208.32,
-        "current_price": 206.92999267578125
+        "trigger_level": 96.95,
+        "current_price": 95.91000366210938
       },
       "is_quiet_hours_eligible": true,
       "disclaimer": "Impersonal decision-support research alert based on quantitative models. Does not provide personalized investment recommendations. Verify liquidity and risk before execution."

@@ -1,27 +1,40 @@
 {
-  "as_of_date": "2026-12-07",
-  "generated_at": "2026-12-07T21:55:35.405118+00:00",
+  "as_of_date": "2026-12-10",
+  "generated_at": "2026-12-10T06:14:30.806898+00:00",
   "session": {
-    "session": "2026-12-07",
-    "evaluations": 0,
-    "orders": 0,
-    "hard_rejections": 0,
-    "soft_limits": 0,
-    "approvals": 0,
-    "submitted_notional_usd": 0.0,
-    "rejected_notional_usd": 0.0,
-    "rejected_share": 0.0,
-    "breached_controls": {},
-    "top_rejected_symbols": [],
-    "generated_at": "2026-12-07T21:55:35.405118+00:00"
+    "session": "2026-12-10",
+    "evaluations": 48,
+    "orders": 8,
+    "hard_rejections": 12,
+    "soft_limits": 6,
+    "approvals": 30,
+    "submitted_notional_usd": 67140.0,
+    "rejected_notional_usd": 15570.0,
+    "rejected_share": 0.231903,
+    "breached_controls": {
+      "C1": 6,
+      "C12": 6,
+      "C9": 6
+    },
+    "top_rejected_symbols": [
+      {
+        "symbol": "AAPL",
+        "rejected_notional_usd": 9000.0
+      },
+      {
+        "symbol": "SHOP",
+        "rejected_notional_usd": 6570.0
+      }
+    ],
+    "generated_at": "2026-12-10T06:14:30.806898+00:00"
   },
   "predicate_28": {
     "predicate_type": "PRE_TRADE_RISK_BREACH",
-    "fired": false,
-    "severity": null,
-    "action_required": null,
-    "headline": null,
-    "body": null,
+    "fired": true,
+    "severity": "CRITICAL",
+    "action_required": "REVIEW_POSITION_SIZING",
+    "headline": "Pre-Trade Risk Breach: 12 hard rejections this session (CRITICAL)",
+    "body": "The pre-trade risk governor hard-rejected 12 of 48 order evaluations in session 2026-12-10, with $15,570 of $67,140 submitted notional refused. Triggered by: 12 hard rejections against a boundary of 3. Controls breached: C1 (6), C12 (6), C9 (6). Repeated pre-trade rejections indicate the signals being generated are larger or more concentrated than the declared risk envelope permits. This is a strategy/risk alignment finding and requires review of position sizing assumptions; it is not a statement about expected returns.",
     "thresholds": {
       "hard_rejection_trigger": 3,
       "critical_rejections": 10,
@@ -76,9 +89,9 @@
     "passed": true,
     "artifact_path": "/home/user/data/attestations/aos_2026.json",
     "scope_note": "Attests pre-trade control coverage, routing gates, state-machine integrity and kill-switch operation only. Does not attest profitability, fill-quality realism, or the suitability of any signal. Unregistered impersonal research; no external broker adapter ships and no order routes to a live venue.",
-    "days_until_expiry": 300,
+    "days_until_expiry": 298,
     "expired": false,
-    "artifact_sha256": "1890ef3024d366ea599fa9770e91bf64a10079911612beaf4afaecc21db260f4"
+    "artifact_sha256": "2dc993adfeef5cefeebd5366f4119b794847e2c6cd2875c03d287c572fc59110"
   },
   "disclaimers": [
     "Decision-support and research only. Not investment advice and not a recommendation to buy or sell any security.",

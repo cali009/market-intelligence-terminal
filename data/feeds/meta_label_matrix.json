@@ -1,16 +1,16 @@
 {
   "summary": {
-    "as_of_date": "2026-11-05",
-    "total_samples": 59873,
-    "train_samples": 33814,
-    "val_samples": 13419,
-    "test_samples": 12640,
-    "positive_samples": 26838,
-    "negative_samples": 33035,
-    "positive_rate_pct": 44.82,
-    "mean_holding_days": 5.11,
+    "as_of_date": "2026-11-10",
+    "total_samples": 60352,
+    "train_samples": 33973,
+    "val_samples": 13579,
+    "test_samples": 12800,
+    "positive_samples": 26995,
+    "negative_samples": 33357,
+    "positive_rate_pct": 44.73,
+    "mean_holding_days": 5.12,
     "mean_return_pct_positive": 4.48,
-    "mean_return_pct_negative": -2.89,
+    "mean_return_pct_negative": -2.9,
     "feature_count": 20,
     "feature_names": [
       "mom_6m",
@@ -34,7 +34,7 @@
       "macro_regime_score",
       "yield_spread_10y_2y"
     ],
-    "generated_at": "2026-12-07T21:43:12.141810+00:00"
+    "generated_at": "2026-12-10T06:08:03.224464+00:00"
   },
   "sample_records": [
     {
@@ -71,7 +71,7 @@
         "fractal_dimension": 1.2829,
         "amihud_illiquidity": 1e-06,
         "quality_score": 77.0,
-        "valuation_score": 22.0,
+        "valuation_score": 20.0,
         "macro_regime_score": 0.0,
         "yield_spread_10y_2y": 0.45
       }
@@ -149,7 +149,7 @@
         "fractal_dimension": 1.3384,
         "amihud_illiquidity": 4e-06,
         "quality_score": 79.0,
-        "valuation_score": 33.0,
+        "valuation_score": 34.0,
         "macro_regime_score": 0.0,
         "yield_spread_10y_2y": 0.45
       }
@@ -383,7 +383,7 @@
         "fractal_dimension": 1.3594,
         "amihud_illiquidity": 2.5e-05,
         "quality_score": 31.0,
-        "valuation_score": 76.0,
+        "valuation_score": 78.0,
         "macro_regime_score": 0.0,
         "yield_spread_10y_2y": 0.45
       }
@@ -539,7 +539,7 @@
         "fractal_dimension": 1.3101,
         "amihud_illiquidity": 6.3e-05,
         "quality_score": 86.0,
-        "valuation_score": 83.0,
+        "valuation_score": 81.0,
         "macro_regime_score": 0.0,
         "yield_spread_10y_2y": 0.45
       }

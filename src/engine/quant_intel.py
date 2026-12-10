@@ -138,6 +138,11 @@ class Layer3Technical:
     resistance_1: float
     resistance_2: float
     volume_poc: float
+    # Long-horizon geometric trend. Reported context, deliberately NOT a
+    # scoring input: the measured evidence (docs/secular_trend_validation.md)
+    # is a conditional RISK discriminator, not a directional signal, so it
+    # must not move the BULLISH/NEUTRAL/BEARISH verdict on its own.
+    secular_trend: Optional[Dict[str, Any]] = None
 
 
 @dataclass
@@ -554,6 +559,7 @@ class QuantIntelEngine:
         sr = tech_dossier.get("support_resistance", {})
         vp = tech_dossier.get("volume_profile", {})
         ts = tech_dossier.get("trend_structure", {})
+        secular = tech_dossier.get("secular_trend", {})
 
         close = float(snap["close"])
         sma20 = float(snap.get("sma_20") or close)
@@ -643,6 +649,7 @@ class QuantIntelEngine:
             resistance_1=round(r1, 2),
             resistance_2=round(r2, 2),
             volume_poc=round(poc, 2),
+            secular_trend=secular or None,
         )
 
     def evaluate_layer4_fundamental(

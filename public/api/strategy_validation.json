@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T21:42:00.605520+00:00",
+  "generated_at": "2026-12-10T06:07:18.195586+00:00",
   "as_of_date": "2026-12-06",
   "source_of_truth": "Computed by src/engine/strategy_validation.py from the walk-forward trade ledger in backtests.json and the FDR table in cpcv_validation.json. No figure on this panel is hard-coded.",
   "validation_criteria": {
@@ -40,15 +40,15 @@
   },
   "forward_record": {
     "exists": true,
-    "entries": 341,
-    "timestamped_entries": 341,
+    "entries": 393,
+    "timestamped_entries": 393,
     "untimestamped_excluded": 0,
     "months_covered": 2,
     "months": [
       "2026-11",
       "2026-12"
     ],
-    "reason": "341 timestamped forward entries across 2 month(s)."
+    "reason": "393 timestamped forward entries across 2 month(s)."
   },
   "strategies": [
     {
@@ -485,7 +485,7 @@
           "name": "Forward paper record",
           "requirement": "\u2265 3 months of genuine timestamped forward paper record, degrading \u2264 40% vs backtest",
           "passed": false,
-          "observed": "38 forward trade(s) over 2 month(s)",
+          "observed": "41 forward trade(s) over 2 month(s)",
           "detail": "Fewer than 3 months of forward record.",
           "symbol": "\u274c"
         }
@@ -573,7 +573,7 @@
           "name": "Forward paper record",
           "requirement": "\u2265 3 months of genuine timestamped forward paper record, degrading \u2264 40% vs backtest",
           "passed": false,
-          "observed": "37 forward trade(s) over 2 month(s)",
+          "observed": "40 forward trade(s) over 2 month(s)",
           "detail": "Fewer than 3 months of forward record.",
           "symbol": "\u274c"
         }
@@ -661,7 +661,7 @@
           "name": "Forward paper record",
           "requirement": "\u2265 3 months of genuine timestamped forward paper record, degrading \u2264 40% vs backtest",
           "passed": false,
-          "observed": "266 forward trade(s) over 2 month(s)",
+          "observed": "312 forward trade(s) over 2 month(s)",
           "detail": "Fewer than 3 months of forward record.",
           "symbol": "\u274c"
         }

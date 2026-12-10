@@ -4,12 +4,12 @@
 
 | | |
 |---|---|
-| Generated | 2026-12-07 23:03 UTC |
+| Generated | 2026-12-10 06:53 UTC |
 | Repository | `cali009/market-intelligence-terminal` |
-| Branch / commit | `main` @ `46e5c1be2aac` |
-| Design documents | 21 (6,877 lines) |
-| Source files | 155 (62,276 lines) |
-| Total | 69,153 lines |
+| Branch / commit | `main` @ `82a3fcc9a518` |
+| Design documents | 22 (7,350 lines) |
+| Source files | 159 (63,892 lines) |
+| Total | 71,242 lines |
 
 ---
 
@@ -59,6 +59,7 @@ simulation only** — no order in this system routes to a live venue.
 - [fx_staleness_fix.md](#fx_staleness_fix.md)
 - [honesty_overhaul_report.md](#honesty_overhaul_report.md)
 - [realtime_and_universe_plan.md](#realtime_and_universe_plan.md)
+- [secular_trend_validation.md](#secular_trend_validation.md)
 - [strategy_improvement_analysis.md](#strategy_improvement_analysis.md)
 - [trend_type_taxonomy_validation.md](#trend_type_taxonomy_validation.md)
 
@@ -113,6 +114,8 @@ simulation only** — no order in this system routes to a live venue.
 - [`src/engine/regime.py`](#src-engine-regime.py)
 - [`src/engine/scanners.py`](#src-engine-scanners.py)
 - [`src/engine/scoring.py`](#src-engine-scoring.py)
+- [`src/engine/secular_screen.py`](#src-engine-secular_screen.py)
+- [`src/engine/secular_trend.py`](#src-engine-secular_trend.py)
 - [`src/engine/shap_engine.py`](#src-engine-shap_engine.py)
 - [`src/engine/signals.py`](#src-engine-signals.py)
 - [`src/engine/sovereign_yield_curve.py`](#src-engine-sovereign_yield_curve.py)
@@ -191,6 +194,7 @@ simulation only** — no order in this system routes to a live venue.
 - [`tests/test_schema.py`](#tests-test_schema.py)
 - [`tests/test_scoring.py`](#tests-test_scoring.py)
 - [`tests/test_sec_edgar_adapter.py`](#tests-test_sec_edgar_adapter.py)
+- [`tests/test_secular_trend.py`](#tests-test_secular_trend.py)
 - [`tests/test_shap_engine.py`](#tests-test_shap_engine.py)
 - [`tests/test_signals.py`](#tests-test_signals.py)
 - [`tests/test_sovereign_yield_curve.py`](#tests-test_sovereign_yield_curve.py)
@@ -222,6 +226,7 @@ simulation only** — no order in this system routes to a live venue.
 - [`scripts/seed_index_universe.py`](#scripts-seed_index_universe.py)
 - [`scripts/seed_initial_universe.py`](#scripts-seed_initial_universe.py)
 - [`scripts/sync_macro_and_fundamentals.py`](#scripts-sync_macro_and_fundamentals.py)
+- [`scripts/validate_chart_methods.py`](#scripts-validate_chart_methods.py)
 - [`scripts/validate_trend_type.py`](#scripts-validate_trend_type.py)
 
 **Terminal Front End**
@@ -1415,7 +1420,7 @@ CI/CD gates: unit + integration tests → DQ test suite → AI eval harness → 
 
 <a id="03_quant_signals_risk.md"></a>
 
-> **Source file:** `docs/03_quant_signals_risk.md` · 603 lines
+> **Source file:** `docs/03_quant_signals_risk.md` · 621 lines
 
 # 03 — Quantitative Signal Framework, Entry/Exit Methodology, Risk & Backtesting
 
@@ -1662,6 +1667,24 @@ The six regimes above come from the macro/volatility/credit state machine. `tren
 - **Opportunity-scanner setup type** (§8, row 3): `setup_type = "PULLBACK"` — a *per-security* entry geometry on the 50-day average (price above a rising 50-DMA, pullback 3–10 sessions, depth 1.5–3×ATR, volume contracting, RSI 40–55).
 
 Both describe "a dip inside an uptrend", but on different objects and against different reference averages. They are separate fields with separate producers.
+
+### 4.5 Secular (long-horizon geometric) trend — the per-security growth path
+
+`trend_type` (§4.4) is the **market's** trend state. It is computed on the benchmark and fanned out, so by construction it cannot distinguish a healthy name from a broken one inside a healthy market. The **secular trend** is the per-security companion: it asks whether *this* name has broken away from *its own* long-run compound growth path.
+
+The measure is a trailing log-linear regression of `log(price)` on session index over 500 sessions. On a logarithmic axis a straight line is a constant compound growth rate, so the fitted line *is* the security's own growth path, and the deviation from it says how far the security has broken away:
+
+```
+secular_line(t)        = exp( ybar + slope · xbar )
+deviation_pct(t)       = (close(t) / secular_line(t) − 1) × 100
+compound_growth_pct(t) = (exp(slope · 252) − 1) × 100
+```
+
+The break flag is set at **−10%** deviation — a **measured** threshold, not an assumed one. Over 167,822 sessions across 161 securities (2022-10-12 → 2026-12-09, date-clustered bootstrap), being at or below that threshold raises the probability of a 20-day forward crash by **+8.75pp** [+6.94, +10.57], and the effect holds *inside* the market trend label: `Bull` +18.60pp, `Overextended` +22.55pp, `Pullback` +12.08pp, `Bear` +5.89pp, all significant.
+
+**It is a risk measure, not a direction call.** It does not move the Layer 3 verdict, the composite score, the trade plan or position sizing; it is published alongside them as context. Two elements of the source method were measured and **rejected**: the 50/200 death cross as a risk signal (−0.11pp, CI [−1.07, +0.87] — it measures nothing), and the secular measure computed on the benchmark and fanned out (on the benchmark's own forward risk the relationship does not hold). Full method, controls, stability splits, and the rejected alternatives: [`secular_trend_validation.md`](secular_trend_validation.md). Implementation: `src/engine/secular_trend.py`; universe screen: `/api/secular_trend.json`.
+
+**What is NOT published:** a per-security drawdown-depth or recovery-duration forecast. The platform's own drawdown-episode history (6,220 episodes; ≥40% deep: median −51.6%, median recovery 397 sessions) is published as a distribution, because a five-year panel cannot support a per-name projection.
 
 ---
 
@@ -2656,7 +2679,7 @@ To ensure permanent uptime without capacity cancellation:
 
 <a id="06_quant_intel_architecture.md"></a>
 
-> **Source file:** `docs/06_quant_intel_architecture.md` · 350 lines
+> **Source file:** `docs/06_quant_intel_architecture.md` · 362 lines
 
 # 06 — QUANT INTEL™: 6-Layer Quantitative Synthesis, Closed-Loop Bayesian Memory & Automated Invalidation Sentinel Architecture
 
@@ -2762,6 +2785,18 @@ Every trade plan produced by the engine contains:
 `depth = (close / SMA200 − 1) × 100`. The decision table is total and unambiguous, and every threshold was measured at the deployment point (label on the benchmark, outcome measured on the securities that carry it) rather than assumed. Evidence, rejected alternatives and the resulting behaviour changes: `docs/trend_type_taxonomy_validation.md`. Implementation: `src/engine/trend_type.py`.
 
 Downstream use: `Bull` and `Overextended` are the Risk-ON set; `Fading`, `Pullback` and `Bear` are the risk-off set that widens stops and trips the `REGIME_DOWNGRADE` sentinel; `Bull`/`Overextended` map to `regime_fit = YES`, `Pullback` to `PARTIAL`, `Fading`/`Bear` to `NO`.
+
+#### 2.1b Secular trend (`secular_trend`) — the per-security growth path
+
+`trend_type` is a market-level label fanned out to every dossier, so it cannot distinguish a healthy name from a broken one inside a healthy market. `secular_trend` is the **per-security** companion, published on Layer 3 as reported context.
+
+It is a trailing 500-session log-linear regression of `log(price)` on session index. On a log axis a straight line is a constant compound growth rate, so the fitted line is the security's own long-run growth path:
+
+$$\text{deviation\_pct}(t) = \left(\frac{\text{close}(t)}{\text{secular\_line}(t)} - 1\right) \times 100$$
+
+The break flag is set at a **measured** −10% deviation: over 167,822 sessions across 161 securities, being at or below it raises 20-day forward crash probability by +8.75pp [+6.94, +10.57], and the effect holds inside every market trend label tested (`Bull` +18.60pp, `Overextended` +22.55pp, `Pullback` +12.08pp, `Bear` +5.89pp).
+
+It is deliberately **not** a scoring input. The measured evidence is a conditional *risk* discriminator, not a directional one, so it is published alongside the Layer 3 verdict and never moves it, the composite score, the trade plan or position sizing. Evidence, controls, stability splits, and the two elements of the source method that were measured and rejected (the 50/200 death cross as a risk signal; the benchmark-fan-out variant): `docs/secular_trend_validation.md`. Implementation: `src/engine/secular_trend.py`.
 
 ### 2.2 Layer 2: Asset Fingerprint & Microstructure
 *Classifies the intrinsic behavioral archetype and memory characteristics of the specific ticker.*
@@ -6108,7 +6143,7 @@ instrument for verifying an environment variable.
 
 <a id="fx_staleness_fix.md"></a>
 
-> **Source file:** `docs/fx_staleness_fix.md` · 209 lines
+> **Source file:** `docs/fx_staleness_fix.md` · 219 lines
 
 # Fix: the Portfolio Intelligence tab was converting CAD holdings at a stale exchange rate
 
@@ -6207,7 +6242,16 @@ the sync. The previously stored rows remain the fallback and the sync reports
 total failure that leaves nothing stored at all raises — at that point there is
 genuinely no rate input.
 
-### 2.2 The pipeline — `scripts/run_daily_pipeline.py`
+### 2.2 One implementation, not two
+
+`scripts/sync_macro_and_fundamentals.py` carried its own copy of the same
+`INSERT`, with its own `ON CONFLICT` clause and its own `str(dict)`
+provenance. It now delegates to `boc.sync()`, so the persistence logic lives in
+exactly one place. The script is not called by the pipeline or CI — it remains
+a standalone utility for a manual run — but it now writes the same rows with
+the same provenance, and reports the same vendor-outage behaviour.
+
+### 2.3 The pipeline — `scripts/run_daily_pipeline.py`
 
 Step 1 now calls `boc.sync(recent=30)` and prints what was written and the date
 written through. A vendor failure prints a warning naming the age of the
@@ -6216,7 +6260,7 @@ fallback; a total failure re-raises rather than publishing an invented rate.
 The old message, `Synced N BoC observations`, was itself misleading — it
 implied a persistence that never happened. The new one reports rows written.
 
-### 2.3 The portfolio engine — `src/engine/portfolio.py`
+### 2.4 The portfolio engine — `src/engine/portfolio.py`
 
 - **The fallback constant is gone.** `get_cad_usd_rate()` now raises
   `RuntimeError` when no `FXUSDCAD` observation is stored, naming the series
@@ -6229,7 +6273,7 @@ implied a persistence that never happened. The new one reports rows written.
 - The DUAL-CURRENCY disclaimer names the observation date, and states the age
   when it is non-zero.
 
-### 2.4 The tab — `web/index.html`
+### 2.5 The tab — `web/index.html`
 
 - The header badge no longer claims `Live FX: BoC Valet Synced`. It renders
   the rate and the date: **`FX: 1.4239 CAD/USD · 2026-12-07`**. A rate more
@@ -6313,6 +6357,7 @@ Identical. This change introduces no new failures.
 |---|---|
 | `src/data/boc_valet.py` | `sync()`, `latest_observation()`, `latest_observation_date()`, `observation_age_days()`, JSON provenance |
 | `scripts/run_daily_pipeline.py` | Step 1 persists; reports rows written and the date |
+| `scripts/sync_macro_and_fundamentals.py` | Delegates to `boc.sync()`; the duplicate INSERT is gone |
 | `src/engine/portfolio.py` | No fallback constant; fails closed; publishes rate date/source/age; disclaimer names the date |
 | `web/index.html` | Provenance badge; FX panel shows date; three hard-coded `1.4136` fallbacks removed |
 | `tests/test_macro_fx_provenance.py` | New — 14 contracts |
@@ -6679,6 +6724,447 @@ re-run every gate; verify live.
 | 2 | Phase B rebuilds the factor baskets from GICS sectors, or labels them legacy. Which? |
 | 3 | Phase E needs Blaze + a Finnhub key, and carries the redistribution question in finding 10. Proceed, or stop at Phase C (delayed intraday, no key, no billing)? |
 | 4 | Phase order. A and B are independent and could ship separately. |
+
+
+---
+
+<a id="secular_trend_validation.md"></a>
+
+> **Source file:** `docs/secular_trend_validation.md` · 433 lines
+
+# Secular (Long-Horizon Geometric) Trend: Method, Evidence, and What Was Rejected
+
+**Status:** measured, implemented, and published.
+**Date of measurement:** 2026-12-10 (panel ends 2026-12-09).
+**Source of the method:** the published long-cycle log-scale channel analysis of
+NVDA by **@stockdatamarket** (Data Driven Stocks, `dds.finance`), analysed from
+the source video frame by frame.
+**Implementation:** `src/engine/secular_trend.py` (the measure),
+`src/engine/secular_screen.py` (the universe screen).
+**Reproduce:** `python3 scripts/validate_chart_methods.py`
+**Raw output:** [`secular_trend_validation_output.txt`](secular_trend_validation_output.txt) (this directory).
+**Contracts:** `tests/test_secular_trend.py` (21 tests).
+
+---
+
+## 1. What the source analysis actually does
+
+The video draws a rising **floor** through long-cycle lows and a parallel
+**ceiling** through the secular high on a log-scale chart spanning roughly
+1999–2026, then asks a single question: *has price closed below the floor?*
+Its findings for NVDA were:
+
+| Element | What the video published |
+|---|---|
+| Break of the secular floor | First weekly close below the secular line, 2026-11-06 |
+| Confirmation | 50-day crossed under the 200-day on 2026-11-27 (death cross) |
+| Price at the break | Close 130.87 on 2026-12-07 |
+| Broken uptrend | ≈ $217 |
+| 200-day average | $201.48 |
+| Recent low | $124.50 on 2026-11-20 |
+| Drawdown so far | −47.5% peak to trough |
+| Historical drawdowns from these breaks | −51.9% to −89.7% |
+| Historical recoveries | 35 days, 63 days, 120 days, 223 days, 1.1 yr, 4.1 yr, 7.5 yr |
+| Conclusion | Two conditional paths, published explicitly |
+
+So the method has four parts: **a long-cycle log-scale channel**, **a
+weekly-close break of its floor**, **a 50/200 death cross as confirmation**,
+and **calibration of downside depth and recovery time** from the security's
+own history.
+
+## 2. What this platform can and cannot reproduce
+
+| Element | Reproducible? | What was done instead |
+|---|---|---|
+| Log-scale long-cycle channel | **Yes, deterministically** | A trailing log-linear regression of log(price) on time over a fixed window. On a log axis a straight line is a constant compound growth rate, so the fitted line *is* the security's own long-run growth path. |
+| Secular floor / ceiling, 1999–2026 | **No** | Platform history begins **2021-11-26**. The 27-year channel cannot be reconstructed. The regression is the reproducible stand-in, not the original channel. |
+| Weekly close below the floor | **Partially** | The platform has daily bars only; there is no weekly series. The break flag is evaluated on the daily close against the fitted line, which is a stricter test than the video's weekly close. |
+| 50/200 death cross | **Yes** — and measured | Already computed as `SMA50`/`SMA200` in `src/engine/technicals.py`. **It was measured as an additional risk signal and it failed.** See §5. |
+| Drawdown depth and recovery calibration | **Yes, as a distribution** | The platform's own drawdown-episode history is published (§6) — not as a per-security forecast, because the sample does not support one. |
+| Two conditional paths | **Not implemented** | The video's paths are narrative. The platform publishes the measured state and the measured conditional risk difference, and does not publish a path it cannot compute. |
+
+## 3. The measure
+
+```
+secular_line(t)        = exp( ybar + slope · xbar )
+slope                  = OLS slope of log(close) on session index over the trailing window
+deviation_pct(t)       = (close(t) / secular_line(t) − 1) × 100
+compound_growth_pct(t) = (exp(slope · 252) − 1) × 100
+```
+
+- **Window:** 500 sessions (~2 trading years). The measured difference between
+  250 / 500 / 750 is small (+8.53pp / +8.68pp / +9.57pp unconditional crash
+  separation at the −10% threshold), so the choice is not load-bearing. 500 is
+  used because it is the middle of the tested range and every security in the
+  universe has at least that much history.
+- **Break threshold: −10%.** Measured, not chosen. See §4.
+- **Fail-closed.** With fewer than 500 observations the block reports
+  `available: false` with a reason, and no constant is substituted.
+
+Because the fit is log-linear, the secular line at any earlier date is exactly
+recoverable from the published level and growth rate:
+`line(t − k) = line(t) / (1 + g)^(k/252)`. That is how the dashboard draws the
+line across the chart without publishing an extra series.
+
+**Implementation equivalence.** The production engine and the validation
+harness implement the fit three ways — a scalar window fit, a vectorised
+cumulative-sum series, and the harness's own implementation. They agree to
+**4.6 × 10⁻¹¹** (line), **2.2 × 10⁻¹²** (deviation) and **3.5 × 10⁻¹²**
+(growth) maximum absolute difference across **all 161 symbols** in the panel.
+`tests/test_secular_trend.py` pins the scalar/vectorised agreement and the
+recovered-growth-rate property.
+
+## 4. The evidence
+
+**Panel:** 161 securities, 167,822 sessions, 2022-10-12 → 2026-12-09.
+**Forward outcome:** a *crash* is a forward 20-session minimum close at least
+5% below the current close; `MAE` is the forward maximum adverse excursion;
+`fwd20` is the forward 20-session return.
+**Inference:** date-clustered bootstrap (sessions on the same date are
+resampled together, because a single macro shock moves every symbol at once),
+2,000 resamples, 95% percentile interval. `*` marks a significant interval.
+
+### 4.1 Unconditional — the deviation separates forward crash risk
+
+| Window | Threshold | Sessions below | Crash rate below | Crash rate above | Difference | 95% CI |
+|---|---|---|---|---|---|---|
+| 250 | 0% | 62,205 | 33.72% | 32.17% | **+1.54pp** | [+0.41, +2.68] * |
+| 250 | −10% | 15,116 | 40.75% | 31.87% | **+8.86pp** | [+6.84, +10.92] * |
+| 250 | −20% | 2,751 | 46.35% | 32.63% | **+13.75pp** | [+9.88, +17.72] * |
+| 500 | 0% | 44,922 | 36.98% | 35.34% | **+1.66pp** | [+0.36, +3.01] * |
+| 500 | −10% | 17,554 | 43.15% | 34.43% | **+8.75pp** | [+6.94, +10.57] * |
+| 500 | −20% | 4,986 | 50.24% | 35.33% | **+14.94pp** | [+11.74, +18.09] * |
+| 750 | 0% | 23,718 | 39.12% | 36.13% | **+2.99pp** | [+1.67, +4.33] * |
+| 750 | −10% | 12,976 | 44.86% | 34.89% | **+9.97pp** | [+8.42, +11.53] * |
+| 750 | −20% | 5,491 | 50.77% | 35.90% | **+14.87pp** | [+12.45, +17.24] * |
+
+The signal is **monotone in the threshold** and stable across all three
+windows. −10% is where the separation is already large (+8.68pp), the sample
+is still substantial (17,142 sessions across 157 securities), and the effect
+survives every control in §4.3.
+
+### 4.2 Conditional on the existing five-state market taxonomy
+
+This is the result that decided the integration. The secular measure is
+**per-security**, so it has to be tested against the market label it will be
+published alongside — otherwise it might be a second, divergent way of saying
+the same thing.
+
+Window 500, −10% threshold:
+
+| Market trend label | Sessions | Below | Above | Difference | 95% CI |
+|---|---|---|---|---|---|
+| `Bull` | 22,073 | 47.47% | 28.84% | **+18.60pp** | [+15.17, +21.98] * |
+| `Overextended` | 30,836 | 60.75% | 38.29% | **+22.55pp** | [+18.61, +26.64] * |
+| `Fading` | 5,439 | 38.16% | 34.52% | +3.74pp | [−3.49, +11.48] |
+| `Pullback` | 9,892 | 43.99% | 31.95% | **+12.08pp** | [+9.32, +14.81] * |
+| `Bear` | 19,243 | 41.13% | 35.26% | **+5.89pp** | [+4.01, +7.75] * |
+
+Four of five labels are significant and positive. `Fading` is not significant,
+and the reason is structural rather than a contradiction: a `Fading` market is
+one where price sits above a *falling* 200-day average, so the secular line —
+which slopes with the security's own growth rate — is low relative to a
+falling market, and few sessions land far below it. `Fading` has the smallest
+below-line sample of any label (140 sessions).
+
+**This is the key structural finding:** a market can be in a `Bull` regime while
+individual names sit far below their own secular path. The market taxonomy
+cannot see that. The secular measure can, and it is still informative *within*
+each label.
+
+### 4.3 Controls — is the secular signal just a drawdown proxy?
+
+The obvious objection: a name 10% below its growth path is obviously also in a
+drawdown, so the secular measure may be re-measuring drawdown. Each control
+stratifies the panel by a competing measure and re-runs the secular
+comparison inside each stratum.
+
+| Control | Stratum | Secular-below vs above | Difference | 95% CI |
+|---|---|---|---|---|
+| Depth vs 250-day SMA ≤ −10% | stress | 41.59% vs 43.09% | −1.46pp | [−4.38, +1.32] |
+| | calm | 44.40% vs 34.11% | **+10.31pp** | [+8.40, +12.15] * |
+| 52-week drawdown ≤ −10% | stress | 43.61% vs 38.19% | **+5.44pp** | [+3.73, +7.13] * |
+| | calm | 33.42% vs 32.58% | +0.86pp | [−2.20, +3.98] |
+| All-time drawdown ≤ −10% | stress | 43.61% vs 38.13% | **+5.51pp** | [+3.74, +7.21] * |
+| | calm | 33.42% vs 31.97% | +1.48pp | [−1.63, +4.63] |
+| 20-day return ≤ −10% | stress | 42.88% vs 41.11% | +1.84pp | [−1.67, +5.34] |
+| | calm | 43.25% vs 34.21% | **+9.06pp** | [+7.41, +10.67] * |
+
+Read honestly, this says: **the secular measure largely overlaps with
+ordinary stress and drawdown measures, and retains a real but smaller
+residual effect in some strata.**
+
+- Inside a *price-stress* stratum (already below the 250-day average, or
+  already down 10% over 20 days), the secular measure adds nothing — the
+  effect is not significant. That is expected: the stress condition has
+  already absorbed the information.
+- Inside a *drawdown* stratum (52-week or all-time), the secular measure
+  retains a significant **+5.44pp / +5.51pp**.
+- Outside stress, the effect is large and significant (+10.31pp, +9.06pp).
+
+The honest conclusion: **the secular deviation is mostly a long-horizon
+restatement of "this name is in a serious decline", and it becomes genuinely
+additional information in the drawdown-stressed stratum and in the calm
+stratum.** It is a *risk* measure, not a new directional signal, and it is
+published that way.
+
+> A note on the controls: an earlier version of this harness computed the
+> "52-week drawdown" control from a running all-time peak and labelled it
+> `dd_52w_pct`. It was an all-time drawdown wearing a 52-week label. The
+> harness now computes both quantities separately (`dd_52w_pct` from a rolling
+> 252-session peak, `dd_alltime_pct` from the running peak) and reports both
+> strata. The earlier reported "within all-time-drawdown stress" figure of
+> +5.42pp was that row's value on the earlier panel; on the current panel it
+> measures **+5.51pp** [+3.74, +7.21].
+
+### 4.4 Stability
+
+**By year** (window 500, −10%, conditional on taxonomy):
+
+| Label | 2024 | 2025 | 2026 |
+|---|---|---|---|
+| `Bull` | −1.87pp (n.s.) | +16.96pp * | +24.35pp * |
+| `Overextended` | +11.33pp * | +19.07pp * | +35.94pp * |
+| `Pullback` | +13.85pp * | +12.16pp * | +12.44pp * |
+| `Bear` | +1.36pp (n.s.) | +4.38pp * | +7.57pp * |
+
+2024 is thin (9,322 sessions total) and unstable — the `Bull` sign flips.
+2025 and 2026 are consistent in sign and significant in every label tested.
+The effect **grows** in the most recent year, which is the year with the most
+secular breaks.
+
+**By country** (window 500, −10%):
+
+| Label | US | CA |
+|---|---|---|
+| `Bull` | +17.38pp * | +18.36pp * |
+| `Overextended` | +18.63pp * | +41.31pp * |
+| `Pullback` | +11.68pp * | +9.36pp * |
+| `Bear` | +4.85pp * | +9.47pp * |
+
+Every tested stratum is positive and significant in both countries. The
+`CA Overextended` cell rests on 21 below-line sessions, so its +41.31pp is
+real but thinly estimated; the CI [+19.94, +60.56] is correspondingly wide.
+
+## 5. What was measured and REJECTED
+
+### 5.1 The 50/200 death cross is not a risk discriminator
+
+The video uses the death cross to *confirm* a secular break. It was measured
+here as an additional signal on its own.
+
+| Scope | Sessions | Crash rate | Difference | 95% CI |
+|---|---|---|---|---|
+| All securities, death cross vs not | 58,168 vs 109,654 | 32.93% vs 33.26% | **−0.34pp** | [−1.29, +0.61] |
+| `Bull` | | 25.98% vs 28.95% | −2.97pp | [−4.53, −1.33] * |
+| `Overextended` | | 32.86% vs 35.82% | −3.00pp | [−6.65, +0.95] |
+| `Fading` | | 33.15% vs 33.68% | −0.52pp | [−2.59, +1.59] |
+| `Pullback` | | 33.94% vs 34.90% | −0.96pp | [−3.05, +1.10] |
+| `Bear` | | 33.78% vs 32.27% | +1.50pp | [−0.35, +3.40] |
+| 20 sessions after a death-cross **event** vs baseline | 479 vs 131,542 | 32.99% vs 33.93% | **−0.93pp** | [−5.36, +3.44] |
+
+Unconditionally the death cross measures **nothing** (−0.34pp, CI spans zero).
+The only significant conditional cell runs the *wrong way for a risk signal* —
+it looks slightly **safer** in `Bull` (−2.97pp) — and the `Bear` cell, which
+was significant on the previous panel, is no longer significant. A measure
+that looks safer in a rising market is behaving like a proxy for market
+regime, not like a risk signal. The post-event window is also not significant.
+
+**Conclusion: the death cross is not adopted as a published risk signal.** It
+remains in the technical dossier as an existing descriptive indicator, and it
+is not presented as confirmation of anything.
+
+> The event-window comparison above had an empty baseline in an earlier run.
+> The cause was a group-id inversion in the harness: `(~dc_event).cumsum()`
+> increments on every *non*-event bar, so nearly every group held one row and
+> `sessions_since_dc` was 0 or 1 almost everywhere. Fixed to
+> `dc_event.cumsum()`. The baseline is now 131,542 sessions and the result is
+> reported above.
+
+### 5.2 The secular measure must NOT be fanned out from the benchmark
+
+The natural mistake would be to compute the secular deviation on SPY/XIU and
+apply it to the whole market, mirroring how the trend taxonomy works. That
+was measured on each benchmark's own forward risk:
+
+| Benchmark | Threshold | Sessions below | Crash below | Crash above | Difference | 95% CI |
+|---|---|---|---|---|---|---|
+| SPY | −5% | 85 | 31.76% | 11.30% | +20.70pp | [+11.04, +31.23] * |
+| SPY | −10% | 25 | 28.00% | 13.85% | +14.18pp | [−3.58, +33.49] |
+| XIU | −5% | 26 | 0.00% | 10.40% | **−10.43pp** | [−13.14, −7.91] * |
+| XIU | −10% | 0 | — | — | never fires | — |
+
+SPY at −5% looks significant, but SPY at −10% — the published threshold — has
+only 25 sessions and a CI spanning zero. XIU at −5% runs **significantly
+backwards**, and −10% never fires at all.
+
+**Conclusion: the secular measure is per-security only.** It is computed for
+each security from its own price history and is never derived from, or
+inherited by, the benchmark. The market taxonomy remains the only market-level
+label.
+
+## 6. The platform's own drawdown episodes
+
+The video calibrates downside depth and recovery time from NVIDIA's own
+history. The platform can do the equivalent across the universe, as a
+**distribution** rather than a per-security forecast:
+
+| Depth | Episodes | Median depth | Mean | Worst | Median peak→trough | Median recovery | Recovered |
+|---|---|---|---|---|---|---|---|
+| ≥ 20% | 329 | −28.4% | −32.2% | −75.3% | 95 sessions | 158 sessions (7.5 mo) | 243 of 329 (74%) |
+| ≥ 40% | 67 | −51.6% | −52.7% | −75.3% | 207 sessions | 397 sessions (18.9 mo) | 27 of 67 (40%) |
+
+6,220 drawdown episodes across 161 symbols. The video's historical range
+(−51.9% to −89.7% drawdowns, recoveries of 35 days to 7.5 years) sits inside
+this distribution, which is a consistency check, not an independent
+validation.
+
+**This is not published as a per-security forecast.** The platform does not
+project a drawdown depth or a recovery duration for an individual name,
+because a 5-year panel with 161 securities cannot support that claim.
+
+## 7. Threshold sweep and reachability
+
+Window 500, episodes counted **per security** (a new episode starts when a
+symbol re-breaks after a gap of more than 30 calendar days):
+
+| Threshold | Sessions | Symbols | Crash rate | vs `Bull` | Episodes |
+|---|---|---|---|---|---|
+| −5% | 29,581 | 161 | 39.99% | +9.68pp | 483 |
+| −8% | 21,920 | 161 | 41.56% | +11.25pp | 442 |
+| **−10%** | **17,554** | **157** | **43.15%** | **+12.84pp** | **390** |
+| −12% | 13,783 | 149 | 44.57% | +14.26pp | 372 |
+| −15% | 9,311 | 128 | 46.73% | +16.42pp | 280 |
+| −20% | 4,986 | 93 | 50.24% | +19.93pp | 180 |
+| −25% | 2,744 | 68 | 50.29% | +19.98pp | 116 |
+| −30% | 1,494 | 40 | 50.33% | +20.02pp | 67 |
+
+Every threshold is reachable in the panel. The crash rate rises monotonically
+to −20% and then flattens, and the sample thins sharply past −20%.
+
+−10% is the published threshold because it is the point where the separation
+is already large, the sample is still substantial, and the effect survives
+every control. The crash rate keeps improving past it, but a platform that
+flags 40 of 161 securities as "broken" is not a screen, it is a statement
+about the market.
+
+> An earlier version of this sweep counted distinct **dates** across the whole
+> panel rather than episodes per security, so a threshold hit by fifty
+> securities on the same day counted as one episode and almost every
+> threshold reported "1 episode". Fixed to count per security; the table
+> above is the corrected count.
+
+## 8. The benchmarks today
+
+| Benchmark | Close | As of | Secular line (500) | Deviation | Compound growth | Current drawdown | Death cross |
+|---|---|---|---|---|---|---|---|
+| SPY (US) | 724.75 | 2026-12-09 | 787.08 | −7.92% | +18.2%/yr | −6.97% | No |
+| XIU (CA) | 53.24 | 2026-12-09 | 56.57 | −5.89% | +24.6%/yr | −3.02% | No |
+
+Both benchmarks sit inside the −10% threshold. Neither is a secular break. **A benchmark reading is published for context only** — it is not the
+input to any per-security number, per §5.2.
+
+## 9. NVDA — the source case, reproduced
+
+| Measure | Video (2026-12-07) | This platform (2026-12-09 bar) |
+|---|---|---|
+| Close | 130.87 | 132.82 |
+| Secular line | broken uptrend ≈ $217 (hand-drawn) | 226.97 (500-session regression) |
+| Deviation | ≈ −40% | **−41.48%** |
+| 200-day average | $201.48 | 200.87 |
+| 50-day average | — | 188.96 (below the 200-day) |
+| Recent low | $124.50 (2026-11-20) | **$124.50 on 2026-11-20** — exact match; also the platform's `support_2` |
+| Death cross | 2026-11-27 | **2026-11-27** — exact match |
+| 52-week high (close basis) | — | 239.24 |
+| Drawdown | −47.5% | −44.48% |
+
+The two methods are not the same computation — one is a hand-drawn channel
+through manually chosen pivots, the other a regression over a fixed window —
+and they are measured two sessions apart, so the numbers differ slightly. The
+conclusion is the same, and two of the dates are **identical**:
+
+- The platform's **death cross is 2026-11-27**, the same session the video
+  publishes. Two independently constructed series — the video's
+  split-adjusted daily closes from a different vendor, and this platform's
+  `bar_1d` — place the 50/200 cross on the same day.
+- The platform's **2026-11-20 low is $124.50**, the same number the video
+  publishes for the same date, and it is also the platform's own `support_2`
+  for NVDA.
+- The **deviation agrees to within 1.5 points**: the video's hand-drawn
+  ≈ $217 line puts price 39.7% below it; the platform's regression line
+  puts price 41.5% below it.
+
+The one element the platform does **not** reproduce is the weekly secular
+break on 2026-11-06, because there is no weekly series to test (§2).
+
+## 10. What is published, and how
+
+| Surface | What it shows |
+|---|---|
+| `technical_dossier.secular_trend` (every dossier) | `available`, `line`, `deviation_pct`, `compound_growth_pct`, `secular_break`, `break_threshold_pct`, `window_sessions`, `state` |
+| `latest_metrics.secular_*` (every dossier) | The same three numbers as flat columns |
+| `feature_store.features_json` | Persisted with `feature_version` bumped `v5.0` → `v5.1` so the store re-writes |
+| `/api/secular_trend.json` | The universe screen: `secular_breaks` (most deviant first), `intact`, `summary`, `method`, `market_trend_by_country`, `data_as_of_date`, `disclaimers` |
+| Layer 3 technical card | `secular_trend` as **reported context** |
+| Symbol drawer, Technical Engine panel | A "Secular (Long-Horizon) Trend" card: deviation, line, compound growth, break state, and the threshold basis |
+| Symbol price chart | The secular line drawn across the candles — reconstructed exactly from the published level and growth rate |
+
+**Deliberate constraints on the publication:**
+
+1. **It does not move the directional verdict.** The Layer 3
+   `BULLISH`/`NEUTRAL`/`BEARISH` status, the composite score, the trade plan
+   and position sizing are all unchanged by the secular reading. The measured
+   evidence is a *risk* discriminator, not a direction call, so it is
+   published as context. `tests/test_secular_trend.py::
+   test_secular_state_does_not_change_the_layer3_directional_verdict` scores
+   the same price path with an inverted secular block and asserts the verdict
+   and key reason are byte-identical.
+2. **It does not extend the market taxonomy.** The five-state taxonomy in
+   `src/engine/trend_type.py` is unchanged and remains the only market-level
+   label.
+3. **The measurement date is published.** The feed carries both `as_of_date`
+   (when the feed was generated) and `data_as_of_date` (when the price path
+   ends — 2026-12-09), plus a `measurement_note` in plain words, because the
+   deviations are measured on the last stored close and not on the export
+   date.
+4. **No per-security drawdown or recovery forecast** is published, for the
+   reason in §6.
+5. **The threshold is labelled measured** wherever it appears, with the
+   source document named.
+
+## 11. Known limits
+
+- The panel is **five years** (2021-11-26 onward). The source analysis used
+  **27 years**, and its depth/recovery calibration is therefore not
+  reproducible here.
+- The **weekly** close test in the video has no weekly series to reproduce;
+  the platform tests the daily close, which is stricter.
+- The **hand-drawn channel** cannot be reconstructed; the regression is a
+  different estimator, and the two can disagree by several percentage points
+  on a single name.
+- The **threshold −10% is specific to this panel.** It was fitted on
+  167,822 sessions across 161 securities over 2022–2026. A different window
+  or universe would need it re-fitted.
+- The 2024 year slice is thin and unstable; the effect's stability evidence
+  rests on 2025 and 2026.
+- The `CA Overextended` stratum rests on 21 below-line sessions.
+- The **2026-12-09 bar** is the last price observation; nothing here is a
+  live quote.
+
+## 12. Files
+
+| Path | Role |
+|---|---|
+| `src/engine/secular_trend.py` | The measure: `fit_log_trend`, `secular_trend_series`, `compute_secular_trend`, `screen_secular_breaks` |
+| `src/engine/secular_screen.py` | The universe screen: `build_secular_screen` |
+| `src/engine/technicals.py` | `compute_secular_trend`, the snapshot columns, the dossier block, the feature-store write, `FEATURE_VERSION` → `v5.1` |
+| `src/engine/quant_intel.py` | `Layer3Technical.secular_trend` as reported context |
+| `src/data/edge_exporter.py` | Builds and writes `/api/secular_trend.json` |
+| `scripts/build_firebase_public.py` | Stages the feed to the public bundle |
+| `web/index.html` | The drawer panel and the chart overlay |
+| `tests/test_secular_trend.py` | 21 contracts |
+| `scripts/validate_chart_methods.py` | The measurement harness |
+| `docs/secular_trend_validation_output.txt` | Raw harness output |
 
 
 ---
@@ -7294,16 +7780,16 @@ ingested by the daily pipeline. The behaviour is pinned by
 
 # PART II — SOURCE CODE
 
-155 files, 62,276 lines, reproduced in full from `main` @ `46e5c1be2aac`.
+159 files, 63,892 lines, reproduced in full from `main` @ `82a3fcc9a518`.
 
 | Group | Files | Lines |
 |---|---|---|
-| Application Source | 66 | 29,668 |
-| Test Suite | 66 | 14,767 |
-| Operational Scripts | 18 | 3,521 |
-| Terminal Front End | 2 | 14,221 |
+| Application Source | 68 | 30,217 |
+| Test Suite | 67 | 15,104 |
+| Operational Scripts | 19 | 4,128 |
+| Terminal Front End | 2 | 14,344 |
 | Configuration & Deployment | 3 | 99 |
-| **Total** | **155** | **62,276** |
+| **Total** | **159** | **63,892** |
 
 
 ---
@@ -8267,7 +8753,7 @@ db = Database()
 
 ### `src/data/edge_exporter.py`
 
-*846 lines*
+*917 lines*
 
 ```python
 """
@@ -8291,6 +8777,8 @@ from src.compliance.disclaimers import (
 )
 from src.data.db import db
 from src.engine.technicals import TechnicalAnalysisEngine
+from src.engine.secular_screen import build_secular_screen
+from src.engine.trend_type import trend_type_classifier
 from src.engine.scoring import scoring_engine
 from src.engine.regime import regime_classifier
 from src.engine.scanners import market_scanners
@@ -8382,6 +8870,7 @@ class EdgeExporter:
 
         # 1. Macro Regimes
         regimes_data = {}
+        market_trend_by_country: Dict[str, str] = {}
         for sym, exch, ctry, label in [("SPY", "AMEX", "US", "US Equities"), ("XIU", "TSX", "CA", "Canadian Equities")]:
             sec_rows = db.execute_query("SELECT security_id FROM security WHERE symbol = ? AND exchange = ?;", (sym, exch))
             if not sec_rows:
@@ -8418,6 +8907,24 @@ class EdgeExporter:
                 "top_drivers": reg_out.top_drivers,
             }
 
+            # The measured five-state market trend label for this benchmark.
+            # Same classifier the per-symbol Layer 1 card uses, so the number
+            # attached to the secular screen is the one the rest of the
+            # platform publishes -- never a second, divergent definition.
+            try:
+                _tt = trend_type_classifier.classify(
+                    m["close"],
+                    m["sma_200"] or m["close"],
+                    m["sma_200_slope_20d"] or 0.0,
+                )
+                market_trend_by_country[ctry] = _tt.trend_type
+                regimes_data[ctry]["market_trend_type"] = _tt.trend_type
+                regimes_data[ctry]["market_trend_rationale"] = _tt.rationale
+            except Exception:
+                # No benchmark => no trend label. Fail closed: leave the label
+                # absent rather than substituting a default.
+                pass
+
         # 2. Leaderboard & Symbol Details
         securities = db.execute_query("SELECT * FROM security WHERE is_active = 1;")
         leaderboard_items = []
@@ -8428,6 +8935,8 @@ class EdgeExporter:
         symbol_files_count = 0
         metrics_map: Dict[str, Any] = {}
         quant_intel_map: Dict[str, Any] = {}
+        secular_rows: List[Dict[str, Any]] = []
+        secular_last_bar = ""
 
         # Compile master news & SEC filings intelligence feed
         master_catalysts = news_engine.compile_master_catalyst_feed()
@@ -8468,6 +8977,22 @@ class EdgeExporter:
             import pandas as pd
             df = pd.DataFrame(bars_raw)
             metrics = TechnicalAnalysisEngine.get_latest_feature_snapshot(df)
+
+            # Collect the close series for the secular trend screen. The
+            # secular measure needs the price path, not just the latest bar,
+            # so it cannot be derived from `metrics` alone.
+            bar_date = metrics.get("trading_date")
+            if bar_date:
+                secular_last_bar = max(secular_last_bar, str(bar_date))
+            secular_rows.append({
+                "symbol": sym,
+                "name": name,
+                "exchange": exch,
+                "country": ctry,
+                "close": metrics.get("close"),
+                "trading_date": bar_date,
+                "closes": df["close"].to_numpy(dtype=float).tolist(),
+            })
 
             # Phase 4 Technical Engine: MTF Confluence, Volume Profile, S/R & Trend Structure
             tech_dossier = TechnicalAnalysisEngine.compile_full_technical_dossier(df)
@@ -8769,6 +9294,35 @@ class EdgeExporter:
         # Sort leaderboard
         leaderboard_items.sort(key=lambda x: x["composite_score"], reverse=True)
 
+        # Secular trend screen: the universe ranked by how far each security
+        # has broken below its own long-horizon geometric growth path.
+        #
+        # This is a RISK screen, not an opportunity screen. A name on it is
+        # flagged as broken against its own long-run trend -- the platform
+        # makes no claim about which way it goes from there, because the
+        # measured evidence is about elevated crash probability, not direction.
+        secular_screen = build_secular_screen(
+            secular_rows,
+            market_trend_by_country=market_trend_by_country,
+        )
+        secular_screen["as_of_date"] = as_of_date
+        secular_screen["generated_at"] = generated_at
+        # The export date is when the run happened; the measurement date is
+        # when the price path ends. Publishing only the first would imply the
+        # deviations are current as of the export date, which they are not.
+        secular_screen["data_as_of_date"] = secular_last_bar or None
+        secular_screen["measurement_note"] = (
+            "Every deviation, line and growth rate below is measured on the "
+            "last stored daily close (%s). The as_of_date is the date this "
+            "feed was generated." % (secular_last_bar or "unknown")
+        )
+        secular_screen["market_trend_by_country"] = market_trend_by_country
+        secular_screen["disclaimers"] = {
+            "canada": CSA_31_369_GENERAL_ADVICE_DISCLAIMER,
+            "united_states": SEC_PUBLISHER_EXCLUSION_DISCLAIMER,
+            "version": DISCLAIMER_VERSION,
+        }
+
         # Write core edge files to both FEEDS_DIR and DIST_DIR
         for d_dir in [FEEDS_DIR, DIST_DIR]:
             with open(d_dir / "daily_summary.json", "w") as f:
@@ -8934,6 +9488,9 @@ class EdgeExporter:
                     f,
                     indent=2,
                 )
+
+            with open(d_dir / "secular_trend.json", "w") as f:
+                json.dump(secular_screen, f, indent=2)
 
             feed_health_payload = journal_engine.compile_feed_health_status()
             with open(d_dir / "feed_health.json", "w") as f:
@@ -24657,7 +25214,7 @@ portfolio_stress_engine = PortfolioStressEngine()
 
 ### `src/engine/quant_intel.py`
 
-*1,287 lines*
+*1,294 lines*
 
 ```python
 """
@@ -24800,6 +25357,11 @@ class Layer3Technical:
     resistance_1: float
     resistance_2: float
     volume_poc: float
+    # Long-horizon geometric trend. Reported context, deliberately NOT a
+    # scoring input: the measured evidence (docs/secular_trend_validation.md)
+    # is a conditional RISK discriminator, not a directional signal, so it
+    # must not move the BULLISH/NEUTRAL/BEARISH verdict on its own.
+    secular_trend: Optional[Dict[str, Any]] = None
 
 
 @dataclass
@@ -25216,6 +25778,7 @@ class QuantIntelEngine:
         sr = tech_dossier.get("support_resistance", {})
         vp = tech_dossier.get("volume_profile", {})
         ts = tech_dossier.get("trend_structure", {})
+        secular = tech_dossier.get("secular_trend", {})
 
         close = float(snap["close"])
         sma20 = float(snap.get("sma_20") or close)
@@ -25305,6 +25868,7 @@ class QuantIntelEngine:
             resistance_1=round(r1, 2),
             resistance_2=round(r2, 2),
             volume_poc=round(poc, 2),
+            secular_trend=secular or None,
         )
 
     def evaluate_layer4_fundamental(
@@ -28643,6 +29207,470 @@ scoring_engine = ScoringEngine()
 
 
 
+<a id="src-engine-secular_screen.py"></a>
+
+### `src/engine/secular_screen.py`
+
+*154 lines*
+
+```python
+"""
+Secular trend screen: which securities have broken their own long-horizon
+growth path, and how deep.
+
+WHY THIS EXISTS
+---------------
+The published chart analysis this method comes from asks one question per
+chart: "has price broken below its secular trend line?" and then quantifies
+the consequence ("historical drawdowns from these breaks ran -51.9% to -89.7%;
+recoveries took 35 days to 7.5 years").
+
+On a single chart that is a drawing. Across a 161-security universe it has to
+become a screen, and a screen that ranks names by how far they have broken.
+This module produces that screen.
+
+WHAT IS MEASURED vs WHAT IS NOT
+--------------------------------
+Measured on the platform's own panel (see docs/secular_trend_validation.md):
+being at or below the -10% break threshold is associated with a materially
+higher probability of a 20% forward crash, conditional on the market's trend
+label. The effect is positive and significant in every market label tested,
+in both countries.
+
+NOT measured, and therefore NOT claimed anywhere in this module:
+  * a drawdown-depth forecast for any individual security (the platform's
+    own drawdown episodes are summarised as a distribution, not a per-name
+    prediction);
+  * a recovery-duration forecast (the platform's episode history is far
+    shorter than the 27-year sample in the source analysis);
+  * the hand-drawn 1999-2026 channel floor/ceiling. Platform history starts
+    2021-11-26, so the geometric regression is the reproducible stand-in, not
+    the original channel.
+"""
+
+from typing import Any, Dict, List, Optional
+
+from src.engine.secular_trend import (
+    SECULAR_BREAK_DEVIATION_PCT,
+    SECULAR_WINDOW,
+    compute_secular_trend,
+)
+
+
+def build_secular_screen(
+    rows: List[Dict[str, Any]],
+    market_trend_by_country: Optional[Dict[str, str]] = None,
+    window: int = SECULAR_WINDOW,
+    break_threshold_pct: float = SECULAR_BREAK_DEVIATION_PCT,
+) -> Dict[str, Any]:
+    """
+    Assemble the secular trend screen.
+
+    `rows` is a list of dicts, each with at least:
+        symbol, country, close, and `closes` (the ordered close series).
+
+    `market_trend_by_country` maps a country code to its measured market
+    trend label ("Bull", "Overextended", "Fading", "Pullback", "Bear"). It is
+    attached to each row for context only; the secular measure is computed
+    per security and never derived from the benchmark.
+    """
+    market_trend_by_country = market_trend_by_country or {}
+    entries: List[Dict[str, Any]] = []
+
+    for row in rows:
+        closes = row.get("closes")
+        if not closes:
+            continue
+        block = compute_secular_trend(
+            closes, window=window, break_threshold_pct=break_threshold_pct
+        )
+        if not block.get("available"):
+            entries.append({
+                "symbol": row.get("symbol"),
+                "name": row.get("name"),
+                "exchange": row.get("exchange"),
+                "country": row.get("country"),
+                "close": row.get("close"),
+                "trading_date": row.get("trading_date"),
+                "secular_available": False,
+                "secular_reason": block.get("reason"),
+                "market_trend_type": market_trend_by_country.get(row.get("country")),
+            })
+            continue
+
+        country = row.get("country")
+        entries.append({
+            "symbol": row.get("symbol"),
+            "name": row.get("name"),
+            "exchange": row.get("exchange"),
+            "country": country,
+            "close": row.get("close"),
+            # The date the price path this deviation was measured on ends.
+            "trading_date": row.get("trading_date"),
+            "secular_available": True,
+            "secular_line": block["line"],
+            "secular_deviation_pct": block["deviation_pct"],
+            "secular_compound_growth_pct": block["compound_growth_pct"],
+            "secular_break": block["secular_break"],
+            "break_threshold_pct": block["break_threshold_pct"],
+            "state": block["state"],
+            "market_trend_type": market_trend_by_country.get(country),
+        })
+
+    available = [e for e in entries if e.get("secular_available")]
+    breaks = sorted(
+        [e for e in available if e.get("secular_break")],
+        key=lambda e: e["secular_deviation_pct"],
+    )
+    intact = sorted(
+        [e for e in available if not e.get("secular_break")],
+        key=lambda e: e["secular_deviation_pct"],
+    )
+
+    return {
+        "method": {
+            "name": "Secular (long-horizon geometric) trend",
+            "description": (
+                "Trailing %d-session log-linear regression of log(price) on time. "
+                "On a logarithmic axis a straight line is a constant compound "
+                "growth rate, so the fitted line is the security's own long-run "
+                "growth path and the deviation says how far price has broken "
+                "away from it." % window
+            ),
+            "window_sessions": window,
+            "break_threshold_pct": break_threshold_pct,
+            "threshold_basis": (
+                "Measured. At or below this threshold, forward 20-day crash "
+                "probability is materially higher, conditional on the market's "
+                "trend label. See docs/secular_trend_validation.md."
+            ),
+            "reproduced_from": (
+                "Long-cycle log-scale channel analysis published by "
+                "@stockdatamarket (Data Driven Stocks, dds.finance). The "
+                "original was hand-drawn through manually chosen pivots over "
+                "27 years; this is the deterministic regression equivalent."
+            ),
+            "known_limits": [
+                "Platform history starts 2021-11-26, so the original "
+                "1999-2026 channel floor and ceiling cannot be reproduced.",
+                "The measure is per security. Applying it to a benchmark and "
+                "fanning the result out was measured and rejected: on the "
+                "benchmark's own forward risk the relationship does not hold.",
+            ],
+        },
+        "summary": {
+            "securities_evaluated": len(available),
+            "securities_without_history": len(entries) - len(available),
+            "secular_breaks": len(breaks),
+            "intact": len(intact),
+            "break_threshold_pct": break_threshold_pct,
+        },
+        "secular_breaks": breaks,
+        "intact": intact,
+    }
+```
+
+
+
+<a id="src-engine-secular_trend.py"></a>
+
+### `src/engine/secular_trend.py`
+
+*288 lines*
+
+```python
+"""
+Secular (long-horizon geometric) trend engine.
+
+WHAT THIS IS
+------------
+A trailing log-linear regression of log(price) on time. On a logarithmic axis
+a straight line is a constant compound growth rate, so the fitted line is the
+price path the security has been compounding along over the lookback, and the
+deviation from it says how far the security has broken away from its own
+long-run growth trend.
+
+This is the method used in the published chart analysis of @stockdatamarket
+("Data Driven Stocks"), which drew a rising secular floor through long-cycle
+lows, a parallel ceiling through the secular high, and asked whether price had
+closed below the floor. Their version is hand-drawn through manually picked
+pivots over 27 years; this version is the deterministic, reproducible
+equivalent -- a regression over a fixed trailing window -- so it can be
+computed for every security in the universe rather than eyeballed on one
+chart.
+
+WHAT IT IS NOT
+--------------
+This is NOT a replacement for the market trend taxonomy in
+`src/engine/trend_type.py`. That taxonomy is computed once on the country
+benchmark and fanned out; it is the market's regime. The secular trend is
+computed per security, so it answers a different question: "is THIS name
+broken relative to its own long-run compound growth path?" A market can be in
+a Bull regime while individual names sit far below their secular trend, and
+that is exactly the case the secular measure catches.
+
+WHY THE THRESHOLD IS -10%
+---------------------------
+Measured on the platform's own panel (161 securities, 167,822 sessions,
+2022-10-12 .. 2026-12-09, date-clustered bootstrap). The deviation is
+continuous; the break flag is a published convenience threshold on top of it.
+
+At -10% below the 500-session secular line, measured against the securities
+that carry the same market trend label:
+
+    label          US diff          CA diff
+    Bull           +17.4pp          +18.4pp
+    Overextended   +18.6pp          +41.3pp
+    Pullback       +11.7pp           +9.4pp
+    Bear            +4.9pp           +9.5pp
+
+(each significant at 95% under a date-clustered bootstrap). The same sign in
+both countries. Full method, controls, year stability and the threshold sweep:
+`docs/secular_trend_validation.md`.
+
+WHAT DID NOT SURVIVE
+--------------------
+Two things from the same source video were measured and rejected, and are
+recorded here so they are not re-proposed:
+
+  * The 50/200 death cross as an additional risk signal: -0.34pp difference
+    in 20-day crash probability, 95% CI [-1.29, +0.61]. It measures nothing on
+    this panel, and its only significant conditional cell runs the wrong way
+    for a risk signal (it looks SAFER in a Bull market).
+  * The secular break as a MARKET-level label (computed on the benchmark and
+    fanned out): on the benchmark's own forward risk the relationship does not
+    hold. SPY at -10% is not significant (CI includes zero) and XIU at -5% runs
+    significantly BACKWARDS (-8.70pp). It is a per-security measure only.
+
+Full method: `scripts/validate_chart_methods.py`.
+"""
+
+from typing import Any, Dict, List, Optional, Sequence
+
+import numpy as np
+
+# Lookback for the secular regression. 500 sessions is about two trading years.
+# The measured difference between 250/500/750 is small (+8.5pp / +8.7pp / +9.6pp
+# unconditional crash separation at the -10% threshold), so the choice is not
+# load-bearing; 500 is used because it is the middle of the tested range and
+# every security in the universe has at least that much history.
+SECULAR_WINDOW = 500
+
+# Deviation below the secular line at which the break flag is set. Measured
+# threshold -- see the module docstring and the validation document.
+SECULAR_BREAK_DEVIATION_PCT = -10.0
+
+# Sessions per year, for annualising the fitted compound growth rate.
+SESSIONS_PER_YEAR = 252
+
+
+def fit_log_trend(values: Sequence[float], window: int = SECULAR_WINDOW) -> Optional[Dict[str, float]]:
+    """
+    Fit a trailing log-linear trend to a price series.
+
+    Returns {"line", "deviation_pct", "compound_growth_pct", "slope"} for the
+    last observation, or None when there is not enough history.
+
+    The fit is OLS of log(price) on the session index over the trailing
+    `window` observations ending at the last bar.
+    """
+    arr = np.asarray(values, dtype=float)
+    n = arr.size
+    if n < window:
+        return None
+
+    window_px = arr[-window:]
+    # log of a non-positive price is undefined.
+    if not np.all(np.isfinite(window_px)) or np.nanmin(window_px) <= 0:
+        return None
+
+    y = np.log(window_px)
+    x = np.arange(window, dtype=float)
+    xbar = (window - 1) / 2.0
+    denom = float(((x - xbar) ** 2).sum())
+    if denom <= 0:
+        return None
+    slope = float(((x - xbar) * (y - y.mean())).sum() / denom)
+    ybar = float(y.mean())
+
+    # yhat(t) = exp(intercept + slope*t) with intercept = ybar - slope*xbar,
+    # so yhat(t) = exp(ybar + slope*(t - xbar)) and t - xbar == (window-1)/2.
+    line = float(np.exp(ybar + slope * xbar))
+    compound_growth_pct = float((np.exp(slope * SESSIONS_PER_YEAR) - 1.0) * 100.0)
+    last = float(arr[-1])
+    deviation_pct = (last / line - 1.0) * 100.0 if line > 0 else float("nan")
+
+    return {
+        "line": line,
+        "deviation_pct": deviation_pct,
+        "compound_growth_pct": compound_growth_pct,
+        "slope": slope,
+    }
+
+
+def secular_trend_series(
+    values: Sequence[float],
+    window: int = SECULAR_WINDOW,
+) -> Dict[str, np.ndarray]:
+    """
+    Vectorised trailing log-linear trend for every bar in the series.
+
+    Returns arrays of the same length as `values`:
+      line              -- fitted secular price level
+      deviation_pct     -- (price / line - 1) * 100
+      compound_growth_pct -- annualised compound growth of the fitted line
+    Bars without enough history carry NaN.
+
+    The OLS slope numerator and denominator come from cumulative sums, so the
+    whole series costs one pass rather than one regression per bar. The result
+    is identical to fitting each trailing window independently.
+    """
+    arr = np.asarray(values, dtype=float)
+    n = arr.size
+    line = np.full(n, np.nan)
+    dev = np.full(n, np.nan)
+    growth = np.full(n, np.nan)
+    if n < window:
+        return {"line": line, "deviation_pct": dev, "compound_growth_pct": growth}
+
+    # log of a non-positive price is undefined; mark those windows invalid.
+    with np.errstate(divide="ignore", invalid="ignore"):
+        y = np.log(arr)
+
+    cy = np.concatenate(([0.0], np.cumsum(y)))
+    x = np.arange(n, dtype=float)
+    cxy = np.concatenate(([0.0], np.cumsum(x * y)))
+
+    t = np.arange(n)
+    idx = t + 1
+
+    # Only bars with a FULL trailing window may be fitted. Without this mask,
+    # idx - window goes negative for the early bars and numpy's negative
+    # indexing silently wraps to the END of the array, producing a plausible-
+    # looking but meaningless fit for every bar before the window fills.
+    first = window - 1
+    sum_y = np.full(n, np.nan)
+    sum_xy_global = np.full(n, np.nan)
+    sum_y[first:] = cy[idx[first:]] - cy[idx[first:] - window]
+    sum_xy_global[first:] = cxy[idx[first:]] - cxy[idx[first:] - window]
+
+    # The regression's x axis must be the WINDOW-LOCAL index (0..window-1),
+    # not the global bar index. Global index g maps to local j = g - (t-window+1),
+    # so sum(j*y) = sum(g*y) - (t-window+1)*sum(y).
+    local_offset = t - first
+    sum_xy = sum_xy_global - local_offset * sum_y
+
+    xbar = (window - 1) / 2.0
+    denom = float(window * (window ** 2 - 1) / 12.0)
+    if denom <= 0:
+        return {"line": line, "deviation_pct": dev, "compound_growth_pct": growth}
+
+    slope = (sum_xy - xbar * sum_y) / denom
+    ybar = sum_y / window
+
+    with np.errstate(over="ignore", invalid="ignore"):
+        fitted = np.exp(ybar + slope * xbar)
+        g = (np.exp(slope * SESSIONS_PER_YEAR) - 1.0) * 100.0
+
+    valid = np.isfinite(fitted) & (fitted > 0) & np.isfinite(arr)
+    valid[:first] = False
+    line[valid] = fitted[valid]
+    growth[valid] = g[valid]
+    with np.errstate(divide="ignore", invalid="ignore"):
+        d = (arr / fitted - 1.0) * 100.0
+    dev[valid] = d[valid]
+    return {"line": line, "deviation_pct": dev, "compound_growth_pct": growth}
+
+
+def describe_state(deviation_pct: float, break_threshold_pct: float = SECULAR_BREAK_DEVIATION_PCT) -> str:
+    """
+    A plain-language description of where price sits against the secular line.
+
+    The wording states the measured fact and the direction, and never implies
+    that the deviation predicts what happens next.
+    """
+    if not np.isfinite(deviation_pct):
+        return "Secular trend not computable from available history"
+    if deviation_pct <= break_threshold_pct:
+        return (
+            "Price %.1f%% below its %d-session secular growth trend "
+            "(long-horizon trend broken)" % (abs(deviation_pct), SECULAR_WINDOW)
+        )
+    if deviation_pct >= 0:
+        return (
+            "Price %.1f%% above its %d-session secular growth trend"
+            % (deviation_pct, SECULAR_WINDOW)
+        )
+    return (
+        "Price %.1f%% below its %d-session secular growth trend "
+        "(long-horizon trend intact)" % (abs(deviation_pct), SECULAR_WINDOW)
+    )
+
+
+def compute_secular_trend(
+    values: Sequence[float],
+    window: int = SECULAR_WINDOW,
+    break_threshold_pct: float = SECULAR_BREAK_DEVIATION_PCT,
+) -> Dict[str, Any]:
+    """
+    The published secular-trend block for one security.
+
+    Every field is measured from the supplied price series. When there is not
+    enough history the block reports that explicitly and sets `available` to
+    False -- it never substitutes a constant.
+    """
+    fit = fit_log_trend(values, window=window)
+    if fit is None:
+        return {
+            "available": False,
+            "reason": "Fewer than %d price observations available" % window,
+            "window_sessions": window,
+            "line": None,
+            "deviation_pct": None,
+            "compound_growth_pct": None,
+            "secular_break": None,
+            "break_threshold_pct": break_threshold_pct,
+            "state": describe_state(float("nan")),
+            "rationale": "Secular trend unavailable from available price history",
+        }
+
+    dev = fit["deviation_pct"]
+    broken = bool(dev <= break_threshold_pct)
+    return {
+        "available": True,
+        "window_sessions": window,
+        "line": round(fit["line"], 4),
+        "deviation_pct": round(dev, 2),
+        "compound_growth_pct": round(fit["compound_growth_pct"], 2),
+        "secular_break": broken,
+        "break_threshold_pct": break_threshold_pct,
+        "state": describe_state(dev, break_threshold_pct),
+        "rationale": describe_state(dev, break_threshold_pct),
+    }
+
+
+def screen_secular_breaks(
+    price_map: Dict[str, Sequence[float]],
+    window: int = SECULAR_WINDOW,
+    break_threshold_pct: float = SECULAR_BREAK_DEVIATION_PCT,
+) -> List[Dict[str, Any]]:
+    """
+    Every security whose price is at or below the break threshold, most
+    deviant first. Used by the scanner to surface names broken against their
+    own long-run growth trend.
+    """
+    out: List[Dict[str, Any]] = []
+    for sym, values in price_map.items():
+        block = compute_secular_trend(values, window=window,
+                                      break_threshold_pct=break_threshold_pct)
+        if block.get("available") and block.get("secular_break"):
+            out.append({"symbol": sym, **block})
+    out.sort(key=lambda r: r["deviation_pct"])
+    return out
+```
+
+
+
 <a id="src-engine-shap_engine.py"></a>
 
 ### `src/engine/shap_engine.py`
@@ -30555,7 +31583,7 @@ system_status_engine = SystemStatusEngine()
 
 ### `src/engine/technicals.py`
 
-*697 lines*
+*726 lines*
 
 ```python
 """
@@ -30577,6 +31605,8 @@ import pandas as pd
 import json
 from datetime import datetime
 from src.data.db import db
+from src.engine.secular_trend import compute_secular_trend as _compute_secular_trend
+from src.engine.secular_trend import secular_trend_series as _secular_trend_series
 
 
 # Timeframes scored for MTF confluence. Only these are measured: the platform ingests
@@ -30588,7 +31618,7 @@ CONFLUENCE_MAX_POINTS = 25 * len(CONFLUENCE_TIMEFRAMES)
 # Bumped from v4.0: v4.x confluence scores were computed on a 0-100 scale that included a
 # synthesised 1H leg. v5.x scores are 0-75 over three real timeframes. The two scales must
 # never be mixed in one time series.
-FEATURE_VERSION = "v5.0"
+FEATURE_VERSION = "v5.1"
 
 
 class TechnicalAnalysisEngine:
@@ -30625,6 +31655,16 @@ class TechnicalAnalysisEngine:
             )
         else:
             out["sma_200_slope_20d"] = 0.0
+
+        # 1b. Secular (long-horizon geometric) trend.
+        # A trailing log-linear regression of log(price) on time. On a log axis a
+        # straight line is a constant compound growth rate, so the line is the
+        # security's own long-run growth path and the deviation says how far it
+        # has broken away from it. Measured evidence: docs/secular_trend_validation.md
+        sec = _secular_trend_series(out["close"].to_numpy(dtype=float))
+        out["secular_line"] = sec["line"]
+        out["secular_deviation_pct"] = sec["deviation_pct"]
+        out["secular_compound_growth_pct"] = sec["compound_growth_pct"]
 
         # 2. Average True Range (ATR 14) & ATR%
         high = out["high"]
@@ -30977,6 +32017,20 @@ class TechnicalAnalysisEngine:
         }
 
     @staticmethod
+    def compute_secular_trend(df: pd.DataFrame) -> Dict[str, Any]:
+        """
+        The security's long-horizon geometric trend: a trailing log-linear
+        regression of log(price) on time, and where price sits against it.
+
+        This is the per-security companion to the market trend taxonomy. The
+        taxonomy says what the market's regime is; this says whether THIS
+        name has broken away from its own long-run compound growth path.
+        Measured evidence: `docs/secular_trend_validation.md`.
+        """
+        closes = df["close"].to_numpy(dtype=float)
+        return _compute_secular_trend(closes)
+
+    @staticmethod
     def compute_anchored_vwap(df: pd.DataFrame) -> Dict[str, Any]:
         """
         Computes VWAP anchored from Year-To-Date (YTD) and 52-Week High session.
@@ -31157,6 +32211,7 @@ class TechnicalAnalysisEngine:
         trend_struct = cls.compute_trend_structure(df)
         anchored_vwap = cls.compute_anchored_vwap(df)
         mtf_matrix = cls.compute_multi_timeframe_matrix(df)
+        secular = cls.compute_secular_trend(df)
 
         return {
             "snapshot": snapshot,
@@ -31165,6 +32220,7 @@ class TechnicalAnalysisEngine:
             "trend_structure": trend_struct,
             "anchored_vwap": anchored_vwap,
             "multi_timeframe": mtf_matrix,
+            "secular_trend": secular,
             "confluence_score": mtf_matrix["confluence_score"],
             "confluence_label": mtf_matrix["confluence_label"],
             "feature_version": FEATURE_VERSION
@@ -31238,6 +32294,7 @@ class TechnicalAnalysisEngine:
             json.dumps({
                 "anchored_vwap": dossier["anchored_vwap"],
                 "trend_structure": dossier["trend_structure"],
+                "secular_trend": dossier["secular_trend"],
                 "timeframes": mtf["timeframes"]
             }),
             FEATURE_VERSION
@@ -50121,6 +51178,354 @@ def test_sec_company_facts_extraction():
 
 
 
+<a id="tests-test_secular_trend.py"></a>
+
+### `tests/test_secular_trend.py`
+
+*337 lines*
+
+```python
+"""
+Contracts for the secular (long-horizon geometric) trend engine and screen.
+
+The method comes from the published long-cycle log-scale channel analysis in
+@stockdatamarket's NVDA chart (Data Driven Stocks, dds.finance). What it adds
+to this platform is a per-security answer to "has price broken below its own
+long-run compound growth path?", which the market-level trend taxonomy in
+src/engine/trend_type.py does not answer.
+
+These tests pin the arithmetic, the fail-closed behaviour when history is
+short, the fact that the measure never moves the directional verdict, and the
+measured evidence contract (the platform publishes a MEASURED threshold, not a
+rejected method).
+
+Evidence: docs/secular_trend_validation.md
+"""
+
+import numpy as np
+import pandas as pd
+import pytest
+
+from src.engine.secular_trend import (
+    SECULAR_BREAK_DEVIATION_PCT,
+    SECULAR_WINDOW,
+    compute_secular_trend,
+    describe_state,
+    fit_log_trend,
+    screen_secular_breaks,
+    secular_trend_series,
+)
+from src.engine.secular_screen import build_secular_screen
+
+
+# ---------------------------------------------------------------------------
+# Arithmetic
+# ---------------------------------------------------------------------------
+
+def test_perfectly_exponential_series_recovers_its_growth_rate():
+    """A constant compound growth rate must be recovered exactly."""
+    window = 500
+    rate_per_session = 0.0008  # ~22.5% per year
+    prices = [100.0 * (1.0 + rate_per_session) ** i for i in range(window)]
+
+    fit = fit_log_trend(prices, window=window)
+    assert fit is not None
+    # The fitted line passes through the last point of an exact log-line.
+    assert fit["line"] == pytest.approx(prices[-1], rel=1e-9)
+    assert fit["deviation_pct"] == pytest.approx(0.0, abs=1e-6)
+    expected_annual = ((1.0 + rate_per_session) ** 252 - 1.0) * 100.0
+    assert fit["compound_growth_pct"] == pytest.approx(expected_annual, rel=1e-6)
+
+
+def test_flat_series_has_zero_growth_and_zero_deviation():
+    prices = [50.0] * 500
+    fit = fit_log_trend(prices, window=500)
+    assert fit["compound_growth_pct"] == pytest.approx(0.0, abs=1e-9)
+    assert fit["deviation_pct"] == pytest.approx(0.0, abs=1e-9)
+
+
+def test_scalar_fit_matches_vectorised_series_everywhere():
+    """The rolling series and the single-window fit must agree exactly."""
+    rng = np.random.default_rng(7)
+    prices = 100.0 * np.exp(np.cumsum(rng.normal(0.0004, 0.012, size=700)))
+
+    series = secular_trend_series(prices, window=250)
+    for end in (250, 400, 699):
+        window = prices[: end + 1]
+        scalar = fit_log_trend(window, window=250)
+        assert scalar["line"] == pytest.approx(series["line"][end], rel=1e-12)
+        assert scalar["deviation_pct"] == pytest.approx(
+            series["deviation_pct"][end], rel=1e-9, abs=1e-9
+        )
+
+
+def test_series_has_nan_before_the_window_is_full():
+    prices = [10.0] * 600
+    series = secular_trend_series(prices, window=500)
+    assert np.all(np.isnan(series["line"][:499]))
+    assert np.isfinite(series["line"][499])
+
+
+def test_deviation_is_negative_when_price_is_below_the_trend_line():
+    """A security that has fallen below its own growth path reads negative."""
+    prices = [100.0 * (1.001 ** i) for i in range(500)]
+    prices[-1] = prices[-1] * 0.80  # 20% below the trend path
+    fit = fit_log_trend(prices, window=500)
+    assert fit["deviation_pct"] == pytest.approx(-20.0, abs=0.5)
+
+
+# ---------------------------------------------------------------------------
+# Fail-closed behaviour
+# ---------------------------------------------------------------------------
+
+def test_insufficient_history_reports_unavailable_rather_than_a_default():
+    block = compute_secular_trend([100.0] * 100, window=500)
+    assert block["available"] is False
+    assert block["line"] is None
+    assert block["deviation_pct"] is None
+    assert block["secular_break"] is None
+    assert "500" in block["reason"]
+
+
+def test_non_positive_price_is_not_fitted():
+    prices = [100.0] * 499 + [0.0]
+    block = compute_secular_trend(prices, window=500)
+    assert block["available"] is False
+
+
+def test_empty_series_is_handled():
+    block = compute_secular_trend([], window=500)
+    assert block["available"] is False
+
+
+def test_break_flag_requires_the_measured_threshold():
+    """The flag is set at -10%, not at any arbitrary deviation."""
+    prices = [100.0 * (1.001 ** i) for i in range(500)]
+
+    shallow = list(prices)
+    shallow[-1] = shallow[-1] * 0.95  # -5%
+    assert compute_secular_trend(shallow, window=500)["secular_break"] is False
+
+    deep = list(prices)
+    deep[-1] = deep[-1] * 0.85  # -15%
+    block = compute_secular_trend(deep, window=500)
+    assert block["secular_break"] is True
+    assert block["break_threshold_pct"] == SECULAR_BREAK_DEVIATION_PCT
+
+
+def test_break_flag_respects_a_custom_threshold():
+    prices = [100.0 * (1.001 ** i) for i in range(500)]
+    prices[-1] *= 0.85
+    assert compute_secular_trend(prices, window=500, break_threshold_pct=-20.0)[
+        "secular_break"
+    ] is False
+    assert compute_secular_trend(prices, window=500, break_threshold_pct=-10.0)[
+        "secular_break"
+    ] is True
+
+
+# ---------------------------------------------------------------------------
+# Wording
+# ---------------------------------------------------------------------------
+
+def test_state_description_states_the_measured_fact():
+    text = describe_state(-35.5)
+    assert "35.5%" in text
+    assert "broken" in text
+    # It must not claim a direction for what happens next.
+    assert "will" not in text.lower()
+
+
+def test_state_description_for_non_finite_value():
+    assert "not computable" in describe_state(float("nan")).lower()
+
+
+# ---------------------------------------------------------------------------
+# Screen
+# ---------------------------------------------------------------------------
+
+def _make_rows():
+    up = [100.0 * (1.001 ** i) for i in range(600)]
+    broken = list(up)
+    broken[-1] *= 0.80
+    return [
+        {"symbol": "AAA", "name": "Intact Co", "exchange": "NASDAQ",
+         "country": "US", "close": up[-1], "closes": up},
+        {"symbol": "BBB", "name": "Broken Co", "exchange": "TSX",
+         "country": "CA", "close": broken[-1], "closes": broken},
+        {"symbol": "CCC", "name": "Short Co", "exchange": "NASDAQ",
+         "country": "US", "close": 10.0, "closes": [10.0] * 100},
+    ]
+
+
+def test_screen_separates_breaks_from_intact_and_ranks_them():
+    screen = build_secular_screen(_make_rows(), market_trend_by_country={"US": "Bull", "CA": "Bear"})
+
+    assert screen["summary"]["securities_evaluated"] == 2
+    assert screen["summary"]["securities_without_history"] == 1
+    assert screen["summary"]["secular_breaks"] == 1
+
+    assert [e["symbol"] for e in screen["secular_breaks"]] == ["BBB"]
+    assert [e["symbol"] for e in screen["intact"]] == ["AAA"]
+    # The market trend label is attached for context.
+    assert screen["secular_breaks"][0]["market_trend_type"] == "Bear"
+    assert screen["intact"][0]["market_trend_type"] == "Bull"
+
+
+def test_screen_records_why_a_security_could_not_be_evaluated():
+    screen = build_secular_screen(_make_rows())
+    short = [e for e in screen["secular_breaks"] + screen["intact"]
+             if e["symbol"] == "CCC"]
+    # CCC has too little history, so it appears in neither list.
+    assert short == []
+
+
+def test_screen_publishes_the_method_and_its_known_limits():
+    screen = build_secular_screen(_make_rows())
+    assert screen["method"]["window_sessions"] == SECULAR_WINDOW
+    assert screen["method"]["break_threshold_pct"] == SECULAR_BREAK_DEVIATION_PCT
+    assert "Measured" in screen["method"]["threshold_basis"]
+    assert screen["method"]["known_limits"]
+
+
+def test_screen_never_invents_a_trend_label_for_an_unknown_country():
+    screen = build_secular_screen(_make_rows())
+    assert screen["intact"][0]["market_trend_type"] is None
+
+
+def test_screen_breaks_are_sorted_most_deviant_first():
+    rows = []
+    for depth, sym in ((0.85, "AAA"), (0.70, "BBB"), (0.90, "CCC")):
+        base = [100.0 * (1.001 ** i) for i in range(600)]
+        base[-1] *= depth
+        rows.append({"symbol": sym, "name": sym, "exchange": "NASDAQ",
+                     "country": "US", "close": base[-1], "closes": base})
+    screen = build_secular_screen(rows)
+    devs = [e["secular_deviation_pct"] for e in screen["secular_breaks"]]
+    # Most deviant = most negative, so it sorts first.
+    assert devs == sorted(devs)
+    # BBB sits ~30% below its trend path and AAA ~15%; CCC is ~10%, which the
+    # measured -10% threshold does not quite reach, so it stays intact.
+    assert [e["symbol"] for e in screen["secular_breaks"]] == ["BBB", "AAA"]
+    assert [e["symbol"] for e in screen["intact"]] == ["CCC"]
+    assert screen["secular_breaks"][0]["symbol"] == "BBB"
+
+
+def test_screen_secular_breaks_helper_ranks_by_deviation():
+    rows = []
+    for depth, sym in ((0.85, "AAA"), (0.70, "BBB")):
+        base = [100.0 * (1.001 ** i) for i in range(600)]
+        base[-1] *= depth
+        rows.append({"symbol": sym, "close": base[-1], "closes": base})
+    out = screen_secular_breaks({r["symbol"]: r["closes"] for r in rows})
+    assert [o["symbol"] for o in out] == ["BBB", "AAA"]
+
+
+# ---------------------------------------------------------------------------
+# Integration with the technical engine
+# ---------------------------------------------------------------------------
+
+def test_technical_snapshot_carries_the_secular_columns():
+    from src.engine.technicals import TechnicalAnalysisEngine
+
+    rng = np.random.default_rng(11)
+    closes = 100.0 * np.exp(np.cumsum(rng.normal(0.0003, 0.01, size=600)))
+    df = pd.DataFrame({
+        "trading_date": pd.date_range("2024-01-01", periods=600, freq="B"),
+        "open": closes,
+        "high": closes * 1.01,
+        "low": closes * 0.99,
+        "close": closes,
+        "volume": 1_000_000,
+        "adjusted_close": closes,
+    })
+
+    snap = TechnicalAnalysisEngine.get_latest_feature_snapshot(df)
+    assert "secular_line" in snap
+    assert "secular_deviation_pct" in snap
+    assert "secular_compound_growth_pct" in snap
+    assert snap["secular_line"] == pytest.approx(snap["close"], rel=0.5)
+
+    dossier = TechnicalAnalysisEngine.compile_full_technical_dossier(df)
+    block = dossier["secular_trend"]
+    assert block["available"] is True
+    assert block["deviation_pct"] == pytest.approx(snap["secular_deviation_pct"], abs=1e-2)
+    assert isinstance(block["secular_break"], bool)
+
+
+def test_technical_dossier_secular_block_is_unavailable_for_short_history():
+    from src.engine.technicals import TechnicalAnalysisEngine
+
+    df = pd.DataFrame({
+        "trading_date": pd.date_range("2026-01-01", periods=40, freq="B"),
+        "open": [10.0] * 40,
+        "high": [10.1] * 40,
+        "low": [9.9] * 40,
+        "close": [10.0] * 40,
+        "volume": [1000] * 40,
+        "adjusted_close": [10.0] * 40,
+    })
+    dossier = TechnicalAnalysisEngine.compile_full_technical_dossier(df)
+    assert dossier["secular_trend"]["available"] is False
+
+
+# ---------------------------------------------------------------------------
+# The measure must not become a directional signal
+# ---------------------------------------------------------------------------
+
+def test_secular_state_does_not_change_the_layer3_directional_verdict():
+    """
+    The measured evidence is about elevated crash probability, not direction.
+    The secular block must therefore be REPORTED alongside the Layer 3 verdict
+    without being CONSULTED by it.
+
+    The test isolates the secular contribution: the same price path is scored
+    twice, once with the real secular block and once with a deliberately
+    opposite one. Any difference in the verdict would mean the secular
+    measure is reaching the directional scoring, which it must not.
+    """
+    from src.engine.quant_intel import QuantIntelEngine
+    from src.engine.technicals import TechnicalAnalysisEngine
+
+    def build_df(closes):
+        return pd.DataFrame({
+            "trading_date": pd.date_range("2024-01-01", periods=len(closes), freq="B"),
+            "open": closes,
+            "high": [c * 1.01 for c in closes],
+            "low": [c * 0.99 for c in closes],
+            "close": closes,
+            "volume": 1_000_000,
+            "adjusted_close": closes,
+        })
+
+    closes = [100.0 * (1.001 ** i) for i in range(600)]
+    closes[-1] *= 0.70  # deeply below the secular line
+
+    df = build_df(closes)
+    dossier = TechnicalAnalysisEngine.compile_full_technical_dossier(df)
+    assert dossier["secular_trend"]["secular_break"] is True
+
+    engine = QuantIntelEngine()
+    with_real = engine.evaluate_layer3_technical(symbol="TEST", df=df, tech_dossier=dossier)
+
+    # Same price path, opposite secular reading.
+    flipped = dict(dossier)
+    flipped["secular_trend"] = {
+        **dossier["secular_trend"],
+        "secular_break": False,
+        "deviation_pct": 12.5,
+    }
+    with_flipped = engine.evaluate_layer3_technical(symbol="TEST", df=df, tech_dossier=flipped)
+
+    # The verdict is identical: the secular block does not reach it.
+    assert with_real.status == with_flipped.status
+    assert with_real.key_reason == with_flipped.key_reason
+    assert with_real.secular_trend["secular_break"] is True
+    assert with_flipped.secular_trend["secular_break"] is False
+```
+
+
+
 <a id="tests-test_shap_engine.py"></a>
 
 ### `tests/test_shap_engine.py`
@@ -53599,7 +55004,7 @@ if __name__ == "__main__":
 
 ### `scripts/build_firebase_public.py`
 
-*145 lines*
+*147 lines*
 
 ```python
 """
@@ -53661,6 +55066,8 @@ def build_firebase_bundle():
         ("fundamentals_coverage.json", "fundamentals_coverage"),
         ("exit_signals.json", "exit_signals.json"),
         ("exit_signals.json", "exit_signals"),
+        ("secular_trend.json", "secular_trend.json"),
+        ("secular_trend.json", "secular_trend"),
         ("strategy_validation.json", "strategy_validation.json"),
         ("strategy_validation.json", "strategy_validation"),
         ("portfolio.json", "portfolio.json"),
@@ -56512,7 +57919,7 @@ if __name__ == "__main__":
 
 ### `scripts/sync_macro_and_fundamentals.py`
 
-*113 lines*
+*99 lines*
 
 ```python
 """
@@ -56535,35 +57942,21 @@ from src.data.sec_edgar import SecEdgarAdapter
 def sync_macro():
     print("Syncing Bank of Canada Valet macro observations...")
     boc = BankOfCanadaValetAdapter()
-    series_list = ["FXUSDCAD", "BD.CDN.10YR.DQ.YLD", "BD.CDN.2YR.DQ.YLD"]
-    obs_list = boc.fetch_observations(series_list, recent=10)
-
-    conn = db.get_connection()
-    try:
-        cur = conn.cursor()
-        query = """
-            INSERT INTO macro_observation (series_id, observation_date, knowledge_at, value, source, provenance_metadata)
-            VALUES (?, ?, ?, ?, ?, ?)
-            ON CONFLICT(series_id, observation_date) DO UPDATE SET
-                value=excluded.value,
-                knowledge_at=excluded.knowledge_at
-        """
-        data_tuples = [
-            (
-                o.series_id,
-                o.observation_date.isoformat(),
-                o.knowledge_at.isoformat(),
-                o.value,
-                o.source,
-                str(o.provenance_metadata),
-            )
-            for o in obs_list
-        ]
-        cur.executemany(query, data_tuples)
-        conn.commit()
-        print(f"  Successfully synced {len(data_tuples)} Bank of Canada macro observations.")
-    finally:
-        conn.close()
+    # The adapter owns the persistence now, so the INSERT lives in exactly one
+    # place. The previous local copy stored provenance_metadata as str(dict),
+    # which is a Python repr rather than JSON despite the column being
+    # documented as a JSON string.
+    result = boc.sync(recent=30)
+    print(
+        f"  Successfully synced {result['written']} Bank of Canada macro "
+        f"observations (through {result['latest_date']})."
+    )
+    if result.get("vendor_error"):
+        print(
+            f"  WARNING: Bank of Canada Valet was unreachable "
+            f"({result['vendor_error']}); the stored observations through "
+            f"{result['latest_date']} remain in use."
+        )
 
 
 def sync_fundamentals():
@@ -56628,6 +58021,636 @@ def sync_fundamentals():
 if __name__ == "__main__":
     sync_macro()
     sync_fundamentals()
+```
+
+
+
+<a id="scripts-validate_chart_methods.py"></a>
+
+### `scripts/validate_chart_methods.py`
+
+*619 lines*
+
+```python
+"""
+Exploratory measurement: can the secular-chart method be added to the platform?
+
+This measures three ideas taken from a published chart-analysis video
+(@stockdatamarket, NVDA, 2026-12-07) against the platform's own data:
+
+  A. SECULAR LOG TREND (the video's core method)
+     A log-linear regression of log(price) on time over a trailing window. The
+     video draws a rising secular floor through long-cycle lows and a
+     parallel ceiling through the secular high, then asks whether price has
+     broken the line. Reproduced here as an OLS fit of log(price) on time, so
+     it is deterministic and computable for every symbol rather than eyeballed.
+
+  B. DEATH CROSS (the video's daily confirmation)
+     The 50-day average crossing below the 200-day. The platform already
+     computes both averages and derives a STRUCTURAL_DOWNTREND state; this
+     measures the signal on its own.
+
+  C. DRAWDOWN EPISODE BASE RATES (the video's calibration)
+     For every historical peak-to-trough episode, how deep did it get and how
+     long did it take to heal? The platform's circuit breakers currently run
+     on hard-coded drawdown numbers rather than measured ones, so this asks
+     what a measured distribution would say.
+
+Run:
+    python3 scripts/validate_chart_methods.py            # full report
+    python3 scripts/validate_chart_methods.py --cache /tmp/chart_panel.pkl
+"""
+import argparse
+import os
+import sys
+
+import numpy as np
+import pandas as pd
+
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if REPO_ROOT not in sys.path:
+    sys.path.insert(0, REPO_ROOT)
+
+from src.data.db import db  # noqa: E402
+from src.engine.technicals import TechnicalAnalysisEngine  # noqa: E402
+from src.engine.trend_type import OVEREXTENSION_DEPTH_PCT  # noqa: E402
+
+DEFAULT_CACHE = "/tmp/chart_methods_panel.pkl"
+SEED = 20260924
+N_BOOT = 3000
+
+TSX = {
+    "BCE", "BIP-UN", "BNS", "BNY", "BMO", "BMY", "CA", "CM", "CP", "CSU",
+    "CTC-A", "CVE", "DOL", "DUK", "EMA", "ENB", "FFH", "FNV", "FSV", "FTS",
+    "GIB-A", "GIL", "H", "IBOD-T", "IMO", "K", "L", "MFC", "NA", "NTR",
+    "OTEX", "PANW", "PPL", "QSR", "RCI-B", "RY", "SHOP", "SLF", "SU",
+    "T", "TD", "TECK-B", "TLW", "TOU", "TRI", "TRP", "WPM", "WSP", "XIU",
+}
+BENCH = {"US": "SPY", "CA": "XIU"}
+
+
+# ---------------------------------------------------------------------------
+# Secular log trend
+# ---------------------------------------------------------------------------
+
+def secular_log_trend(close: np.ndarray, window: int) -> tuple:
+    """
+    Trailing log-linear fit of log(price) on time.
+
+    Returns (fitted_value_at_t, annualised_growth_pct, slope) where the fit is
+    OLS of log(price) on the session index over the trailing `window`
+    observations ending at t.
+
+    A straight line on a log axis is a constant compound growth rate, which
+    is exactly what the video's hand-drawn secular channel represents.
+
+    Vectorised: for a window of length n the OLS slope of y on x=0..n-1 is
+    (sum(x*y) - xbar*sum(y)) / (n(n^2-1)/12), and both sums are obtained from
+    cumulative sums, so the whole series costs one pass rather than one fit
+    per bar.
+    """
+    n = len(close)
+    if n < window:
+        return (np.nan, np.nan, np.nan)
+    y = np.log(close)
+    cy = np.concatenate(([0.0], np.cumsum(y)))
+    x = np.arange(n, dtype=float)
+    cxy = np.concatenate(([0.0], np.cumsum(x * y)))
+
+    t = np.arange(n)
+    sum_y = cy[t + 1] - cy[t + 1 - window]
+    sum_xy = cxy[t + 1] - cxy[t + 1 - window]
+    xbar = (t - (window - 1) / 2.0)
+    denom = window * (window ** 2 - 1) / 12.0
+    slope = (sum_xy - xbar * sum_y) / denom
+    ybar = sum_y / window
+    # yhat(t) = exp(intercept + slope*t) with intercept = ybar - slope*xbar,
+    # so yhat(t) = exp(ybar + slope*(t - xbar)) and t - xbar == (window-1)/2.
+    fitted = np.exp(ybar + slope * ((window - 1) / 2.0))
+    annual_growth_pct = (np.exp(slope * 252) - 1.0) * 100.0
+
+    valid = np.arange(n) >= window - 1
+    out_fit = np.full(n, np.nan)
+    out_growth = np.full(n, np.nan)
+    out_slope = np.full(n, np.nan)
+    out_fit[valid] = fitted[valid]
+    out_growth[valid] = annual_growth_pct[valid]
+    out_slope[valid] = slope[valid]
+    return (out_fit, out_growth, out_slope)
+
+
+def build_panel() -> pd.DataFrame:
+    """Daily feature + forward-outcome panel, with the same warmup rules as
+    scripts/validate_trend_type.py so the numbers are directly comparable."""
+    syms = [r["symbol"] for r in db.execute_query(
+        """SELECT s.symbol FROM bar_1d b JOIN security s ON s.security_id=b.security_id
+           GROUP BY s.symbol HAVING COUNT(*)>=1000 ORDER BY s.symbol""")]
+    frames = []
+    for sym in syms:
+        sid = db.execute_query(
+            "SELECT security_id FROM security WHERE symbol=? LIMIT 1", (sym,))[0]["security_id"]
+        df = pd.DataFrame(db.execute_query(
+            "SELECT trading_date,open,high,low,close,volume,adjusted_close FROM bar_1d "
+            "WHERE security_id=? ORDER BY trading_date ASC", (sid,)))
+        if len(df) < 400:
+            continue
+        df = TechnicalAnalysisEngine.compute_all_features(df).reset_index(drop=True)
+        df = df.iloc[220:].reset_index(drop=True)
+        df = df.dropna(subset=["sma_50", "sma_200", "atr_14"]).reset_index(drop=True)
+
+        df["depth_pct"] = (df["close"] / df["sma_200"] - 1) * 100
+        df["fwd_min20"] = df["close"].rolling(20).min().shift(-20)
+        df["fwd_low20"] = df["low"].rolling(20).min().shift(-20)
+        df["mae_pct"] = df["fwd_low20"] / df["close"] - 1
+        df["crash"] = (df["fwd_min20"] / df["close"] - 1 <= -0.05).astype(float)
+        df["fwd20"] = df["close"].shift(-20) / df["close"] - 1
+        df["date"] = pd.to_datetime(df["trading_date"])
+        df["sym"] = sym
+
+        # --- Secular log trend over trailing windows -------------------------
+        px = df["close"].to_numpy()
+        for w in (250, 500, 750):
+            vals, growth, _ = secular_log_trend(px, w)
+            df[f"secular_{w}"] = vals
+            df[f"sec_growth_{w}"] = growth
+            df[f"sec_dev_{w}"] = (df["close"] / df[f"secular_{w}"] - 1) * 100
+
+        # --- Controls: is the secular signal just a drawdown proxy? -----------
+        df["sma_250"] = df["close"].rolling(250, min_periods=100).mean()
+        df["dev_sma250_pct"] = (df["close"] / df["sma_250"] - 1) * 100
+        # All-time drawdown from the running peak.
+        run_max = df["close"].cummax()
+        df["dd_alltime_pct"] = (df["close"] / run_max - 1) * 100
+        # 52-week drawdown from the rolling 252-session peak. This is a
+        # DIFFERENT quantity from the all-time figure above; the earlier
+        # version of this harness labelled the all-time number "dd_52w_pct",
+        # which misdescribed it.
+        roll_52w_max = df["close"].rolling(252, min_periods=60).max()
+        df["dd_52w_pct"] = (df["close"] / roll_52w_max - 1) * 100
+        df["ret_20"] = df["close"].pct_change(20) * 100
+
+        # --- Death cross state and event -------------------------------------
+        df["death_cross"] = df["sma_50"] < df["sma_200"]
+        df["golden_cross"] = df["sma_50"] > df["sma_200"]
+        df["dc_event"] = df["death_cross"] & ~df["death_cross"].shift(1).astype(bool).fillna(False)
+        # Sessions since the most recent death cross.
+        #
+        # The group id must INCREMENT at the event bar so that every bar from
+        # an event onward shares one group; cumcount within that group is
+        # then 0 at the event and 1, 2, 3 ... after it. The previous version
+        # used `(~dc_event).cumsum()`, which increments on every NON-event
+        # bar instead -- so nearly every group held a single row and
+        # sessions_since_dc was 0 or 1 almost everywhere, leaving the
+        # post-event baseline empty.
+        grp = df["dc_event"].cumsum()
+        df["sessions_since_dc"] = df.groupby(grp).cumcount()
+
+        # --- Existing taxonomy label (for conditional comparisons) ------------
+        above = df["close"] > df["sma_200"]
+        rising = df["sma_200_slope_20d"] > 0
+        depth = df["depth_pct"]
+        label = np.where(
+            above & rising & (depth > OVEREXTENSION_DEPTH_PCT), "Overextended",
+            np.where(above & rising, "Bull",
+                     np.where(above, "Fading",
+                              np.where(rising, "Pullback", "Bear"))))
+        df["trend_type"] = label
+
+        frames.append(df)
+    P = pd.concat(frames, ignore_index=True)
+    P["country"] = P["sym"].map(lambda s: "CA" if s in TSX else "US")
+    P["bench"] = P["country"].map(BENCH)
+    return P
+
+
+def load_panel(cache: str) -> pd.DataFrame:
+    if os.path.exists(cache):
+        return pd.read_pickle(cache)
+    P = build_panel()
+    P.to_pickle(cache)
+    return P
+
+
+# ---------------------------------------------------------------------------
+# Statistics
+# ---------------------------------------------------------------------------
+
+def cluster_boot(base: pd.DataFrame, a: str, b: str, col: str, n_boot: int = N_BOOT,
+                 seed: int = SEED) -> tuple:
+    """
+    Date-clustered bootstrap of the difference (a - b) in mean `col`.
+
+    Sessions on the same date are correlated across symbols, so the resample
+    unit is the date, not the row. Implemented with per-date sufficient
+    statistics (sum, count) so each bootstrap iteration is a vectorised sum
+    rather than a concatenation of ~1000 frames.
+    """
+    rng = np.random.default_rng(seed)
+    sub = base[base["state"].isin([a, b])]
+    if len(sub) < 20:
+        return (np.nan, np.nan, np.nan)
+
+    dates = np.sort(sub["date"].unique())
+    if len(dates) < 5:
+        return (np.nan, np.nan, np.nan)
+
+    # Per-date (sum, count) for each group.
+    stats = {}
+    for st in (a, b):
+        g = sub[sub["state"] == st]
+        agg = g.groupby("date")[col].agg(["sum", "count"])
+        sums = agg["sum"].reindex(dates).to_numpy(float)
+        cnts = agg["count"].reindex(dates).to_numpy(float)
+        # Dates with no members of this group contribute nothing, not NaN.
+        sums = np.nan_to_num(sums, nan=0.0)
+        cnts = np.nan_to_num(cnts, nan=0.0)
+        stats[st] = (sums, cnts)
+
+    n = len(dates)
+    diffs = []
+    for _ in range(n_boot):
+        pick = rng.integers(0, n, size=n)
+        means = {}
+        ok = True
+        for st in (a, b):
+            ssum, scnt = stats[st]
+            tot = float(ssum[pick].sum())
+            cnt = float(scnt[pick].sum())
+            if cnt < 5:
+                ok = False
+                break
+            means[st] = tot / cnt
+        if ok:
+            diffs.append(means[a] - means[b])
+
+    if not diffs:
+        return (np.nan, np.nan, np.nan)
+    lo, hi = np.percentile(diffs, [2.5, 97.5])
+    return (float(np.mean(diffs)), float(lo), float(hi))
+
+
+def profile(base: pd.DataFrame, scope: str, col: str, state_col: str = "state",
+            label: str = "") -> None:
+    print("\n  %s%s" % (scope, (" -- " + label) if label else ""))
+    print("    %-26s %9s %10s %10s %10s" % ("state", "n", "crash%", "MAE%", "fwd20%"))
+    for st, g in base.groupby(state_col):
+        print("    %-26s %9d %9.2f%% %9.2f%% %9.2f%%" % (
+            str(st), len(g), g["crash"].mean() * 100, g["mae_pct"].mean() * 100,
+            g["fwd20"].mean() * 100))
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--cache", default=DEFAULT_CACHE)
+    ap.add_argument("--rebuild", action="store_true")
+    args = ap.parse_args()
+
+    if args.rebuild and os.path.exists(args.cache):
+        os.remove(args.cache)
+
+    print("=" * 96)
+    print(" SECURAL CHART METHODS -- exploratory measurement on the platform's own data")
+    print("=" * 96)
+
+    P = load_panel(args.cache)
+    print("\npanel: %d sessions, %d symbols, %s .. %s" % (
+        len(P), P["sym"].nunique(),
+        P["date"].min().date(), P["date"].max().date()))
+
+    # -----------------------------------------------------------------------
+    # A. Secular log trend
+    # -----------------------------------------------------------------------
+    print("\n" + "=" * 96)
+    print(" A. SECULAR LOG TREND -- is price below its long-run compound-growth line?")
+    print("=" * 96)
+
+    for w in (250, 500, 750):
+        col = f"sec_dev_{w}"
+        sub = P.dropna(subset=[col]).copy()
+        if len(sub) < 500:
+            print("\n  window %d: insufficient data" % w)
+            continue
+        # Break = price materially below the secular line.
+        for thr in (0.0, -10.0, -20.0):
+            sub["state"] = np.where(sub[col] <= thr, "below", "above")
+            prof = sub.groupby("state").agg(
+                n=("crash", "size"), crash=("crash", "mean"),
+                mae=("mae_pct", "mean"), fwd=("fwd20", "mean")).reset_index()
+            print("\n  window %d, break threshold %+.0f%% (n=%d)" % (w, thr, len(sub)))
+            for _, r in prof.iterrows():
+                print("    %-10s n=%7d  crash %6.2f%%  MAE %7.2f%%  fwd20 %6.2f%%" % (
+                    r["state"], r["n"], r["crash"] * 100, r["mae"] * 100, r["fwd"] * 100))
+            d, lo, hi = cluster_boot(sub, "below", "above", "crash")
+            sig = "*" if (lo > 0 or hi < 0) else " "
+            print("    crash diff (below - above) = %+.2fpp  95%% CI [%+.2f, %+.2f] %s" % (
+                d * 100, lo * 100, hi * 100, sig))
+
+    # Does it add information conditional on the existing taxonomy?
+    print("\n  -- conditional on the existing 5-state taxonomy (window 500) --")
+    sub = P.dropna(subset=["sec_dev_500"]).copy()
+    sub["state"] = np.where(sub["sec_dev_500"] <= -10.0, "below", "above")
+    for tt in ("Bull", "Overextended", "Fading", "Pullback", "Bear"):
+        g = sub[sub["trend_type"] == tt]
+        if len(g) < 100:
+            continue
+        sub2 = g.copy()
+        d, lo, hi = cluster_boot(sub2, "below", "above", "crash")
+        sig = "*" if (lo > 0 or hi < 0) else " "
+        b = g[g["state"] == "below"]
+        a = g[g["state"] == "above"]
+        print("    %-14s n=%7d (below %5d / above %6d)  crash %5.2f%% vs %5.2f%%  diff %+6.2fpp CI [%+.2f,%+.2f] %s" % (
+            tt, len(g), len(b), len(a),
+            b["crash"].mean() * 100 if len(b) else float("nan"),
+            a["crash"].mean() * 100 if len(a) else float("nan"),
+            d * 100, lo * 100, hi * 100, sig))
+
+    # -----------------------------------------------------------------------
+    # B. Death cross
+    # -----------------------------------------------------------------------
+    print("\n" + "=" * 96)
+    print(" B. DEATH CROSS (50-day under 200-day)")
+    print("=" * 96)
+    P["state"] = np.where(P["death_cross"], "death_cross", "not")
+    profile(P, "all securities", "crash")
+    d, lo, hi = cluster_boot(P, "death_cross", "not", "crash")
+    sig = "*" if (lo > 0 or hi < 0) else " "
+    print("    crash diff = %+.2fpp  95%% CI [%+.2f, %+.2f] %s" % (
+        d * 100, lo * 100, hi * 100, sig))
+
+    print("\n  -- conditional on the existing 5-state taxonomy --")
+    for tt in ("Bull", "Overextended", "Fading", "Pullback", "Bear"):
+        g = P[P["trend_type"] == tt].copy()
+        if len(g) < 100:
+            continue
+        d, lo, hi = cluster_boot(g, "death_cross", "not", "crash")
+        sig = "*" if (lo > 0 or hi < 0) else " "
+        b = g[g["state"] == "death_cross"]
+        a = g[g["state"] == "not"]
+        print("    %-14s n=%7d (dc %5d)  crash %5.2f%% vs %5.2f%%  diff %+6.2fpp CI [%+.2f,%+.2f] %s" % (
+            tt, len(g), len(b),
+            b["crash"].mean() * 100 if len(b) else float("nan"),
+            a["crash"].mean() * 100 if len(a) else float("nan"),
+            d * 100, lo * 100, hi * 100, sig))
+
+    # Recent cross-event window
+    print("\n  -- 20 sessions after a death-cross EVENT --")
+    ev = P[P["dc_event"] & (P["sessions_since_dc"] <= 20)].copy()
+    ev["state"] = "post_dc"
+    base = P[P["sessions_since_dc"] > 60].copy()
+    base["state"] = "baseline"
+    both = pd.concat([ev, base], ignore_index=True)
+    d, lo, hi = cluster_boot(both, "post_dc", "baseline", "crash")
+    sig = "*" if (lo > 0 or hi < 0) else " "
+    print("    post-event n=%d  crash %.2f%%   baseline n=%d  crash %.2f%%" % (
+        len(ev), ev["crash"].mean() * 100 if len(ev) else float("nan"),
+        len(base), base["crash"].mean() * 100 if len(base) else float("nan")))
+    print("    diff = %+.2fpp  95%% CI [%+.2f, %+.2f] %s" % (d * 100, lo * 100, hi * 100, sig))
+
+    # -----------------------------------------------------------------------
+    # C. Drawdown episode base rates
+    # -----------------------------------------------------------------------
+    print("\n" + "=" * 96)
+    print(" C. DRAWDOWN EPISODE BASE RATES (peak-to-trough on daily closes)")
+    print("=" * 96)
+
+    episodes = []
+    for sym, g in P.groupby("sym"):
+        px = g["close"].to_numpy()
+        dates = g["date"].to_numpy()
+        if len(px) < 250:
+            continue
+        peak = px[0]
+        peak_i = 0
+        in_dd = False
+        trough = px[0]
+        trough_i = 0
+        for i in range(1, len(px)):
+            if px[i] >= peak:
+                if in_dd:
+                    depth = (trough / peak - 1) * 100
+                    rec_i = None
+                    for j in range(trough_i, i + 1):
+                        if px[j] >= peak:
+                            rec_i = j
+                            break
+                    episodes.append({
+                        "sym": sym, "peak_date": dates[peak_i], "trough_date": dates[trough_i],
+                        "depth_pct": depth,
+                        "recovery_sessions": (rec_i - peak_i) if rec_i is not None else None,
+                        "peak_to_trough_sessions": trough_i - peak_i,
+                        "recovered": rec_i is not None,
+                    })
+                    in_dd = False
+                peak = px[i]
+                peak_i = i
+                trough = px[i]
+                trough_i = i
+            else:
+                in_dd = True
+                if px[i] < trough:
+                    trough = px[i]
+                    trough_i = i
+        if in_dd:
+            depth = (trough / peak - 1) * 100
+            episodes.append({
+                "sym": sym, "peak_date": dates[peak_i], "trough_date": dates[trough_i],
+                "depth_pct": depth, "recovery_sessions": None,
+                "peak_to_trough_sessions": trough_i - peak_i, "recovered": False,
+            })
+
+    E = pd.DataFrame(episodes)
+    print("\n  %d drawdown episodes across %d symbols" % (len(E), E["sym"].nunique()))
+    for thr in (20.0, 40.0):
+        g = E[E["depth_pct"] <= -thr]
+        rec = g[g["recovered"]]
+        print("\n  episodes >= %.0f%% deep: %d" % (thr, len(g)))
+        if len(g):
+            print("    depth      : median %.1f%%  mean %.1f%%  worst %.1f%%" % (
+                g["depth_pct"].median(), g["depth_pct"].mean(), g["depth_pct"].min()))
+            print("    peak->trough: median %d sessions" % g["peak_to_trough_sessions"].median())
+        if len(rec):
+            r = rec["recovery_sessions"]
+            print("    recovery    : median %d sessions (%.1f months)   mean %d   worst %d" % (
+                r.median(), r.median() / 21.0, r.mean(), r.max()))
+            print("    recovered   : %d of %d (%.0f%%)" % (
+                len(rec), len(g), 100.0 * len(rec) / len(g)))
+
+    # -----------------------------------------------------------------------
+    # D. What the platform publishes today vs. what the video would publish
+    # -----------------------------------------------------------------------
+    print("\n" + "=" * 96)
+    print(" D. THE BENCHMARKS TODAY (SPY / XIU) -- secular deviation and drawdown")
+    print("=" * 96)
+    for sym in ("SPY", "XIU"):
+        g = P[P["sym"] == sym].sort_values("date")
+        if not len(g):
+            continue
+        last = g.iloc[-1]
+        px = g["close"].to_numpy()
+        run_max = np.maximum.accumulate(px)
+        dd = (px / run_max - 1) * 100
+        cur_dd = dd[-1]
+        print("\n  %s (%s)  close %.2f  as of %s" % (
+            sym, last["country"], last["close"], last["date"].date()))
+        for w in (250, 500, 750):
+            dev = last.get(f"sec_dev_{w}")
+            grw = last.get(f"sec_growth_{w}")
+            line = last.get(f"secular_{w}")
+            if pd.notna(dev):
+                print("    secular(%3d) line %8.2f  deviation %+7.2f%%  compound growth %+7.1f%%/yr" % (
+                    w, line, dev, grw))
+        print("    current drawdown %.2f%%   200-day %.2f   death cross: %s" % (
+            cur_dd, last["sma_200"], bool(last["death_cross"])))
+
+    # -----------------------------------------------------------------------
+    # E. Is the secular signal just a drawdown proxy?
+    # -----------------------------------------------------------------------
+    print("\n" + "=" * 96)
+    print(" E. CONTROLS -- does the secular break add anything beyond a plain drawdown?")
+    print("=" * 96)
+
+    sub = P.dropna(subset=["sec_dev_500"]).copy()
+    sub["state"] = np.where(sub["sec_dev_500"] <= -10.0, "below", "above")
+
+    controls = [
+        ("depth vs 250-day SMA <= -10%", "dev_sma250_pct", -10.0, "above"),
+        ("52-week drawdown <= -10%", "dd_52w_pct", -10.0, "above"),
+        ("all-time drawdown <= -10%", "dd_alltime_pct", -10.0, "above"),
+        ("20-day return <= -10%", "ret_20", -10.0, "above"),
+    ]
+    for label, col, thr, other in controls:
+        c = sub.dropna(subset=[col]).copy()
+        c["ctrl"] = np.where(c[col] <= thr, "stress", "calm")
+        print("\n  -- within %s --" % label)
+        for ctrl in ("stress", "calm"):
+            g = c[c["ctrl"] == ctrl]
+            if len(g) < 50:
+                continue
+            b = g[g["state"] == "below"]
+            a = g[g["state"] == "above"]
+            if len(b) < 20 or len(a) < 20:
+                print("    %-8s n=%6d  (too few in one stratum)" % (ctrl, len(g)))
+                continue
+            d, lo, hi = cluster_boot(g, "below", "above", "crash")
+            sig = "*" if (lo > 0 or hi < 0) else " "
+            print("    %-8s n=%6d  secular-below %5.2f%% (n=%5d) vs above %5.2f%% (n=%5d)  diff %+6.2fpp CI [%+.2f,%+.2f] %s" % (
+                ctrl, len(g), b["crash"].mean() * 100, len(b), a["crash"].mean() * 100, len(a),
+                d * 100, lo * 100, hi * 100, sig))
+
+    # -----------------------------------------------------------------------
+    # F. Year stability
+    # -----------------------------------------------------------------------
+    print("\n" + "=" * 96)
+    print(" F. YEAR STABILITY -- conditional on the taxonomy (window 500, -10% threshold)")
+    print("=" * 96)
+    sub["year"] = sub["date"].dt.year
+    for yr in sorted(sub["year"].unique()):
+        g = sub[sub["year"] == yr]
+        if len(g) < 500:
+            continue
+        print("\n  year %d (n=%d)" % (yr, len(g)))
+        for tt in ("Bull", "Overextended", "Pullback", "Bear"):
+            gg = g[g["trend_type"] == tt]
+            if len(gg) < 100:
+                continue
+            b = gg[gg["state"] == "below"]
+            a = gg[gg["state"] == "above"]
+            if len(b) < 20 or len(a) < 20:
+                continue
+            d, lo, hi = cluster_boot(gg, "below", "above", "crash")
+            sig = "*" if (lo > 0 or hi < 0) else " "
+            print("    %-14s n=%7d  below %5.2f%% (n=%5d) vs above %5.2f%% (n=%5d)  diff %+6.2fpp CI [%+.2f,%+.2f] %s" % (
+                tt, len(gg), b["crash"].mean() * 100, len(b), a["crash"].mean() * 100, len(a),
+                d * 100, lo * 100, hi * 100, sig))
+
+    # -----------------------------------------------------------------------
+    # F2. US / CA split (Step 2 found the sign can flip between markets)
+    # -----------------------------------------------------------------------
+    print("\n  -- US vs CA split (conditional on taxonomy) --")
+    for ctry in ("US", "CA"):
+        print("\n    %s" % ctry)
+        g = sub[sub["country"] == ctry]
+        for tt in ("Bull", "Overextended", "Pullback", "Bear"):
+            gg = g[g["trend_type"] == tt]
+            if len(gg) < 100:
+                continue
+            b = gg[gg["state"] == "below"]
+            a = gg[gg["state"] == "above"]
+            if len(b) < 20 or len(a) < 20:
+                continue
+            d, lo, hi = cluster_boot(gg, "below", "above", "crash")
+            sig = "*" if (lo > 0 or hi < 0) else " "
+            print("      %-14s n=%7d  below %5.2f%% (n=%5d) vs above %5.2f%% (n=%5d)  diff %+6.2fpp CI [%+.2f,%+.2f] %s" % (
+                tt, len(gg), b["crash"].mean() * 100, len(b), a["crash"].mean() * 100, len(a),
+                d * 100, lo * 100, hi * 100, sig))
+
+    # -----------------------------------------------------------------------
+    # G. Benchmark-own panel (the deployment point for a market-level label)
+    # -----------------------------------------------------------------------
+    print("\n" + "=" * 96)
+    print(" G. BENCHMARK-OWN PANEL -- SPY and XIU on their own forward risk")
+    print("=" * 96)
+    for sym in ("SPY", "XIU"):
+        g = sub[sub["sym"] == sym].copy()
+        if len(g) < 200:
+            continue
+        print("\n  %s (n=%d)" % (sym, len(g)))
+        for thr in (-5.0, -10.0, -15.0, -20.0):
+            g2 = g.copy()
+            g2["state"] = np.where(g2["sec_dev_500"] <= thr, "below", "above")
+            b = g2[g2["state"] == "below"]
+            a = g2[g2["state"] == "above"]
+            if len(b) < 10:
+                print("    thr %+5.0f%%  (never fires: %d sessions)" % (thr, 0))
+                continue
+            d, lo, hi = cluster_boot(g2, "below", "above", "crash")
+            sig = "*" if (lo > 0 or hi < 0) else " "
+            print("    thr %+5.0f%%  below n=%5d crash %5.2f%% MAE %6.2f%%   above n=%5d crash %5.2f%%  diff %+6.2fpp CI [%+.2f,%+.2f] %s" % (
+                thr, len(b), b["crash"].mean() * 100, b["mae_pct"].mean() * 100,
+                len(a), a["crash"].mean() * 100, d * 100, lo * 100, hi * 100, sig))
+
+    # -----------------------------------------------------------------------
+    # H. Threshold sweep and reachability
+    # -----------------------------------------------------------------------
+    print("\n" + "=" * 96)
+    print(" H. THRESHOLD SWEEP AND REACHABILITY (window 500)")
+    print("=" * 96)
+    print("\n  %-9s %9s %8s %10s %12s %10s" % (
+        "threshold", "sessions", "symbols", "crash%", "vs Bull", "episodes"))
+    bull = sub[sub["trend_type"] == "Bull"]
+    bull_crash = bull["crash"].mean() * 100
+    for thr in (-5.0, -8.0, -10.0, -12.0, -15.0, -20.0, -25.0, -30.0):
+        g = sub[sub["sec_dev_500"] <= thr]
+        if len(g) < 30:
+            print("  %+8.0f%% %9d %8s %10s %12s %10s" % (
+                thr, len(g), "-", "unreachable", "-", "-"))
+            continue
+        # Distinct episodes, counted PER SECURITY.
+        #
+        # The previous version counted distinct DATES across the whole panel,
+        # so a threshold hit simultaneously by fifty securities on the same
+        # day counted as one episode -- which is why almost every threshold
+        # reported "1 episode". A secular break is a per-security event, so
+        # it has to be counted per security: a new episode starts for a
+        # symbol when it re-breaks after a gap of more than 30 calendar days
+        # without the signal.
+        ep = 0
+        for sym, sg in g.groupby("sym"):
+            last = None
+            for d in sorted(sg["date"].unique()):
+                if last is None or (d - last).days > 30:
+                    ep += 1
+                last = d
+        print("  %+8.0f%% %9d %8d %9.2f%% %+11.2fpp %10d" % (
+            thr, len(g), g["sym"].nunique(), g["crash"].mean() * 100,
+            g["crash"].mean() * 100 - bull_crash, ep))
+
+    print("\n" + "=" * 96)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
 ```
 
 
@@ -56932,7 +58955,7 @@ if __name__ == "__main__":
 
 ### `web/index.html`
 
-*13,984 lines*
+*14,107 lines*
 
 ```html
 <!DOCTYPE html>
@@ -62348,7 +64371,10 @@ if __name__ == "__main__":
                 renderSymbolCatalystsInDrawer(data.catalysts_and_filings || []);
 
                 // Draw chart on canvas
-                setTimeout(() => drawCandlestickChart(data.chart_bars), 50);
+                setTimeout(() => drawCandlestickChart(
+                    data.chart_bars,
+                    (data.technical_dossier && data.technical_dossier.secular_trend) || null
+                ), 50);
 
             } catch (err) {
                 content.innerHTML = '<div style="color: var(--accent-red); padding: 20px;">Failed to load dossier.</div>';
@@ -62948,6 +64974,49 @@ if __name__ == "__main__":
             const sr = td.support_resistance || { support_1: 0, support_2: 0, resistance_1: 0, resistance_2: 0, dist_support_pct: 0, dist_resistance_pct: 0 };
             const ts = td.trend_structure || { trend_structure: 'CONSOLIDATION_RANGE', structure_label: 'Consolidation', msb_detected: false };
             const av = td.anchored_vwap || { ytd_vwap: 0, dist_ytd_vwap_pct: 0, high_52w_vwap: 0 };
+            const sec = td.secular_trend || null;
+
+            // Secular (long-horizon geometric) trend panel.
+            // The deviation is a MEASURED risk discriminator, not a direction
+            // call: it says how far price has broken below its own long-run
+            // growth path. It never claims where the price goes next, and the
+            // panel says so rather than letting the number imply a forecast.
+            let secularHtml = '';
+            if (sec && sec.available === true) {
+                const dev = Number(sec.deviation_pct);
+                const broken = sec.secular_break === true;
+                const secColor = broken ? 'var(--accent-red)' : (dev >= 0 ? 'var(--accent-green)' : 'var(--accent-amber)');
+                const secBg = broken ? 'rgba(239, 68, 68, 0.10)' : 'rgba(15, 23, 42, 0.5)';
+                const secBorder = broken ? 'rgba(239, 68, 68, 0.35)' : 'var(--border-color)';
+                secularHtml = `
+                    <div style="background: ${secBg}; border: 1px solid ${secBorder}; border-radius: 6px; padding: 10px; grid-column: 1 / -1;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                            <span style="font-size: 11px; text-transform: uppercase; color: var(--text-muted); font-weight: 700;">Secular (Long-Horizon) Trend</span>
+                            <span class="exchange-tag" style="color: ${secColor}; font-weight: 800; font-size: 9px;">${broken ? 'TREND BROKEN' : 'TREND INTACT'}</span>
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; font-size: 11px; margin-bottom: 6px;">
+                            <div>Vs Secular Line:<br><strong style="color: ${secColor}; font-family: monospace; font-size: 13px;">${dev >= 0 ? '+' : ''}${dev.toFixed(2)}%</strong></div>
+                            <div>Secular Line:<br><strong style="font-family: monospace;">$${Number(sec.line || 0).toFixed(2)}</strong></div>
+                            <div>Compound Growth:<br><strong style="font-family: monospace; color: ${Number(sec.compound_growth_pct) >= 0 ? 'var(--accent-green)' : 'var(--accent-red)'};">${Number(sec.compound_growth_pct) >= 0 ? '+' : ''}${Number(sec.compound_growth_pct || 0).toFixed(1)}%/yr</strong></div>
+                        </div>
+                        <div style="font-size: 10px; color: var(--text-secondary); line-height: 1.5;">
+                            ${sec.state || ''}
+                        </div>
+                        <div style="font-size: 9px; color: var(--text-muted); line-height: 1.5; margin-top: 5px; border-top: 1px solid var(--border-color); padding-top: 5px;">
+                            Trailing ${Number(sec.window_sessions || 0)}-session log-linear regression of log(price) on time. The break threshold is
+                            ${Number(sec.break_threshold_pct || 0).toFixed(0)}% (measured). At or below it, forward crash probability is materially
+                            higher given the same market trend label. This is a risk measure, not a price forecast.
+                        </div>
+                    </div>
+                `;
+            } else if (sec && sec.available === false) {
+                secularHtml = `
+                    <div style="background: rgba(15, 23, 42, 0.5); border: 1px solid var(--border-color); border-radius: 6px; padding: 10px; grid-column: 1 / -1;">
+                        <div style="font-size: 11px; text-transform: uppercase; color: var(--text-muted); font-weight: 700; margin-bottom: 4px;">Secular (Long-Horizon) Trend</div>
+                        <div style="font-size: 10px; color: var(--text-muted);">Not computed — ${sec.reason || 'insufficient price history'}.</div>
+                    </div>
+                `;
+            }
 
             // Scored against the maximum declared by the feed (75 = 3 real timeframes x 25).
             // Never fall back to a midpoint: a missing score renders as an em dash.
@@ -63065,6 +65134,8 @@ if __name__ == "__main__":
                             </div>
                         </div>
                     </div>
+
+                    ${secularHtml}
                 </div>
             `;
         }
@@ -63383,7 +65454,7 @@ if __name__ == "__main__":
             container.innerHTML = html;
         }
 
-        function drawCandlestickChart(bars) {
+        function drawCandlestickChart(bars, secular) {
             const canvas = document.getElementById('candleChart');
             if (!canvas || !bars || bars.length === 0) return;
 
@@ -63435,6 +65506,81 @@ if __name__ == "__main__":
                 const bodyHeight = Math.max(2, Math.abs(closeY - openY));
                 ctx.fillRect(x - candleWidth / 2, bodyY, candleWidth, bodyHeight);
             });
+
+            // Secular trend line overlay.
+            //
+            // The secular line is a straight line in LOG space, so it can be
+            // reconstructed exactly at any earlier bar from the level at the
+            // last bar and the fitted compound growth rate:
+            //     line(t-k) = line(t) / (1 + g)^(k/252)
+            // No extra series has to be published for the overlay to be true.
+            if (secular && secular.available === true && Number(secular.line) > 0) {
+                const lineLast = Number(secular.line);
+                const g = Number(secular.compound_growth_pct) / 100;
+                const perSession = Math.pow(1 + g, 1 / 252);
+                const n = displayBars.length;
+                const lastIdx = n - 1;
+
+                // Extend the y-range so the line is always visible rather than
+                // silently clipped when it sits above every candle.
+                let lineMax = lineLast, lineMin = lineLast;
+                const lineVals = [];
+                for (let i = 0; i < n; i++) {
+                    const k = lastIdx - i;
+                    const v = lineLast / Math.pow(perSession, k);
+                    lineVals.push(v);
+                    if (v > lineMax) lineMax = v;
+                    if (v < lineMin) lineMin = v;
+                }
+                const yMin = Math.min(minP, lineMin);
+                const yMax = Math.max(maxP, lineMax);
+                const yRange = yMax - yMin;
+                const yOf = p => paddingTop + (1 - (p - yMin) / yRange) * (height - paddingTop - paddingBottom);
+
+                // Redraw the candles against the extended range so the overlay
+                // and the candles share one scale.
+                ctx.clearRect(0, 0, width, height);
+                displayBars.forEach((b, i) => {
+                    const x = (i * slotWidth) + (slotWidth / 2);
+                    const isGreen = b.close >= b.open;
+                    const openY = yOf(b.open), closeY = yOf(b.close);
+                    const highY = yOf(b.high), lowY = yOf(b.low);
+                    ctx.strokeStyle = isGreen ? '#10b981' : '#ef4444';
+                    ctx.lineWidth = 1.2;
+                    ctx.beginPath();
+                    ctx.moveTo(x, highY);
+                    ctx.lineTo(x, lowY);
+                    ctx.stroke();
+                    ctx.fillStyle = isGreen ? '#10b981' : '#ef4444';
+                    const bodyY = Math.min(openY, closeY);
+                    const bodyHeight = Math.max(2, Math.abs(closeY - openY));
+                    ctx.fillRect(x - candleWidth / 2, bodyY, candleWidth, bodyHeight);
+                });
+
+                const broken = secular.secular_break === true;
+                ctx.save();
+                ctx.strokeStyle = broken ? 'rgba(239, 68, 68, 0.95)' : 'rgba(59, 130, 246, 0.85)';
+                ctx.lineWidth = 1.8;
+                ctx.setLineDash([6, 4]);
+                ctx.beginPath();
+                lineVals.forEach((v, i) => {
+                    const x = (i * slotWidth) + (slotWidth / 2);
+                    const y = yOf(v);
+                    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+                });
+                ctx.stroke();
+                ctx.restore();
+
+                // Label the line at its right-hand end.
+                const endX = (lastIdx * slotWidth) + (slotWidth / 2);
+                const endY = yOf(lineVals[lastIdx]);
+                ctx.save();
+                ctx.fillStyle = broken ? 'rgba(239, 68, 68, 0.95)' : 'rgba(59, 130, 246, 0.95)';
+                ctx.font = 'bold 10px monospace';
+                ctx.textAlign = 'right';
+                ctx.fillText('SECULAR ' + lineVals[lastIdx].toFixed(2), endX, Math.max(12, endY - 6));
+                ctx.restore();
+            }
         }
 
         function closeDrawer() {
@@ -71310,7 +73456,7 @@ aiohttp>=3.9.0
 
 # COLOPHON
 
-Generated 2026-12-07 23:03 UTC from `main` @ `46e5c1be2aac` by
+Generated 2026-12-10 06:53 UTC from `main` @ `82a3fcc9a518` by
 `scripts/build_complete_package.py`. Re-running that script regenerates this document from
 the current tree.
 

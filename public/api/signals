@@ -1,13 +1,13 @@
 {
-  "as_of_date": "2026-12-07",
-  "generated_at": "2026-12-07T21:39:14.054871+00:00",
-  "total_active_signals": 37,
+  "as_of_date": "2026-12-10",
+  "generated_at": "2026-12-10T06:05:33.879605+00:00",
+  "total_active_signals": 30,
   "gate_context": {
     "composite_gate": 50,
     "securities_scored": 163,
-    "securities_clearing_gate": 41,
-    "highest_composite_score": 66,
-    "highest_composite_symbol": "CNR",
+    "securities_clearing_gate": 35,
+    "highest_composite_score": 67,
+    "highest_composite_symbol": "XIU",
     "regimes": {
       "US": {
         "regime_state": "CONSOLIDATION",
@@ -25,55 +25,55 @@
   },
   "signals": [
     {
-      "symbol": "CNR",
-      "exchange": "TSX",
-      "name": "Canadian National Railway",
-      "currency": "CAD",
-      "composite_score": 66,
+      "symbol": "AAPL",
+      "exchange": "NASDAQ",
+      "name": "Apple Inc.",
+      "currency": "USD",
+      "composite_score": 51,
       "confidence_tier": "B",
       "direction": "LONG",
       "stance": "POTENTIAL LONG SETUP",
-      "setup_type": "BREAKOUT",
-      "preferred_entry": 183.4,
-      "alt_entry": 181.08,
+      "setup_type": "PULLBACK",
+      "preferred_entry": 352.27,
+      "alt_entry": 349.62,
       "entry_zone": [
-        182.53,
-        184.56
+        351.88,
+        353.78
       ],
-      "structural_stop": 176.84,
-      "stop_distance_pct": 3.6,
+      "structural_stop": 335.68,
+      "stop_distance_pct": 4.7,
       "targets": [
         {
-          "target": 191.61,
-          "basis": "Trim candidate at nearest major resistance level ($192.57)",
-          "rr": 1.25
+          "target": 368.03,
+          "basis": "Trim candidate at nearest major resistance level ($369.88)",
+          "rr": 0.95
         },
         {
-          "target": 199.8,
-          "basis": "Extension at 2.5x per-share risk (+8.9%)",
+          "target": 393.75,
+          "basis": "Extension at 2.5x per-share risk (+11.8%)",
           "rr": 2.5
         },
         {
-          "target": 209.64,
-          "basis": "Extension at 4.0x per-share risk (+14.3%)"
+          "target": 418.63,
+          "basis": "Extension at 4.0x per-share risk (+18.8%)"
         }
       ],
-      "risk_reward_ratio": 1.25,
-      "planned_rr_t1": 1.25,
+      "risk_reward_ratio": 0.95,
+      "planned_rr_t1": 0.95,
       "planned_rr_t2": 2.5,
       "realized_rr_t1": null,
       "holding_period_desc": "POSITION \u2014 empirical winner distribution: 20\u201365 sessions (median 38)",
       "invalidation_predicates": [
         {
           "predicate": "DAILY_CLOSE_BELOW_LEVEL",
-          "level": 176.84,
-          "description": "Daily closing price finishes below structural stop loss of $176.84"
+          "level": 335.68,
+          "description": "Daily closing price finishes below structural stop loss of $335.68"
         },
         {
           "predicate": "BREAKOUT_FAILURE_CONSECUTIVE_CLOSES",
-          "level": 183.4,
+          "level": 352.27,
           "cycles": 2,
-          "description": "Two consecutive closes back below $183.40 on declining volume"
+          "description": "Two consecutive closes back below $352.27 on declining volume"
         },
         {
           "predicate": "RELATIVE_STRENGTH_COLLAPSE",
@@ -96,14 +96,119 @@
         }
       ],
       "risk_notes": [
-        "Volatility Sizing: 14-day ATR is 1.6%; position sizing must calibrate to $6.56/share risk.",
-        "Structural Risk: Stop loss is positioned 3.6% below preferred entry price.",
+        "Volatility Sizing: 14-day ATR is 2.1%; position sizing must calibrate to $16.59/share risk.",
+        "Structural Risk: Stop loss is positioned 4.7% below preferred entry price.",
+        "Macro Regime Context: Operating in CONSOLIDATION regime with regime multiplier applied."
+      ],
+      "rationale": {
+        "technical": [
+          "Setup Type: PULLBACK verified with 14-day RSI at 53.3.",
+          "Volume participation: 20-day RVOL at 0.77x average daily volume."
+        ],
+        "fundamental": [
+          "Fundamental Quality Score: 77/100 with Valuation Score at 20/100.",
+          "Point-in-Time status: FULL."
+        ],
+        "news_catalysts": [
+          "Recent verified disclosures: 5 continuous filing events recorded."
+        ],
+        "macro": [
+          "Operating within CONSOLIDATION regime context."
+        ],
+        "sector": [
+          "Sector alignment within Information Technology."
+        ],
+        "regime": [
+          "Positive forward expectancy across empirical walk-forward historical analogues in CONSOLIDATION regime."
+        ]
+      },
+      "data_lineage": {
+        "price_source": "PRIMARY_EXCHANGE_CANONICAL_EOD",
+        "fundamentals_source": "SEC_EDGAR_XBRL",
+        "news_source": "OFFICIAL_REGULATORY_FILINGS",
+        "point_in_time_verified": true
+      }
+    },
+    {
+      "symbol": "CNR",
+      "exchange": "TSX",
+      "name": "Canadian National Railway",
+      "currency": "CAD",
+      "composite_score": 64,
+      "confidence_tier": "B",
+      "direction": "LONG",
+      "stance": "POTENTIAL LONG SETUP",
+      "setup_type": "BASE_BREAKOUT",
+      "preferred_entry": 179.07,
+      "alt_entry": 176.38,
+      "entry_zone": [
+        177.81,
+        179.7
+      ],
+      "structural_stop": 172.14,
+      "stop_distance_pct": 3.9,
+      "targets": [
+        {
+          "target": 187.08,
+          "basis": "Trim candidate at nearest major resistance level ($188.02)",
+          "rr": 1.16
+        },
+        {
+          "target": 196.39,
+          "basis": "Extension at 2.5x per-share risk (+9.7%)",
+          "rr": 2.5
+        },
+        {
+          "target": 206.79,
+          "basis": "Extension at 4.0x per-share risk (+15.5%)"
+        }
+      ],
+      "risk_reward_ratio": 1.16,
+      "planned_rr_t1": 1.16,
+      "planned_rr_t2": 2.5,
+      "realized_rr_t1": null,
+      "holding_period_desc": "POSITION \u2014 empirical winner distribution: 20\u201365 sessions (median 38)",
+      "invalidation_predicates": [
+        {
+          "predicate": "DAILY_CLOSE_BELOW_LEVEL",
+          "level": 172.14,
+          "description": "Daily closing price finishes below structural stop loss of $172.14"
+        },
+        {
+          "predicate": "BREAKOUT_FAILURE_CONSECUTIVE_CLOSES",
+          "level": 179.07,
+          "cycles": 2,
+          "description": "Two consecutive closes back below $179.07 on declining volume"
+        },
+        {
+          "predicate": "RELATIVE_STRENGTH_COLLAPSE",
+          "threshold_percentile": 40,
+          "description": "Relative strength rank vs sector benchmark drops below the 40th percentile"
+        },
+        {
+          "predicate": "MATERIAL_ADVERSE_NEWS_EVENT",
+          "min_materiality": 4,
+          "description": "Unresolved Materiality 4+ regulatory, accounting, or going-concern disclosure"
+        },
+        {
+          "predicate": "REGIME_SHIFT_CRISIS",
+          "gated_regimes": [
+            "HIGH_VOLATILITY",
+            "BEARISH",
+            "CRISIS"
+          ],
+          "description": "Macro regime deterioration to High Volatility, Bearish, or Crisis state"
+        }
+      ],
+      "risk_notes": [
+        "Volatility Sizing: 14-day ATR is 1.8%; position sizing must calibrate to $6.93/share risk.",
+        "Structural Risk: Stop loss is positioned 3.9% below preferred entry price.",
         "Macro Regime Context: Operating in WEAK_BULL regime with regime multiplier applied."
       ],
       "rationale": {
         "technical": [
-          "Setup Type: BREAKOUT verified with 14-day RSI at 61.4.",
-          "Volume participation: 20-day RVOL at 1.36x average daily volume."
+          "Setup Type: BASE BREAKOUT verified with 14-day RSI at 49.2.",
+          "Volume participation: 20-day RVOL at 1.88x average daily volume."
         ],
         "fundamental": [
           "Fundamental Quality Score: 54/100 with Valuation Score at 80/100.",
@@ -130,55 +235,55 @@
       }
     },
     {
-      "symbol": "BAM",
+      "symbol": "CNQ",
       "exchange": "TSX",
-      "name": "Brookfield Asset Management",
+      "name": "Canadian Natural Resources",
       "currency": "CAD",
-      "composite_score": 59,
+      "composite_score": 58,
       "confidence_tier": "B",
       "direction": "LONG",
       "stance": "POTENTIAL LONG SETUP",
-      "setup_type": "BREAKOUT",
-      "preferred_entry": 76.96,
-      "alt_entry": 75.27,
+      "setup_type": "TREND_CONTINUATION",
+      "preferred_entry": 68.2,
+      "alt_entry": 66.74,
       "entry_zone": [
-        76.33,
-        77.8
+        67.68,
+        68.46
       ],
-      "structural_stop": 72.32,
-      "stop_distance_pct": 6.0,
+      "structural_stop": 65.33,
+      "stop_distance_pct": 4.2,
       "targets": [
         {
-          "target": 80.41,
-          "basis": "Trim candidate at nearest major resistance level ($80.81)",
-          "rr": 0.74
+          "target": 68.65,
+          "basis": "Trim candidate at nearest major resistance level ($68.99)",
+          "rr": 0.16
         },
         {
-          "target": 88.56,
-          "basis": "Extension at 2.5x per-share risk (+15.1%)",
+          "target": 75.38,
+          "basis": "Extension at 2.5x per-share risk (+10.5%)",
           "rr": 2.5
         },
         {
-          "target": 95.52,
-          "basis": "Extension at 4.0x per-share risk (+24.1%)"
+          "target": 79.68,
+          "basis": "Extension at 4.0x per-share risk (+16.8%)"
         }
       ],
-      "risk_reward_ratio": 0.74,
-      "planned_rr_t1": 0.74,
+      "risk_reward_ratio": 0.16,
+      "planned_rr_t1": 0.16,
       "planned_rr_t2": 2.5,
       "realized_rr_t1": null,
       "holding_period_desc": "POSITION \u2014 empirical winner distribution: 20\u201365 sessions (median 38)",
       "invalidation_predicates": [
         {
           "predicate": "DAILY_CLOSE_BELOW_LEVEL",
-          "level": 72.32,
-          "description": "Daily closing price finishes below structural stop loss of $72.32"
+          "level": 65.33,
+          "description": "Daily closing price finishes below structural stop loss of $65.33"
         },
         {
           "predicate": "BREAKOUT_FAILURE_CONSECUTIVE_CLOSES",
-          "level": 76.96,
+          "level": 68.2,
           "cycles": 2,
-          "description": "Two consecutive closes back below $76.96 on declining volume"
+          "description": "Two consecutive closes back below $68.20 on declining volume"
         },
         {
           "predicate": "RELATIVE_STRENGTH_COLLAPSE",
@@ -201,15 +306,120 @@
         }
       ],
       "risk_notes": [
-        "Volatility Sizing: 14-day ATR is 2.7%; position sizing must calibrate to $4.64/share risk.",
-        "Structural Risk: Stop loss is positioned 6.0% below preferred entry price.",
+        "Volatility Sizing: 14-day ATR is 1.9%; position sizing must calibrate to $2.87/share risk.",
+        "Structural Risk: Stop loss is positioned 4.2% below preferred entry price.",
+        "Macro Regime Context: Operating in WEAK_BULL regime with regime multiplier applied."
+      ],
+      "rationale": {
+        "technical": [
+          "Setup Type: TREND CONTINUATION verified with 14-day RSI at 51.1.",
+          "Volume participation: 20-day RVOL at 2.39x average daily volume."
+        ],
+        "fundamental": [
+          "Fundamental Quality Score: 86/100 with Valuation Score at 81/100.",
+          "Point-in-Time status: FULL."
+        ],
+        "news_catalysts": [
+          "Recent verified disclosures: 5 continuous filing events recorded."
+        ],
+        "macro": [
+          "Operating within WEAK_BULL regime context."
+        ],
+        "sector": [
+          "Sector alignment within Energy."
+        ],
+        "regime": [
+          "Positive forward expectancy across empirical walk-forward historical analogues in WEAK_BULL regime."
+        ]
+      },
+      "data_lineage": {
+        "price_source": "PRIMARY_EXCHANGE_CANONICAL_EOD",
+        "fundamentals_source": "SEC_EDGAR_XBRL",
+        "news_source": "OFFICIAL_REGULATORY_FILINGS",
+        "point_in_time_verified": true
+      }
+    },
+    {
+      "symbol": "BAM",
+      "exchange": "TSX",
+      "name": "Brookfield Asset Management",
+      "currency": "CAD",
+      "composite_score": 61,
+      "confidence_tier": "B",
+      "direction": "LONG",
+      "stance": "POTENTIAL LONG SETUP",
+      "setup_type": "PULLBACK",
+      "preferred_entry": 76.31,
+      "alt_entry": 74.03,
+      "entry_zone": [
+        75.19,
+        76.76
+      ],
+      "structural_stop": 71.36,
+      "stop_distance_pct": 6.5,
+      "targets": [
+        {
+          "target": 76.37,
+          "basis": "Trim candidate at nearest major resistance level ($76.75)",
+          "rr": 0.01
+        },
+        {
+          "target": 88.69,
+          "basis": "Extension at 2.5x per-share risk (+16.2%)",
+          "rr": 2.5
+        },
+        {
+          "target": 96.11,
+          "basis": "Extension at 4.0x per-share risk (+25.9%)"
+        }
+      ],
+      "risk_reward_ratio": 0.01,
+      "planned_rr_t1": 0.01,
+      "planned_rr_t2": 2.5,
+      "realized_rr_t1": null,
+      "holding_period_desc": "POSITION \u2014 empirical winner distribution: 20\u201365 sessions (median 38)",
+      "invalidation_predicates": [
+        {
+          "predicate": "DAILY_CLOSE_BELOW_LEVEL",
+          "level": 71.36,
+          "description": "Daily closing price finishes below structural stop loss of $71.36"
+        },
+        {
+          "predicate": "BREAKOUT_FAILURE_CONSECUTIVE_CLOSES",
+          "level": 76.31,
+          "cycles": 2,
+          "description": "Two consecutive closes back below $76.31 on declining volume"
+        },
+        {
+          "predicate": "RELATIVE_STRENGTH_COLLAPSE",
+          "threshold_percentile": 40,
+          "description": "Relative strength rank vs sector benchmark drops below the 40th percentile"
+        },
+        {
+          "predicate": "MATERIAL_ADVERSE_NEWS_EVENT",
+          "min_materiality": 4,
+          "description": "Unresolved Materiality 4+ regulatory, accounting, or going-concern disclosure"
+        },
+        {
+          "predicate": "REGIME_SHIFT_CRISIS",
+          "gated_regimes": [
+            "HIGH_VOLATILITY",
+            "BEARISH",
+            "CRISIS"
+          ],
+          "description": "Macro regime deterioration to High Volatility, Bearish, or Crisis state"
+        }
+      ],
+      "risk_notes": [
+        "Volatility Sizing: 14-day ATR is 2.9%; position sizing must calibrate to $4.95/share risk.",
+        "Structural Risk: Stop loss is positioned 6.5% below preferred entry price.",
         "Macro Regime Context: Operating in WEAK_BULL regime with regime multiplier applied.",
         "Data Gap Note: Non-reported concepts: OperatingIncome, TotalDebt. Weights renormalized."
       ],
       "rationale": {
         "technical": [
-          "Setup Type: BREAKOUT verified with 14-day RSI at 61.7.",
-          "Volume participation: 20-day RVOL at 1.22x average daily volume."
+          "Setup Type: PULLBACK verified with 14-day RSI at 57.4.",
+          "Volume participation: 20-day RVOL at 0.29x average daily volume."
         ],
         "fundamental": [
           "Fundamental Quality Score: 62/100 with Valuation Score at 68/100.",
@@ -236,160 +446,55 @@
       }
     },
     {
-      "symbol": "CP",
-      "exchange": "TSX",
-      "name": "Canadian Pacific Kansas City",
-      "currency": "CAD",
-      "composite_score": 52,
-      "confidence_tier": "B",
-      "direction": "LONG",
-      "stance": "POTENTIAL LONG SETUP",
-      "setup_type": "PULLBACK",
-      "preferred_entry": 136.61,
-      "alt_entry": 132.86,
-      "entry_zone": [
-        135.42,
-        137.09
-      ],
-      "structural_stop": 131.36,
-      "stop_distance_pct": 3.8,
-      "targets": [
-        {
-          "target": 142.72,
-          "basis": "Trim candidate at nearest major resistance level ($143.44)",
-          "rr": 1.16
-        },
-        {
-          "target": 149.74,
-          "basis": "Extension at 2.5x per-share risk (+9.6%)",
-          "rr": 2.5
-        },
-        {
-          "target": 157.61,
-          "basis": "Extension at 4.0x per-share risk (+15.4%)"
-        }
-      ],
-      "risk_reward_ratio": 1.16,
-      "planned_rr_t1": 1.16,
-      "planned_rr_t2": 2.5,
-      "realized_rr_t1": null,
-      "holding_period_desc": "POSITION \u2014 empirical winner distribution: 20\u201365 sessions (median 38)",
-      "invalidation_predicates": [
-        {
-          "predicate": "DAILY_CLOSE_BELOW_LEVEL",
-          "level": 131.36,
-          "description": "Daily closing price finishes below structural stop loss of $131.36"
-        },
-        {
-          "predicate": "BREAKOUT_FAILURE_CONSECUTIVE_CLOSES",
-          "level": 136.61,
-          "cycles": 2,
-          "description": "Two consecutive closes back below $136.61 on declining volume"
-        },
-        {
-          "predicate": "RELATIVE_STRENGTH_COLLAPSE",
-          "threshold_percentile": 40,
-          "description": "Relative strength rank vs sector benchmark drops below the 40th percentile"
-        },
-        {
-          "predicate": "MATERIAL_ADVERSE_NEWS_EVENT",
-          "min_materiality": 4,
-          "description": "Unresolved Materiality 4+ regulatory, accounting, or going-concern disclosure"
-        },
-        {
-          "predicate": "REGIME_SHIFT_CRISIS",
-          "gated_regimes": [
-            "HIGH_VOLATILITY",
-            "BEARISH",
-            "CRISIS"
-          ],
-          "description": "Macro regime deterioration to High Volatility, Bearish, or Crisis state"
-        }
-      ],
-      "risk_notes": [
-        "Volatility Sizing: 14-day ATR is 1.7%; position sizing must calibrate to $5.25/share risk.",
-        "Structural Risk: Stop loss is positioned 3.8% below preferred entry price.",
-        "Macro Regime Context: Operating in WEAK_BULL regime with regime multiplier applied."
-      ],
-      "rationale": {
-        "technical": [
-          "Setup Type: PULLBACK verified with 14-day RSI at 65.1.",
-          "Volume participation: 20-day RVOL at 0.88x average daily volume."
-        ],
-        "fundamental": [
-          "Fundamental Quality Score: 29/100 with Valuation Score at 38/100.",
-          "Point-in-Time status: FULL."
-        ],
-        "news_catalysts": [
-          "Recent verified disclosures: 5 continuous filing events recorded."
-        ],
-        "macro": [
-          "Operating within WEAK_BULL regime context."
-        ],
-        "sector": [
-          "Sector alignment within Industrials."
-        ],
-        "regime": [
-          "Positive forward expectancy across empirical walk-forward historical analogues in WEAK_BULL regime."
-        ]
-      },
-      "data_lineage": {
-        "price_source": "PRIMARY_EXCHANGE_CANONICAL_EOD",
-        "fundamentals_source": "SEC_EDGAR_XBRL",
-        "news_source": "OFFICIAL_REGULATORY_FILINGS",
-        "point_in_time_verified": true
-      }
-    },
-    {
       "symbol": "XIU",
       "exchange": "TSX",
       "name": "iShares S&P/TSX 60 Index ETF",
       "currency": "CAD",
-      "composite_score": 59,
+      "composite_score": 67,
       "confidence_tier": "B",
       "direction": "LONG",
       "stance": "POTENTIAL LONG SETUP",
       "setup_type": "TREND_CONTINUATION",
-      "preferred_entry": 52.96,
-      "alt_entry": 52.8,
+      "preferred_entry": 53.24,
+      "alt_entry": 52.55,
       "entry_zone": [
-        52.65,
-        53.12
+        52.97,
+        53.38
       ],
-      "structural_stop": 51.24,
-      "stop_distance_pct": 3.2,
+      "structural_stop": 51.73,
+      "stop_distance_pct": 2.8,
       "targets": [
         {
           "target": 53.72,
           "basis": "Trim candidate at nearest major resistance level ($53.99)",
-          "rr": 0.44
+          "rr": 0.32
         },
         {
-          "target": 57.26,
-          "basis": "Extension at 2.5x per-share risk (+8.1%)",
+          "target": 57.02,
+          "basis": "Extension at 2.5x per-share risk (+7.1%)",
           "rr": 2.5
         },
         {
-          "target": 59.84,
-          "basis": "Extension at 4.0x per-share risk (+13.0%)"
+          "target": 59.28,
+          "basis": "Extension at 4.0x per-share risk (+11.3%)"
         }
       ],
-      "risk_reward_ratio": 0.44,
-      "planned_rr_t1": 0.44,
+      "risk_reward_ratio": 0.32,
+      "planned_rr_t1": 0.32,
       "planned_rr_t2": 2.5,
       "realized_rr_t1": null,
       "holding_period_desc": "POSITION \u2014 empirical winner distribution: 20\u201365 sessions (median 38)",
       "invalidation_predicates": [
         {
           "predicate": "DAILY_CLOSE_BELOW_LEVEL",
-          "level": 51.24,
-          "description": "Daily closing price finishes below structural stop loss of $51.24"
+          "level": 51.73,
+          "description": "Daily closing price finishes below structural stop loss of $51.73"
         },
         {
           "predicate": "BREAKOUT_FAILURE_CONSECUTIVE_CLOSES",
-          "level": 52.96,
+          "level": 53.24,
           "cycles": 2,
-          "description": "Two consecutive closes back below $52.96 on declining volume"
+          "description": "Two consecutive closes back below $53.24 on declining volume"
         },
         {
           "predicate": "RELATIVE_STRENGTH_COLLAPSE",
@@ -412,14 +517,14 @@
         }
       ],
       "risk_notes": [
-        "Volatility Sizing: 14-day ATR is 1.5%; position sizing must calibrate to $1.72/share risk.",
-        "Structural Risk: Stop loss is positioned 3.2% below preferred entry price.",
+        "Volatility Sizing: 14-day ATR is 1.3%; position sizing must calibrate to $1.51/share risk.",
+        "Structural Risk: Stop loss is positioned 2.8% below preferred entry price.",
         "Macro Regime Context: Operating in WEAK_BULL regime with regime multiplier applied."
       ],
       "rationale": {
         "technical": [
-          "Setup Type: TREND CONTINUATION verified with 14-day RSI at 51.1.",
-          "Volume participation: 20-day RVOL at 0.96x average daily volume."
+          "Setup Type: TREND CONTINUATION verified with 14-day RSI at 53.7.",
+          "Volume participation: 20-day RVOL at 0.94x average daily volume."
         ],
         "fundamental": [
           "Fundamental Quality Score: 50/100 with Valuation Score at 50/100.",
@@ -446,324 +551,6 @@
       }
     },
     {
-      "symbol": "BRK-B",
-      "exchange": "NASDAQ",
-      "name": "Berkshire Hathaway (Class B)",
-      "currency": "USD",
-      "composite_score": 53,
-      "confidence_tier": "B",
-      "direction": "LONG",
-      "stance": "POTENTIAL LONG SETUP",
-      "setup_type": "PULLBACK",
-      "preferred_entry": 581.95,
-      "alt_entry": 576.8,
-      "entry_zone": [
-        579.33,
-        583.64
-      ],
-      "structural_stop": 559.89,
-      "stop_distance_pct": 3.8,
-      "targets": [
-        {
-          "target": 582.08,
-          "basis": "Trim candidate at nearest major resistance level ($585.01)",
-          "rr": 0.01
-        },
-        {
-          "target": 637.1,
-          "basis": "Extension at 2.5x per-share risk (+9.5%)",
-          "rr": 2.5
-        },
-        {
-          "target": 670.19,
-          "basis": "Extension at 4.0x per-share risk (+15.2%)"
-        }
-      ],
-      "risk_reward_ratio": 0.01,
-      "planned_rr_t1": 0.01,
-      "planned_rr_t2": 2.5,
-      "realized_rr_t1": null,
-      "holding_period_desc": "POSITION \u2014 empirical winner distribution: 20\u201365 sessions (median 38)",
-      "invalidation_predicates": [
-        {
-          "predicate": "DAILY_CLOSE_BELOW_LEVEL",
-          "level": 559.89,
-          "description": "Daily closing price finishes below structural stop loss of $559.89"
-        },
-        {
-          "predicate": "BREAKOUT_FAILURE_CONSECUTIVE_CLOSES",
-          "level": 581.95,
-          "cycles": 2,
-          "description": "Two consecutive closes back below $581.95 on declining volume"
-        },
-        {
-          "predicate": "RELATIVE_STRENGTH_COLLAPSE",
-          "threshold_percentile": 40,
-          "description": "Relative strength rank vs sector benchmark drops below the 40th percentile"
-        },
-        {
-          "predicate": "MATERIAL_ADVERSE_NEWS_EVENT",
-          "min_materiality": 4,
-          "description": "Unresolved Materiality 4+ regulatory, accounting, or going-concern disclosure"
-        },
-        {
-          "predicate": "REGIME_SHIFT_CRISIS",
-          "gated_regimes": [
-            "HIGH_VOLATILITY",
-            "BEARISH",
-            "CRISIS"
-          ],
-          "description": "Macro regime deterioration to High Volatility, Bearish, or Crisis state"
-        }
-      ],
-      "risk_notes": [
-        "Volatility Sizing: 14-day ATR is 1.5%; position sizing must calibrate to $22.06/share risk.",
-        "Structural Risk: Stop loss is positioned 3.8% below preferred entry price.",
-        "Macro Regime Context: Operating in CONSOLIDATION regime with regime multiplier applied.",
-        "Data Gap Note: Non-reported concepts: Revenues, NetIncomeLoss, OperatingIncome, OperatingCashFlow, StockholdersEquity, TotalAssets, TotalDebt, DilutedSharesOutstanding, DividendsPaid. Weights renormalized."
-      ],
-      "rationale": {
-        "technical": [
-          "Setup Type: PULLBACK verified with 14-day RSI at 62.2.",
-          "Volume participation: 20-day RVOL at 0.82x average daily volume."
-        ],
-        "fundamental": [
-          "Fundamental Quality Score: 50/100 with Valuation Score at 50/100.",
-          "Point-in-Time status: LOW_DATA."
-        ],
-        "news_catalysts": [
-          "Recent verified disclosures: 0 continuous filing events recorded."
-        ],
-        "macro": [
-          "Operating within CONSOLIDATION regime context."
-        ],
-        "sector": [
-          "Sector alignment within Financials."
-        ],
-        "regime": [
-          "Positive forward expectancy across empirical walk-forward historical analogues in CONSOLIDATION regime."
-        ]
-      },
-      "data_lineage": {
-        "price_source": "PRIMARY_EXCHANGE_CANONICAL_EOD",
-        "fundamentals_source": "SEC_EDGAR_XBRL",
-        "news_source": "OFFICIAL_REGULATORY_FILINGS",
-        "point_in_time_verified": true
-      }
-    },
-    {
-      "symbol": "COST",
-      "exchange": "NASDAQ",
-      "name": "Costco",
-      "currency": "USD",
-      "composite_score": 53,
-      "confidence_tier": "B",
-      "direction": "LONG",
-      "stance": "POTENTIAL LONG SETUP",
-      "setup_type": "PULLBACK",
-      "preferred_entry": 1105.04,
-      "alt_entry": 1085.05,
-      "entry_zone": [
-        1095.96,
-        1108.67
-      ],
-      "structural_stop": 1065.08,
-      "stop_distance_pct": 3.6,
-      "targets": [
-        {
-          "target": 1117.62,
-          "basis": "Trim candidate at nearest major resistance level ($1123.24)",
-          "rr": 0.31
-        },
-        {
-          "target": 1204.94,
-          "basis": "Extension at 2.5x per-share risk (+9.0%)",
-          "rr": 2.5
-        },
-        {
-          "target": 1264.88,
-          "basis": "Extension at 4.0x per-share risk (+14.5%)"
-        }
-      ],
-      "risk_reward_ratio": 0.31,
-      "planned_rr_t1": 0.31,
-      "planned_rr_t2": 2.5,
-      "realized_rr_t1": null,
-      "holding_period_desc": "POSITION \u2014 empirical winner distribution: 20\u201365 sessions (median 38)",
-      "invalidation_predicates": [
-        {
-          "predicate": "DAILY_CLOSE_BELOW_LEVEL",
-          "level": 1065.08,
-          "description": "Daily closing price finishes below structural stop loss of $1065.08"
-        },
-        {
-          "predicate": "BREAKOUT_FAILURE_CONSECUTIVE_CLOSES",
-          "level": 1105.04,
-          "cycles": 2,
-          "description": "Two consecutive closes back below $1105.04 on declining volume"
-        },
-        {
-          "predicate": "RELATIVE_STRENGTH_COLLAPSE",
-          "threshold_percentile": 40,
-          "description": "Relative strength rank vs sector benchmark drops below the 40th percentile"
-        },
-        {
-          "predicate": "MATERIAL_ADVERSE_NEWS_EVENT",
-          "min_materiality": 4,
-          "description": "Unresolved Materiality 4+ regulatory, accounting, or going-concern disclosure"
-        },
-        {
-          "predicate": "REGIME_SHIFT_CRISIS",
-          "gated_regimes": [
-            "HIGH_VOLATILITY",
-            "BEARISH",
-            "CRISIS"
-          ],
-          "description": "Macro regime deterioration to High Volatility, Bearish, or Crisis state"
-        }
-      ],
-      "risk_notes": [
-        "Volatility Sizing: 14-day ATR is 1.6%; position sizing must calibrate to $39.96/share risk.",
-        "Structural Risk: Stop loss is positioned 3.6% below preferred entry price.",
-        "Macro Regime Context: Operating in CONSOLIDATION regime with regime multiplier applied.",
-        "Data Gap Note: Non-reported concepts: Revenues, NetIncomeLoss, OperatingIncome, OperatingCashFlow, StockholdersEquity, TotalAssets, TotalDebt, DilutedSharesOutstanding, DividendsPaid. Weights renormalized."
-      ],
-      "rationale": {
-        "technical": [
-          "Setup Type: PULLBACK verified with 14-day RSI at 64.4.",
-          "Volume participation: 20-day RVOL at 0.93x average daily volume."
-        ],
-        "fundamental": [
-          "Fundamental Quality Score: 50/100 with Valuation Score at 50/100.",
-          "Point-in-Time status: LOW_DATA."
-        ],
-        "news_catalysts": [
-          "Recent verified disclosures: 0 continuous filing events recorded."
-        ],
-        "macro": [
-          "Operating within CONSOLIDATION regime context."
-        ],
-        "sector": [
-          "Sector alignment within Consumer Staples."
-        ],
-        "regime": [
-          "Positive forward expectancy across empirical walk-forward historical analogues in CONSOLIDATION regime."
-        ]
-      },
-      "data_lineage": {
-        "price_source": "PRIMARY_EXCHANGE_CANONICAL_EOD",
-        "fundamentals_source": "SEC_EDGAR_XBRL",
-        "news_source": "OFFICIAL_REGULATORY_FILINGS",
-        "point_in_time_verified": true
-      }
-    },
-    {
-      "symbol": "DHR",
-      "exchange": "NASDAQ",
-      "name": "Danaher Corporation",
-      "currency": "USD",
-      "composite_score": 53,
-      "confidence_tier": "B",
-      "direction": "LONG",
-      "stance": "POTENTIAL LONG SETUP",
-      "setup_type": "PULLBACK",
-      "preferred_entry": 232.6,
-      "alt_entry": 227.72,
-      "entry_zone": [
-        229.76,
-        233.74
-      ],
-      "structural_stop": 220.09,
-      "stop_distance_pct": 5.4,
-      "targets": [
-        {
-          "target": 237.06,
-          "basis": "Trim candidate at nearest major resistance level ($238.25)",
-          "rr": 0.36
-        },
-        {
-          "target": 263.88,
-          "basis": "Extension at 2.5x per-share risk (+13.4%)",
-          "rr": 2.5
-        },
-        {
-          "target": 282.64,
-          "basis": "Extension at 4.0x per-share risk (+21.5%)"
-        }
-      ],
-      "risk_reward_ratio": 0.36,
-      "planned_rr_t1": 0.36,
-      "planned_rr_t2": 2.5,
-      "realized_rr_t1": null,
-      "holding_period_desc": "POSITION \u2014 empirical winner distribution: 20\u201365 sessions (median 38)",
-      "invalidation_predicates": [
-        {
-          "predicate": "DAILY_CLOSE_BELOW_LEVEL",
-          "level": 220.09,
-          "description": "Daily closing price finishes below structural stop loss of $220.09"
-        },
-        {
-          "predicate": "BREAKOUT_FAILURE_CONSECUTIVE_CLOSES",
-          "level": 232.6,
-          "cycles": 2,
-          "description": "Two consecutive closes back below $232.60 on declining volume"
-        },
-        {
-          "predicate": "RELATIVE_STRENGTH_COLLAPSE",
-          "threshold_percentile": 40,
-          "description": "Relative strength rank vs sector benchmark drops below the 40th percentile"
-        },
-        {
-          "predicate": "MATERIAL_ADVERSE_NEWS_EVENT",
-          "min_materiality": 4,
-          "description": "Unresolved Materiality 4+ regulatory, accounting, or going-concern disclosure"
-        },
-        {
-          "predicate": "REGIME_SHIFT_CRISIS",
-          "gated_regimes": [
-            "HIGH_VOLATILITY",
-            "BEARISH",
-            "CRISIS"
-          ],
-          "description": "Macro regime deterioration to High Volatility, Bearish, or Crisis state"
-        }
-      ],
-      "risk_notes": [
-        "Volatility Sizing: 14-day ATR is 2.4%; position sizing must calibrate to $12.51/share risk.",
-        "Structural Risk: Stop loss is positioned 5.4% below preferred entry price.",
-        "Macro Regime Context: Operating in CONSOLIDATION regime with regime multiplier applied.",
-        "Data Gap Note: Non-reported concepts: Revenues, NetIncomeLoss, OperatingIncome, OperatingCashFlow, StockholdersEquity, TotalAssets, TotalDebt, DilutedSharesOutstanding, DividendsPaid. Weights renormalized."
-      ],
-      "rationale": {
-        "technical": [
-          "Setup Type: PULLBACK verified with 14-day RSI at 55.4.",
-          "Volume participation: 20-day RVOL at 0.86x average daily volume."
-        ],
-        "fundamental": [
-          "Fundamental Quality Score: 50/100 with Valuation Score at 50/100.",
-          "Point-in-Time status: LOW_DATA."
-        ],
-        "news_catalysts": [
-          "Recent verified disclosures: 0 continuous filing events recorded."
-        ],
-        "macro": [
-          "Operating within CONSOLIDATION regime context."
-        ],
-        "sector": [
-          "Sector alignment within Health Care."
-        ],
-        "regime": [
-          "Positive forward expectancy across empirical walk-forward historical analogues in CONSOLIDATION regime."
-        ]
-      },
-      "data_lineage": {
-        "price_source": "PRIMARY_EXCHANGE_CANONICAL_EOD",
-        "fundamentals_source": "SEC_EDGAR_XBRL",
-        "news_source": "OFFICIAL_REGULATORY_FILINGS",
-        "point_in_time_verified": true
-      }
-    },
-    {
       "symbol": "GILD",
       "exchange": "NASDAQ",
       "name": "Gilead Sciences",
@@ -772,47 +559,47 @@
       "confidence_tier": "B",
       "direction": "LONG",
       "stance": "POTENTIAL LONG SETUP",
-      "setup_type": "BREAKOUT",
-      "preferred_entry": 174.92,
-      "alt_entry": 171.47,
+      "setup_type": "PULLBACK",
+      "preferred_entry": 171.57,
+      "alt_entry": 170.53,
       "entry_zone": [
-        173.63,
-        176.64
+        171.76,
+        172.39
       ],
-      "structural_stop": 165.43,
+      "structural_stop": 162.36,
       "stop_distance_pct": 5.4,
       "targets": [
         {
-          "target": 175.23,
-          "basis": "Trim candidate at nearest major resistance level ($176.11)",
-          "rr": 0.03
+          "target": 175.32,
+          "basis": "Trim candidate at nearest major resistance level ($176.20)",
+          "rr": 0.41
         },
         {
-          "target": 198.64,
-          "basis": "Extension at 2.5x per-share risk (+13.6%)",
+          "target": 194.59,
+          "basis": "Extension at 2.5x per-share risk (+13.4%)",
           "rr": 2.5
         },
         {
-          "target": 212.88,
-          "basis": "Extension at 4.0x per-share risk (+21.7%)"
+          "target": 208.41,
+          "basis": "Extension at 4.0x per-share risk (+21.5%)"
         }
       ],
-      "risk_reward_ratio": 0.03,
-      "planned_rr_t1": 0.03,
+      "risk_reward_ratio": 0.41,
+      "planned_rr_t1": 0.41,
       "planned_rr_t2": 2.5,
       "realized_rr_t1": null,
       "holding_period_desc": "POSITION \u2014 empirical winner distribution: 20\u201365 sessions (median 38)",
       "invalidation_predicates": [
         {
           "predicate": "DAILY_CLOSE_BELOW_LEVEL",
-          "level": 165.43,
-          "description": "Daily closing price finishes below structural stop loss of $165.43"
+          "level": 162.36,
+          "description": "Daily closing price finishes below structural stop loss of $162.36"
         },
         {
           "predicate": "BREAKOUT_FAILURE_CONSECUTIVE_CLOSES",
-          "level": 174.92,
+          "level": 171.57,
           "cycles": 2,
-          "description": "Two consecutive closes back below $174.92 on declining volume"
+          "description": "Two consecutive closes back below $171.57 on declining volume"
         },
         {
           "predicate": "RELATIVE_STRENGTH_COLLAPSE",
@@ -835,227 +622,15 @@
         }
       ],
       "risk_notes": [
-        "Volatility Sizing: 14-day ATR is 2.5%; position sizing must calibrate to $9.49/share risk.",
+        "Volatility Sizing: 14-day ATR is 2.4%; position sizing must calibrate to $9.21/share risk.",
         "Structural Risk: Stop loss is positioned 5.4% below preferred entry price.",
         "Macro Regime Context: Operating in CONSOLIDATION regime with regime multiplier applied.",
         "Data Gap Note: Non-reported concepts: Revenues, NetIncomeLoss, OperatingIncome, OperatingCashFlow, StockholdersEquity, TotalAssets, TotalDebt, DilutedSharesOutstanding, DividendsPaid. Weights renormalized."
       ],
       "rationale": {
         "technical": [
-          "Setup Type: BREAKOUT verified with 14-day RSI at 60.1.",
-          "Volume participation: 20-day RVOL at 1.28x average daily volume."
-        ],
-        "fundamental": [
-          "Fundamental Quality Score: 50/100 with Valuation Score at 50/100.",
-          "Point-in-Time status: LOW_DATA."
-        ],
-        "news_catalysts": [
-          "Recent verified disclosures: 0 continuous filing events recorded."
-        ],
-        "macro": [
-          "Operating within CONSOLIDATION regime context."
-        ],
-        "sector": [
-          "Sector alignment within Health Care."
-        ],
-        "regime": [
-          "Positive forward expectancy across empirical walk-forward historical analogues in CONSOLIDATION regime."
-        ]
-      },
-      "data_lineage": {
-        "price_source": "PRIMARY_EXCHANGE_CANONICAL_EOD",
-        "fundamentals_source": "SEC_EDGAR_XBRL",
-        "news_source": "OFFICIAL_REGULATORY_FILINGS",
-        "point_in_time_verified": true
-      }
-    },
-    {
-      "symbol": "LIN",
-      "exchange": "NASDAQ",
-      "name": "Linde plc",
-      "currency": "USD",
-      "composite_score": 51,
-      "confidence_tier": "B",
-      "direction": "LONG",
-      "stance": "POTENTIAL LONG SETUP",
-      "setup_type": "PULLBACK",
-      "preferred_entry": 528.92,
-      "alt_entry": 518.18,
-      "entry_zone": [
-        524.08,
-        530.85
-      ],
-      "structural_stop": 507.64,
-      "stop_distance_pct": 4.0,
-      "targets": [
-        {
-          "target": 545.46,
-          "basis": "Trim candidate at nearest major resistance level ($548.20)",
-          "rr": 0.78
-        },
-        {
-          "target": 582.12,
-          "basis": "Extension at 2.5x per-share risk (+10.1%)",
-          "rr": 2.5
-        },
-        {
-          "target": 614.04,
-          "basis": "Extension at 4.0x per-share risk (+16.1%)"
-        }
-      ],
-      "risk_reward_ratio": 0.78,
-      "planned_rr_t1": 0.78,
-      "planned_rr_t2": 2.5,
-      "realized_rr_t1": null,
-      "holding_period_desc": "POSITION \u2014 empirical winner distribution: 20\u201365 sessions (median 38)",
-      "invalidation_predicates": [
-        {
-          "predicate": "DAILY_CLOSE_BELOW_LEVEL",
-          "level": 507.64,
-          "description": "Daily closing price finishes below structural stop loss of $507.64"
-        },
-        {
-          "predicate": "BREAKOUT_FAILURE_CONSECUTIVE_CLOSES",
-          "level": 528.92,
-          "cycles": 2,
-          "description": "Two consecutive closes back below $528.92 on declining volume"
-        },
-        {
-          "predicate": "RELATIVE_STRENGTH_COLLAPSE",
-          "threshold_percentile": 40,
-          "description": "Relative strength rank vs sector benchmark drops below the 40th percentile"
-        },
-        {
-          "predicate": "MATERIAL_ADVERSE_NEWS_EVENT",
-          "min_materiality": 4,
-          "description": "Unresolved Materiality 4+ regulatory, accounting, or going-concern disclosure"
-        },
-        {
-          "predicate": "REGIME_SHIFT_CRISIS",
-          "gated_regimes": [
-            "HIGH_VOLATILITY",
-            "BEARISH",
-            "CRISIS"
-          ],
-          "description": "Macro regime deterioration to High Volatility, Bearish, or Crisis state"
-        }
-      ],
-      "risk_notes": [
-        "Volatility Sizing: 14-day ATR is 1.8%; position sizing must calibrate to $21.28/share risk.",
-        "Structural Risk: Stop loss is positioned 4.0% below preferred entry price.",
-        "Macro Regime Context: Operating in CONSOLIDATION regime with regime multiplier applied.",
-        "Data Gap Note: Non-reported concepts: Revenues, NetIncomeLoss, OperatingIncome, OperatingCashFlow, StockholdersEquity, TotalAssets, TotalDebt, DilutedSharesOutstanding, DividendsPaid. Weights renormalized."
-      ],
-      "rationale": {
-        "technical": [
-          "Setup Type: PULLBACK verified with 14-day RSI at 59.5.",
-          "Volume participation: 20-day RVOL at 0.88x average daily volume."
-        ],
-        "fundamental": [
-          "Fundamental Quality Score: 50/100 with Valuation Score at 50/100.",
-          "Point-in-Time status: LOW_DATA."
-        ],
-        "news_catalysts": [
-          "Recent verified disclosures: 0 continuous filing events recorded."
-        ],
-        "macro": [
-          "Operating within CONSOLIDATION regime context."
-        ],
-        "sector": [
-          "Sector alignment within Materials."
-        ],
-        "regime": [
-          "Positive forward expectancy across empirical walk-forward historical analogues in CONSOLIDATION regime."
-        ]
-      },
-      "data_lineage": {
-        "price_source": "PRIMARY_EXCHANGE_CANONICAL_EOD",
-        "fundamentals_source": "SEC_EDGAR_XBRL",
-        "news_source": "OFFICIAL_REGULATORY_FILINGS",
-        "point_in_time_verified": true
-      }
-    },
-    {
-      "symbol": "LLY",
-      "exchange": "NASDAQ",
-      "name": "Eli Lilly and Company",
-      "currency": "USD",
-      "composite_score": 50,
-      "confidence_tier": "B",
-      "direction": "LONG",
-      "stance": "POTENTIAL LONG SETUP",
-      "setup_type": "PULLBACK",
-      "preferred_entry": 1424.07,
-      "alt_entry": 1387.36,
-      "entry_zone": [
-        1404.0,
-        1432.1
-      ],
-      "structural_stop": 1335.75,
-      "stop_distance_pct": 6.2,
-      "targets": [
-        {
-          "target": 1444.08,
-          "basis": "Trim candidate at nearest major resistance level ($1451.34)",
-          "rr": 0.23
-        },
-        {
-          "target": 1644.87,
-          "basis": "Extension at 2.5x per-share risk (+15.5%)",
-          "rr": 2.5
-        },
-        {
-          "target": 1777.35,
-          "basis": "Extension at 4.0x per-share risk (+24.8%)"
-        }
-      ],
-      "risk_reward_ratio": 0.23,
-      "planned_rr_t1": 0.23,
-      "planned_rr_t2": 2.5,
-      "realized_rr_t1": null,
-      "holding_period_desc": "POSITION \u2014 empirical winner distribution: 20\u201365 sessions (median 38)",
-      "invalidation_predicates": [
-        {
-          "predicate": "DAILY_CLOSE_BELOW_LEVEL",
-          "level": 1335.75,
-          "description": "Daily closing price finishes below structural stop loss of $1335.75"
-        },
-        {
-          "predicate": "BREAKOUT_FAILURE_CONSECUTIVE_CLOSES",
-          "level": 1424.07,
-          "cycles": 2,
-          "description": "Two consecutive closes back below $1424.07 on declining volume"
-        },
-        {
-          "predicate": "RELATIVE_STRENGTH_COLLAPSE",
-          "threshold_percentile": 40,
-          "description": "Relative strength rank vs sector benchmark drops below the 40th percentile"
-        },
-        {
-          "predicate": "MATERIAL_ADVERSE_NEWS_EVENT",
-          "min_materiality": 4,
-          "description": "Unresolved Materiality 4+ regulatory, accounting, or going-concern disclosure"
-        },
-        {
-          "predicate": "REGIME_SHIFT_CRISIS",
-          "gated_regimes": [
-            "HIGH_VOLATILITY",
-            "BEARISH",
-            "CRISIS"
-          ],
-          "description": "Macro regime deterioration to High Volatility, Bearish, or Crisis state"
-        }
-      ],
-      "risk_notes": [
-        "Volatility Sizing: 14-day ATR is 2.8%; position sizing must calibrate to $88.32/share risk.",
-        "Structural Risk: Stop loss is positioned 6.2% below preferred entry price.",
-        "Macro Regime Context: Operating in CONSOLIDATION regime with regime multiplier applied.",
-        "Data Gap Note: Non-reported concepts: Revenues, NetIncomeLoss, OperatingIncome, OperatingCashFlow, StockholdersEquity, TotalAssets, TotalDebt, DilutedSharesOutstanding, DividendsPaid. Weights renormalized."
-      ],
-      "rationale": {
-        "technical": [
-          "Setup Type: PULLBACK verified with 14-day RSI at 59.6.",
-          "Volume participation: 20-day RVOL at 0.97x average daily volume."
+          "Setup Type: PULLBACK verified with 14-day RSI at 53.5.",
+          "Volume participation: 20-day RVOL at 0.70x average daily volume."
         ],
         "fundamental": [
           "Fundamental Quality Score: 50/100 with Valuation Score at 50/100.",
@@ -1090,47 +665,47 @@
       "confidence_tier": "B",
       "direction": "LONG",
       "stance": "POTENTIAL LONG SETUP",
-      "setup_type": "PULLBACK",
-      "preferred_entry": 668.06,
-      "alt_entry": 650.26,
+      "setup_type": "TREND_CONTINUATION",
+      "preferred_entry": 676.7,
+      "alt_entry": 657.41,
       "entry_zone": [
-        661.25,
-        670.78
+        671.45,
+        679.33
       ],
-      "structural_stop": 635.33,
-      "stop_distance_pct": 4.9,
+      "structural_stop": 647.81,
+      "stop_distance_pct": 4.3,
       "targets": [
         {
-          "target": 670.65,
-          "basis": "Trim candidate at nearest major resistance level ($674.02)",
-          "rr": 0.08
+          "target": 706.99,
+          "basis": "Trim candidate at nearest major resistance level ($710.54)",
+          "rr": 1.05
         },
         {
-          "target": 749.88,
-          "basis": "Extension at 2.5x per-share risk (+12.2%)",
+          "target": 748.93,
+          "basis": "Extension at 2.5x per-share risk (+10.7%)",
           "rr": 2.5
         },
         {
-          "target": 798.98,
-          "basis": "Extension at 4.0x per-share risk (+19.6%)"
+          "target": 792.26,
+          "basis": "Extension at 4.0x per-share risk (+17.1%)"
         }
       ],
-      "risk_reward_ratio": 0.08,
-      "planned_rr_t1": 0.08,
+      "risk_reward_ratio": 1.05,
+      "planned_rr_t1": 1.05,
       "planned_rr_t2": 2.5,
       "realized_rr_t1": null,
       "holding_period_desc": "POSITION \u2014 empirical winner distribution: 20\u201365 sessions (median 38)",
       "invalidation_predicates": [
         {
           "predicate": "DAILY_CLOSE_BELOW_LEVEL",
-          "level": 635.33,
-          "description": "Daily closing price finishes below structural stop loss of $635.33"
+          "level": 647.81,
+          "description": "Daily closing price finishes below structural stop loss of $647.81"
         },
         {
           "predicate": "BREAKOUT_FAILURE_CONSECUTIVE_CLOSES",
-          "level": 668.06,
+          "level": 676.7,
           "cycles": 2,
-          "description": "Two consecutive closes back below $668.06 on declining volume"
+          "description": "Two consecutive closes back below $676.70 on declining volume"
         },
         {
           "predicate": "RELATIVE_STRENGTH_COLLAPSE",
@@ -1153,15 +728,15 @@
         }
       ],
       "risk_notes": [
-        "Volatility Sizing: 14-day ATR is 2.0%; position sizing must calibrate to $32.73/share risk.",
-        "Structural Risk: Stop loss is positioned 4.9% below preferred entry price.",
+        "Volatility Sizing: 14-day ATR is 1.9%; position sizing must calibrate to $28.89/share risk.",
+        "Structural Risk: Stop loss is positioned 4.3% below preferred entry price.",
         "Macro Regime Context: Operating in CONSOLIDATION regime with regime multiplier applied.",
         "Data Gap Note: Non-reported concepts: Revenues, NetIncomeLoss, OperatingIncome, OperatingCashFlow, StockholdersEquity, TotalAssets, TotalDebt, DilutedSharesOutstanding, DividendsPaid. Weights renormalized."
       ],
       "rationale": {
         "technical": [
-          "Setup Type: PULLBACK verified with 14-day RSI at 61.0.",
-          "Volume participation: 20-day RVOL at 0.83x average daily volume."
+          "Setup Type: TREND CONTINUATION verified with 14-day RSI at 64.1.",
+          "Volume participation: 20-day RVOL at 0.81x average daily volume."
         ],
         "fundamental": [
           "Fundamental Quality Score: 50/100 with Valuation Score at 50/100.",
@@ -1192,369 +767,51 @@
       "exchange": "NASDAQ",
       "name": "Altria",
       "currency": "USD",
-      "composite_score": 54,
-      "confidence_tier": "B",
-      "direction": "LONG",
-      "stance": "POTENTIAL LONG SETUP",
-      "setup_type": "BASE_BREAKOUT",
-      "preferred_entry": 79.28,
-      "alt_entry": 76.6,
-      "entry_zone": [
-        78.58,
-        79.63
-      ],
-      "structural_stop": 75.16,
-      "stop_distance_pct": 5.2,
-      "targets": [
-        {
-          "target": 79.48,
-          "basis": "Trim candidate at nearest major resistance level ($79.88)",
-          "rr": 0.05
-        },
-        {
-          "target": 89.58,
-          "basis": "Extension at 2.5x per-share risk (+13.0%)",
-          "rr": 2.5
-        },
-        {
-          "target": 95.76,
-          "basis": "Extension at 4.0x per-share risk (+20.8%)"
-        }
-      ],
-      "risk_reward_ratio": 0.05,
-      "planned_rr_t1": 0.05,
-      "planned_rr_t2": 2.5,
-      "realized_rr_t1": null,
-      "holding_period_desc": "POSITION \u2014 empirical winner distribution: 20\u201365 sessions (median 38)",
-      "invalidation_predicates": [
-        {
-          "predicate": "DAILY_CLOSE_BELOW_LEVEL",
-          "level": 75.16,
-          "description": "Daily closing price finishes below structural stop loss of $75.16"
-        },
-        {
-          "predicate": "BREAKOUT_FAILURE_CONSECUTIVE_CLOSES",
-          "level": 79.28,
-          "cycles": 2,
-          "description": "Two consecutive closes back below $79.28 on declining volume"
-        },
-        {
-          "predicate": "RELATIVE_STRENGTH_COLLAPSE",
-          "threshold_percentile": 40,
-          "description": "Relative strength rank vs sector benchmark drops below the 40th percentile"
-        },
-        {
-          "predicate": "MATERIAL_ADVERSE_NEWS_EVENT",
-          "min_materiality": 4,
-          "description": "Unresolved Materiality 4+ regulatory, accounting, or going-concern disclosure"
-        },
-        {
-          "predicate": "REGIME_SHIFT_CRISIS",
-          "gated_regimes": [
-            "HIGH_VOLATILITY",
-            "BEARISH",
-            "CRISIS"
-          ],
-          "description": "Macro regime deterioration to High Volatility, Bearish, or Crisis state"
-        }
-      ],
-      "risk_notes": [
-        "Volatility Sizing: 14-day ATR is 2.2%; position sizing must calibrate to $4.12/share risk.",
-        "Structural Risk: Stop loss is positioned 5.2% below preferred entry price.",
-        "Macro Regime Context: Operating in CONSOLIDATION regime with regime multiplier applied.",
-        "Data Gap Note: Non-reported concepts: Revenues, NetIncomeLoss, OperatingIncome, OperatingCashFlow, StockholdersEquity, TotalAssets, TotalDebt, DilutedSharesOutstanding, DividendsPaid. Weights renormalized."
-      ],
-      "rationale": {
-        "technical": [
-          "Setup Type: BASE BREAKOUT verified with 14-day RSI at 62.7.",
-          "Volume participation: 20-day RVOL at 1.16x average daily volume."
-        ],
-        "fundamental": [
-          "Fundamental Quality Score: 50/100 with Valuation Score at 50/100.",
-          "Point-in-Time status: LOW_DATA."
-        ],
-        "news_catalysts": [
-          "Recent verified disclosures: 0 continuous filing events recorded."
-        ],
-        "macro": [
-          "Operating within CONSOLIDATION regime context."
-        ],
-        "sector": [
-          "Sector alignment within Consumer Staples."
-        ],
-        "regime": [
-          "Positive forward expectancy across empirical walk-forward historical analogues in CONSOLIDATION regime."
-        ]
-      },
-      "data_lineage": {
-        "price_source": "PRIMARY_EXCHANGE_CANONICAL_EOD",
-        "fundamentals_source": "SEC_EDGAR_XBRL",
-        "news_source": "OFFICIAL_REGULATORY_FILINGS",
-        "point_in_time_verified": true
-      }
-    },
-    {
-      "symbol": "PG",
-      "exchange": "NASDAQ",
-      "name": "Procter & Gamble",
-      "currency": "USD",
-      "composite_score": 53,
-      "confidence_tier": "B",
-      "direction": "LONG",
-      "stance": "POTENTIAL LONG SETUP",
-      "setup_type": "TREND_CONTINUATION",
-      "preferred_entry": 175.88,
-      "alt_entry": 170.93,
-      "entry_zone": [
-        174.8,
-        176.42
-      ],
-      "structural_stop": 169.92,
-      "stop_distance_pct": 3.4,
-      "targets": [
-        {
-          "target": 183.75,
-          "basis": "Trim candidate at nearest major resistance level ($184.67)",
-          "rr": 1.32
-        },
-        {
-          "target": 190.78,
-          "basis": "Extension at 2.5x per-share risk (+8.5%)",
-          "rr": 2.5
-        },
-        {
-          "target": 199.72,
-          "basis": "Extension at 4.0x per-share risk (+13.6%)"
-        }
-      ],
-      "risk_reward_ratio": 1.32,
-      "planned_rr_t1": 1.32,
-      "planned_rr_t2": 2.5,
-      "realized_rr_t1": null,
-      "holding_period_desc": "POSITION \u2014 empirical winner distribution: 20\u201365 sessions (median 38)",
-      "invalidation_predicates": [
-        {
-          "predicate": "DAILY_CLOSE_BELOW_LEVEL",
-          "level": 169.92,
-          "description": "Daily closing price finishes below structural stop loss of $169.92"
-        },
-        {
-          "predicate": "BREAKOUT_FAILURE_CONSECUTIVE_CLOSES",
-          "level": 175.88,
-          "cycles": 2,
-          "description": "Two consecutive closes back below $175.88 on declining volume"
-        },
-        {
-          "predicate": "RELATIVE_STRENGTH_COLLAPSE",
-          "threshold_percentile": 40,
-          "description": "Relative strength rank vs sector benchmark drops below the 40th percentile"
-        },
-        {
-          "predicate": "MATERIAL_ADVERSE_NEWS_EVENT",
-          "min_materiality": 4,
-          "description": "Unresolved Materiality 4+ regulatory, accounting, or going-concern disclosure"
-        },
-        {
-          "predicate": "REGIME_SHIFT_CRISIS",
-          "gated_regimes": [
-            "HIGH_VOLATILITY",
-            "BEARISH",
-            "CRISIS"
-          ],
-          "description": "Macro regime deterioration to High Volatility, Bearish, or Crisis state"
-        }
-      ],
-      "risk_notes": [
-        "Volatility Sizing: 14-day ATR is 1.5%; position sizing must calibrate to $5.96/share risk.",
-        "Structural Risk: Stop loss is positioned 3.4% below preferred entry price.",
-        "Macro Regime Context: Operating in CONSOLIDATION regime with regime multiplier applied.",
-        "Data Gap Note: Non-reported concepts: Revenues, NetIncomeLoss, OperatingIncome, OperatingCashFlow, StockholdersEquity, TotalAssets, TotalDebt, DilutedSharesOutstanding, DividendsPaid. Weights renormalized."
-      ],
-      "rationale": {
-        "technical": [
-          "Setup Type: TREND CONTINUATION verified with 14-day RSI at 69.4.",
-          "Volume participation: 20-day RVOL at 0.97x average daily volume."
-        ],
-        "fundamental": [
-          "Fundamental Quality Score: 50/100 with Valuation Score at 50/100.",
-          "Point-in-Time status: LOW_DATA."
-        ],
-        "news_catalysts": [
-          "Recent verified disclosures: 0 continuous filing events recorded."
-        ],
-        "macro": [
-          "Operating within CONSOLIDATION regime context."
-        ],
-        "sector": [
-          "Sector alignment within Consumer Staples."
-        ],
-        "regime": [
-          "Positive forward expectancy across empirical walk-forward historical analogues in CONSOLIDATION regime."
-        ]
-      },
-      "data_lineage": {
-        "price_source": "PRIMARY_EXCHANGE_CANONICAL_EOD",
-        "fundamentals_source": "SEC_EDGAR_XBRL",
-        "news_source": "OFFICIAL_REGULATORY_FILINGS",
-        "point_in_time_verified": true
-      }
-    },
-    {
-      "symbol": "SO",
-      "exchange": "NASDAQ",
-      "name": "Southern Company",
-      "currency": "USD",
-      "composite_score": 50,
-      "confidence_tier": "B",
-      "direction": "LONG",
-      "stance": "POTENTIAL LONG SETUP",
-      "setup_type": "PULLBACK",
-      "preferred_entry": 95.82,
-      "alt_entry": 93.66,
-      "entry_zone": [
-        95.08,
-        96.11
-      ],
-      "structural_stop": 92.58,
-      "stop_distance_pct": 3.4,
-      "targets": [
-        {
-          "target": 97.76,
-          "basis": "Trim candidate at nearest major resistance level ($98.25)",
-          "rr": 0.6
-        },
-        {
-          "target": 103.92,
-          "basis": "Extension at 2.5x per-share risk (+8.5%)",
-          "rr": 2.5
-        },
-        {
-          "target": 108.78,
-          "basis": "Extension at 4.0x per-share risk (+13.5%)"
-        }
-      ],
-      "risk_reward_ratio": 0.6,
-      "planned_rr_t1": 0.6,
-      "planned_rr_t2": 2.5,
-      "realized_rr_t1": null,
-      "holding_period_desc": "POSITION \u2014 empirical winner distribution: 20\u201365 sessions (median 38)",
-      "invalidation_predicates": [
-        {
-          "predicate": "DAILY_CLOSE_BELOW_LEVEL",
-          "level": 92.58,
-          "description": "Daily closing price finishes below structural stop loss of $92.58"
-        },
-        {
-          "predicate": "BREAKOUT_FAILURE_CONSECUTIVE_CLOSES",
-          "level": 95.82,
-          "cycles": 2,
-          "description": "Two consecutive closes back below $95.82 on declining volume"
-        },
-        {
-          "predicate": "RELATIVE_STRENGTH_COLLAPSE",
-          "threshold_percentile": 40,
-          "description": "Relative strength rank vs sector benchmark drops below the 40th percentile"
-        },
-        {
-          "predicate": "MATERIAL_ADVERSE_NEWS_EVENT",
-          "min_materiality": 4,
-          "description": "Unresolved Materiality 4+ regulatory, accounting, or going-concern disclosure"
-        },
-        {
-          "predicate": "REGIME_SHIFT_CRISIS",
-          "gated_regimes": [
-            "HIGH_VOLATILITY",
-            "BEARISH",
-            "CRISIS"
-          ],
-          "description": "Macro regime deterioration to High Volatility, Bearish, or Crisis state"
-        }
-      ],
-      "risk_notes": [
-        "Volatility Sizing: 14-day ATR is 1.5%; position sizing must calibrate to $3.24/share risk.",
-        "Structural Risk: Stop loss is positioned 3.4% below preferred entry price.",
-        "Macro Regime Context: Operating in CONSOLIDATION regime with regime multiplier applied.",
-        "Data Gap Note: Non-reported concepts: Revenues, NetIncomeLoss, OperatingIncome, OperatingCashFlow, StockholdersEquity, TotalAssets, TotalDebt, DilutedSharesOutstanding, DividendsPaid. Weights renormalized."
-      ],
-      "rationale": {
-        "technical": [
-          "Setup Type: PULLBACK verified with 14-day RSI at 61.8.",
-          "Volume participation: 20-day RVOL at 0.77x average daily volume."
-        ],
-        "fundamental": [
-          "Fundamental Quality Score: 50/100 with Valuation Score at 50/100.",
-          "Point-in-Time status: LOW_DATA."
-        ],
-        "news_catalysts": [
-          "Recent verified disclosures: 0 continuous filing events recorded."
-        ],
-        "macro": [
-          "Operating within CONSOLIDATION regime context."
-        ],
-        "sector": [
-          "Sector alignment within Utilities."
-        ],
-        "regime": [
-          "Positive forward expectancy across empirical walk-forward historical analogues in CONSOLIDATION regime."
-        ]
-      },
-      "data_lineage": {
-        "price_source": "PRIMARY_EXCHANGE_CANONICAL_EOD",
-        "fundamentals_source": "SEC_EDGAR_XBRL",
-        "news_source": "OFFICIAL_REGULATORY_FILINGS",
-        "point_in_time_verified": true
-      }
-    },
-    {
-      "symbol": "TMO",
-      "exchange": "NASDAQ",
-      "name": "Thermo Fisher Scientific",
-      "currency": "USD",
       "composite_score": 51,
       "confidence_tier": "B",
       "direction": "LONG",
       "stance": "POTENTIAL LONG SETUP",
       "setup_type": "PULLBACK",
-      "preferred_entry": 705.92,
-      "alt_entry": 689.57,
+      "preferred_entry": 78.56,
+      "alt_entry": 76.52,
       "entry_zone": [
-        696.77,
-        709.58
+        77.72,
+        78.9
       ],
-      "structural_stop": 665.66,
-      "stop_distance_pct": 5.7,
+      "structural_stop": 74.85,
+      "stop_distance_pct": 4.7,
       "targets": [
         {
-          "target": 723.92,
-          "basis": "Trim candidate at nearest major resistance level ($727.56)",
-          "rr": 0.45
+          "target": 79.59,
+          "basis": "Trim candidate at nearest major resistance level ($79.99)",
+          "rr": 0.28
         },
         {
-          "target": 806.57,
-          "basis": "Extension at 2.5x per-share risk (+14.3%)",
+          "target": 87.84,
+          "basis": "Extension at 2.5x per-share risk (+11.8%)",
           "rr": 2.5
         },
         {
-          "target": 866.96,
-          "basis": "Extension at 4.0x per-share risk (+22.8%)"
+          "target": 93.4,
+          "basis": "Extension at 4.0x per-share risk (+18.9%)"
         }
       ],
-      "risk_reward_ratio": 0.45,
-      "planned_rr_t1": 0.45,
+      "risk_reward_ratio": 0.28,
+      "planned_rr_t1": 0.28,
       "planned_rr_t2": 2.5,
       "realized_rr_t1": null,
       "holding_period_desc": "POSITION \u2014 empirical winner distribution: 20\u201365 sessions (median 38)",
       "invalidation_predicates": [
         {
           "predicate": "DAILY_CLOSE_BELOW_LEVEL",
-          "level": 665.66,
-          "description": "Daily closing price finishes below structural stop loss of $665.66"
+          "level": 74.85,
+          "description": "Daily closing price finishes below structural stop loss of $74.85"
         },
         {
           "predicate": "BREAKOUT_FAILURE_CONSECUTIVE_CLOSES",
-          "level": 705.92,
+          "level": 78.56,
           "cycles": 2,
-          "description": "Two consecutive closes back below $705.92 on declining volume"
+          "description": "Two consecutive closes back below $78.56 on declining volume"
         },
         {
           "predicate": "RELATIVE_STRENGTH_COLLAPSE",
@@ -1577,15 +834,15 @@
         }
       ],
       "risk_notes": [
-        "Volatility Sizing: 14-day ATR is 2.6%; position sizing must calibrate to $40.26/share risk.",
-        "Structural Risk: Stop loss is positioned 5.7% below preferred entry price.",
+        "Volatility Sizing: 14-day ATR is 2.1%; position sizing must calibrate to $3.71/share risk.",
+        "Structural Risk: Stop loss is positioned 4.7% below preferred entry price.",
         "Macro Regime Context: Operating in CONSOLIDATION regime with regime multiplier applied.",
         "Data Gap Note: Non-reported concepts: Revenues, NetIncomeLoss, OperatingIncome, OperatingCashFlow, StockholdersEquity, TotalAssets, TotalDebt, DilutedSharesOutstanding, DividendsPaid. Weights renormalized."
       ],
       "rationale": {
         "technical": [
-          "Setup Type: PULLBACK verified with 14-day RSI at 55.7.",
-          "Volume participation: 20-day RVOL at 0.96x average daily volume."
+          "Setup Type: PULLBACK verified with 14-day RSI at 59.0.",
+          "Volume participation: 20-day RVOL at 0.75x average daily volume."
         ],
         "fundamental": [
           "Fundamental Quality Score: 50/100 with Valuation Score at 50/100.",
@@ -1598,113 +855,7 @@
           "Operating within CONSOLIDATION regime context."
         ],
         "sector": [
-          "Sector alignment within Health Care."
-        ],
-        "regime": [
-          "Positive forward expectancy across empirical walk-forward historical analogues in CONSOLIDATION regime."
-        ]
-      },
-      "data_lineage": {
-        "price_source": "PRIMARY_EXCHANGE_CANONICAL_EOD",
-        "fundamentals_source": "SEC_EDGAR_XBRL",
-        "news_source": "OFFICIAL_REGULATORY_FILINGS",
-        "point_in_time_verified": true
-      }
-    },
-    {
-      "symbol": "UNP",
-      "exchange": "NASDAQ",
-      "name": "Union Pacific Corporation",
-      "currency": "USD",
-      "composite_score": 50,
-      "confidence_tier": "B",
-      "direction": "LONG",
-      "stance": "POTENTIAL LONG SETUP",
-      "setup_type": "PULLBACK",
-      "preferred_entry": 302.24,
-      "alt_entry": 296.14,
-      "entry_zone": [
-        299.0,
-        303.53
-      ],
-      "structural_stop": 286.32,
-      "stop_distance_pct": 5.3,
-      "targets": [
-        {
-          "target": 305.29,
-          "basis": "Trim candidate at nearest major resistance level ($306.82)",
-          "rr": 0.19
-        },
-        {
-          "target": 342.04,
-          "basis": "Extension at 2.5x per-share risk (+13.2%)",
-          "rr": 2.5
-        },
-        {
-          "target": 365.92,
-          "basis": "Extension at 4.0x per-share risk (+21.1%)"
-        }
-      ],
-      "risk_reward_ratio": 0.19,
-      "planned_rr_t1": 0.19,
-      "planned_rr_t2": 2.5,
-      "realized_rr_t1": null,
-      "holding_period_desc": "POSITION \u2014 empirical winner distribution: 20\u201365 sessions (median 38)",
-      "invalidation_predicates": [
-        {
-          "predicate": "DAILY_CLOSE_BELOW_LEVEL",
-          "level": 286.32,
-          "description": "Daily closing price finishes below structural stop loss of $286.32"
-        },
-        {
-          "predicate": "BREAKOUT_FAILURE_CONSECUTIVE_CLOSES",
-          "level": 302.24,
-          "cycles": 2,
-          "description": "Two consecutive closes back below $302.24 on declining volume"
-        },
-        {
-          "predicate": "RELATIVE_STRENGTH_COLLAPSE",
-          "threshold_percentile": 40,
-          "description": "Relative strength rank vs sector benchmark drops below the 40th percentile"
-        },
-        {
-          "predicate": "MATERIAL_ADVERSE_NEWS_EVENT",
-          "min_materiality": 4,
-          "description": "Unresolved Materiality 4+ regulatory, accounting, or going-concern disclosure"
-        },
-        {
-          "predicate": "REGIME_SHIFT_CRISIS",
-          "gated_regimes": [
-            "HIGH_VOLATILITY",
-            "BEARISH",
-            "CRISIS"
-          ],
-          "description": "Macro regime deterioration to High Volatility, Bearish, or Crisis state"
-        }
-      ],
-      "risk_notes": [
-        "Volatility Sizing: 14-day ATR is 2.1%; position sizing must calibrate to $15.92/share risk.",
-        "Structural Risk: Stop loss is positioned 5.3% below preferred entry price.",
-        "Macro Regime Context: Operating in CONSOLIDATION regime with regime multiplier applied.",
-        "Data Gap Note: Non-reported concepts: Revenues, NetIncomeLoss, OperatingIncome, OperatingCashFlow, StockholdersEquity, TotalAssets, TotalDebt, DilutedSharesOutstanding, DividendsPaid. Weights renormalized."
-      ],
-      "rationale": {
-        "technical": [
-          "Setup Type: PULLBACK verified with 14-day RSI at 56.2.",
-          "Volume participation: 20-day RVOL at 0.85x average daily volume."
-        ],
-        "fundamental": [
-          "Fundamental Quality Score: 50/100 with Valuation Score at 50/100.",
-          "Point-in-Time status: LOW_DATA."
-        ],
-        "news_catalysts": [
-          "Recent verified disclosures: 0 continuous filing events recorded."
-        ],
-        "macro": [
-          "Operating within CONSOLIDATION regime context."
-        ],
-        "sector": [
-          "Sector alignment within Industrials."
+          "Sector alignment within Consumer Staples."
         ],
         "regime": [
           "Positive forward expectancy across empirical walk-forward historical analogues in CONSOLIDATION regime."
@@ -1722,51 +873,51 @@
       "exchange": "TSX",
       "name": "Alimentation Couche-Tard Inc.",
       "currency": "CAD",
-      "composite_score": 54,
+      "composite_score": 53,
       "confidence_tier": "B",
       "direction": "LONG",
       "stance": "POTENTIAL LONG SETUP",
       "setup_type": "PULLBACK",
-      "preferred_entry": 85.08,
-      "alt_entry": 82.94,
+      "preferred_entry": 84.01,
+      "alt_entry": 83.23,
       "entry_zone": [
         83.9,
-        85.55
+        84.46
       ],
-      "structural_stop": 79.9,
-      "stop_distance_pct": 6.1,
+      "structural_stop": 79.1,
+      "stop_distance_pct": 5.8,
       "targets": [
         {
-          "target": 87.48,
-          "basis": "Trim candidate at nearest major resistance level ($87.92)",
-          "rr": 0.46
+          "target": 85.0,
+          "basis": "Trim candidate at nearest major resistance level ($85.43)",
+          "rr": 0.2
         },
         {
-          "target": 98.03,
-          "basis": "Extension at 2.5x per-share risk (+15.2%)",
+          "target": 96.29,
+          "basis": "Extension at 2.5x per-share risk (+14.6%)",
           "rr": 2.5
         },
         {
-          "target": 105.8,
-          "basis": "Extension at 4.0x per-share risk (+24.4%)"
+          "target": 103.65,
+          "basis": "Extension at 4.0x per-share risk (+23.4%)"
         }
       ],
-      "risk_reward_ratio": 0.46,
-      "planned_rr_t1": 0.46,
+      "risk_reward_ratio": 0.2,
+      "planned_rr_t1": 0.2,
       "planned_rr_t2": 2.5,
       "realized_rr_t1": null,
       "holding_period_desc": "POSITION \u2014 empirical winner distribution: 20\u201365 sessions (median 38)",
       "invalidation_predicates": [
         {
           "predicate": "DAILY_CLOSE_BELOW_LEVEL",
-          "level": 79.9,
-          "description": "Daily closing price finishes below structural stop loss of $79.90"
+          "level": 79.1,
+          "description": "Daily closing price finishes below structural stop loss of $79.10"
         },
         {
           "predicate": "BREAKOUT_FAILURE_CONSECUTIVE_CLOSES",
-          "level": 85.08,
+          "level": 84.01,
           "cycles": 2,
-          "description": "Two consecutive closes back below $85.08 on declining volume"
+          "description": "Two consecutive closes back below $84.01 on declining volume"
         },
         {
           "predicate": "RELATIVE_STRENGTH_COLLAPSE",
@@ -1789,15 +940,15 @@
         }
       ],
       "risk_notes": [
-        "Volatility Sizing: 14-day ATR is 2.8%; position sizing must calibrate to $5.18/share risk.",
-        "Structural Risk: Stop loss is positioned 6.1% below preferred entry price.",
+        "Volatility Sizing: 14-day ATR is 2.7%; position sizing must calibrate to $4.91/share risk.",
+        "Structural Risk: Stop loss is positioned 5.8% below preferred entry price.",
         "Macro Regime Context: Operating in WEAK_BULL regime with regime multiplier applied.",
         "Data Gap Note: Non-reported concepts: Revenues, NetIncomeLoss, OperatingIncome, OperatingCashFlow, StockholdersEquity, TotalAssets, TotalDebt, DilutedSharesOutstanding, DividendsPaid. Weights renormalized."
       ],
       "rationale": {
         "technical": [
-          "Setup Type: PULLBACK verified with 14-day RSI at 55.9.",
-          "Volume participation: 20-day RVOL at 0.78x average daily volume."
+          "Setup Type: PULLBACK verified with 14-day RSI at 51.5.",
+          "Volume participation: 20-day RVOL at 0.67x average daily volume."
         ],
         "fundamental": [
           "Fundamental Quality Score: 50/100 with Valuation Score at 50/100.",
@@ -1934,51 +1085,51 @@
       "exchange": "TSX",
       "name": "CAE Inc.",
       "currency": "CAD",
-      "composite_score": 50,
+      "composite_score": 52,
       "confidence_tier": "B",
       "direction": "LONG",
       "stance": "POTENTIAL LONG SETUP",
       "setup_type": "TREND_CONTINUATION",
-      "preferred_entry": 41.03,
-      "alt_entry": 39.74,
+      "preferred_entry": 42.93,
+      "alt_entry": 40.21,
       "entry_zone": [
-        40.7,
-        41.2
+        42.59,
+        43.1
       ],
-      "structural_stop": 39.2,
-      "stop_distance_pct": 4.5,
+      "structural_stop": 41.03,
+      "stop_distance_pct": 4.4,
       "targets": [
         {
           "target": 43.06,
           "basis": "Trim candidate at nearest major resistance level ($43.28)",
-          "rr": 1.11
+          "rr": 0.07
         },
         {
-          "target": 45.61,
-          "basis": "Extension at 2.5x per-share risk (+11.2%)",
+          "target": 47.68,
+          "basis": "Extension at 2.5x per-share risk (+11.1%)",
           "rr": 2.5
         },
         {
-          "target": 48.35,
-          "basis": "Extension at 4.0x per-share risk (+17.8%)"
+          "target": 50.53,
+          "basis": "Extension at 4.0x per-share risk (+17.7%)"
         }
       ],
-      "risk_reward_ratio": 1.11,
-      "planned_rr_t1": 1.11,
+      "risk_reward_ratio": 0.07,
+      "planned_rr_t1": 0.07,
       "planned_rr_t2": 2.5,
       "realized_rr_t1": null,
       "holding_period_desc": "POSITION \u2014 empirical winner distribution: 20\u201365 sessions (median 38)",
       "invalidation_predicates": [
         {
           "predicate": "DAILY_CLOSE_BELOW_LEVEL",
-          "level": 39.2,
-          "description": "Daily closing price finishes below structural stop loss of $39.20"
+          "level": 41.03,
+          "description": "Daily closing price finishes below structural stop loss of $41.03"
         },
         {
           "predicate": "BREAKOUT_FAILURE_CONSECUTIVE_CLOSES",
-          "level": 41.03,
+          "level": 42.93,
           "cycles": 2,
-          "description": "Two consecutive closes back below $41.03 on declining volume"
+          "description": "Two consecutive closes back below $42.93 on declining volume"
         },
         {
           "predicate": "RELATIVE_STRENGTH_COLLAPSE",
@@ -2001,15 +1152,15 @@
         }
       ],
       "risk_notes": [
-        "Volatility Sizing: 14-day ATR is 2.0%; position sizing must calibrate to $1.83/share risk.",
-        "Structural Risk: Stop loss is positioned 4.5% below preferred entry price.",
+        "Volatility Sizing: 14-day ATR is 2.0%; position sizing must calibrate to $1.90/share risk.",
+        "Structural Risk: Stop loss is positioned 4.4% below preferred entry price.",
         "Macro Regime Context: Operating in WEAK_BULL regime with regime multiplier applied.",
         "Data Gap Note: Non-reported concepts: Revenues, NetIncomeLoss, OperatingIncome, OperatingCashFlow, StockholdersEquity, TotalAssets, TotalDebt, DilutedSharesOutstanding, DividendsPaid. Weights renormalized."
       ],
       "rationale": {
         "technical": [
-          "Setup Type: TREND CONTINUATION verified with 14-day RSI at 67.9.",
-          "Volume participation: 20-day RVOL at 0.87x average daily volume."
+          "Setup Type: TREND CONTINUATION verified with 14-day RSI at 76.5.",
+          "Volume participation: 20-day RVOL at 0.75x average daily volume."
         ],
         "fundamental": [
           "Fundamental Quality Score: 50/100 with Valuation Score at 50/100.",
@@ -2036,161 +1187,55 @@
       }
     },
     {
-      "symbol": "CTC-A",
-      "exchange": "TSX",
-      "name": "Canadian Tire Corporation Limited",
-      "currency": "CAD",
-      "composite_score": 60,
-      "confidence_tier": "B",
-      "direction": "LONG",
-      "stance": "POTENTIAL LONG SETUP",
-      "setup_type": "TREND_CONTINUATION",
-      "preferred_entry": 227.39,
-      "alt_entry": 220.73,
-      "entry_zone": [
-        225.66,
-        228.25
-      ],
-      "structural_stop": 217.9,
-      "stop_distance_pct": 4.2,
-      "targets": [
-        {
-          "target": 228.1,
-          "basis": "Trim candidate at nearest major resistance level ($229.25)",
-          "rr": 0.07
-        },
-        {
-          "target": 251.11,
-          "basis": "Extension at 2.5x per-share risk (+10.4%)",
-          "rr": 2.5
-        },
-        {
-          "target": 265.35,
-          "basis": "Extension at 4.0x per-share risk (+16.7%)"
-        }
-      ],
-      "risk_reward_ratio": 0.07,
-      "planned_rr_t1": 0.07,
-      "planned_rr_t2": 2.5,
-      "realized_rr_t1": null,
-      "holding_period_desc": "POSITION \u2014 empirical winner distribution: 20\u201365 sessions (median 38)",
-      "invalidation_predicates": [
-        {
-          "predicate": "DAILY_CLOSE_BELOW_LEVEL",
-          "level": 217.9,
-          "description": "Daily closing price finishes below structural stop loss of $217.90"
-        },
-        {
-          "predicate": "BREAKOUT_FAILURE_CONSECUTIVE_CLOSES",
-          "level": 227.39,
-          "cycles": 2,
-          "description": "Two consecutive closes back below $227.39 on declining volume"
-        },
-        {
-          "predicate": "RELATIVE_STRENGTH_COLLAPSE",
-          "threshold_percentile": 40,
-          "description": "Relative strength rank vs sector benchmark drops below the 40th percentile"
-        },
-        {
-          "predicate": "MATERIAL_ADVERSE_NEWS_EVENT",
-          "min_materiality": 4,
-          "description": "Unresolved Materiality 4+ regulatory, accounting, or going-concern disclosure"
-        },
-        {
-          "predicate": "REGIME_SHIFT_CRISIS",
-          "gated_regimes": [
-            "HIGH_VOLATILITY",
-            "BEARISH",
-            "CRISIS"
-          ],
-          "description": "Macro regime deterioration to High Volatility, Bearish, or Crisis state"
-        }
-      ],
-      "risk_notes": [
-        "Volatility Sizing: 14-day ATR is 1.9%; position sizing must calibrate to $9.49/share risk.",
-        "Structural Risk: Stop loss is positioned 4.2% below preferred entry price.",
-        "Macro Regime Context: Operating in WEAK_BULL regime with regime multiplier applied.",
-        "Data Gap Note: Non-reported concepts: Revenues, NetIncomeLoss, OperatingIncome, OperatingCashFlow, StockholdersEquity, TotalAssets, TotalDebt, DilutedSharesOutstanding, DividendsPaid. Weights renormalized."
-      ],
-      "rationale": {
-        "technical": [
-          "Setup Type: TREND CONTINUATION verified with 14-day RSI at 67.4.",
-          "Volume participation: 20-day RVOL at 0.46x average daily volume."
-        ],
-        "fundamental": [
-          "Fundamental Quality Score: 50/100 with Valuation Score at 50/100.",
-          "Point-in-Time status: LOW_DATA."
-        ],
-        "news_catalysts": [
-          "Recent verified disclosures: 0 continuous filing events recorded."
-        ],
-        "macro": [
-          "Operating within WEAK_BULL regime context."
-        ],
-        "sector": [
-          "Sector alignment within Consumer Discretionary."
-        ],
-        "regime": [
-          "Positive forward expectancy across empirical walk-forward historical analogues in WEAK_BULL regime."
-        ]
-      },
-      "data_lineage": {
-        "price_source": "PRIMARY_EXCHANGE_CANONICAL_EOD",
-        "fundamentals_source": "SEC_EDGAR_XBRL",
-        "news_source": "OFFICIAL_REGULATORY_FILINGS",
-        "point_in_time_verified": true
-      }
-    },
-    {
       "symbol": "CCL-B",
       "exchange": "TSX",
       "name": "CCL Industries Inc.",
       "currency": "CAD",
-      "composite_score": 60,
+      "composite_score": 58,
       "confidence_tier": "B",
       "direction": "LONG",
       "stance": "POTENTIAL LONG SETUP",
-      "setup_type": "TREND_CONTINUATION",
-      "preferred_entry": 105.62,
-      "alt_entry": 102.5,
+      "setup_type": "PULLBACK",
+      "preferred_entry": 104.05,
+      "alt_entry": 102.56,
       "entry_zone": [
-        104.72,
-        106.07
+        103.19,
+        104.47
       ],
-      "structural_stop": 100.65,
-      "stop_distance_pct": 4.7,
+      "structural_stop": 99.45,
+      "stop_distance_pct": 4.4,
       "targets": [
         {
-          "target": 105.78,
-          "basis": "Trim candidate at nearest major resistance level ($106.31)",
-          "rr": 0.03
+          "target": 105.96,
+          "basis": "Trim candidate at nearest major resistance level ($106.49)",
+          "rr": 0.42
         },
         {
-          "target": 118.05,
-          "basis": "Extension at 2.5x per-share risk (+11.8%)",
+          "target": 115.55,
+          "basis": "Extension at 2.5x per-share risk (+11.1%)",
           "rr": 2.5
         },
         {
-          "target": 125.5,
-          "basis": "Extension at 4.0x per-share risk (+18.8%)"
+          "target": 122.45,
+          "basis": "Extension at 4.0x per-share risk (+17.7%)"
         }
       ],
-      "risk_reward_ratio": 0.03,
-      "planned_rr_t1": 0.03,
+      "risk_reward_ratio": 0.42,
+      "planned_rr_t1": 0.42,
       "planned_rr_t2": 2.5,
       "realized_rr_t1": null,
       "holding_period_desc": "POSITION \u2014 empirical winner distribution: 20\u201365 sessions (median 38)",
       "invalidation_predicates": [
         {
           "predicate": "DAILY_CLOSE_BELOW_LEVEL",
-          "level": 100.65,
-          "description": "Daily closing price finishes below structural stop loss of $100.65"
+          "level": 99.45,
+          "description": "Daily closing price finishes below structural stop loss of $99.45"
         },
         {
           "predicate": "BREAKOUT_FAILURE_CONSECUTIVE_CLOSES",
-          "level": 105.62,
+          "level": 104.05,
           "cycles": 2,
-          "description": "Two consecutive closes back below $105.62 on declining volume"
+          "description": "Two consecutive closes back below $104.05 on declining volume"
         },
         {
           "predicate": "RELATIVE_STRENGTH_COLLAPSE",
@@ -2213,15 +1258,15 @@
         }
       ],
       "risk_notes": [
-        "Volatility Sizing: 14-day ATR is 2.1%; position sizing must calibrate to $4.97/share risk.",
-        "Structural Risk: Stop loss is positioned 4.7% below preferred entry price.",
+        "Volatility Sizing: 14-day ATR is 2.0%; position sizing must calibrate to $4.60/share risk.",
+        "Structural Risk: Stop loss is positioned 4.4% below preferred entry price.",
         "Macro Regime Context: Operating in WEAK_BULL regime with regime multiplier applied.",
         "Data Gap Note: Non-reported concepts: Revenues, NetIncomeLoss, OperatingIncome, OperatingCashFlow, StockholdersEquity, TotalAssets, TotalDebt, DilutedSharesOutstanding, DividendsPaid. Weights renormalized."
       ],
       "rationale": {
         "technical": [
-          "Setup Type: TREND CONTINUATION verified with 14-day RSI at 66.6.",
-          "Volume participation: 20-day RVOL at 0.66x average daily volume."
+          "Setup Type: PULLBACK verified with 14-day RSI at 57.8.",
+          "Volume participation: 20-day RVOL at 0.55x average daily volume."
         ],
         "fundamental": [
           "Fundamental Quality Score: 50/100 with Valuation Score at 50/100.",
@@ -2252,51 +1297,51 @@
       "exchange": "TSX",
       "name": "CGI Inc.",
       "currency": "CAD",
-      "composite_score": 52,
+      "composite_score": 50,
       "confidence_tier": "B",
       "direction": "LONG",
       "stance": "POTENTIAL LONG SETUP",
       "setup_type": "TREND_CONTINUATION",
-      "preferred_entry": 121.86,
-      "alt_entry": 117.13,
+      "preferred_entry": 124.49,
+      "alt_entry": 118.24,
       "entry_zone": [
-        120.84,
-        122.37
+        123.45,
+        125.01
       ],
-      "structural_stop": 116.27,
-      "stop_distance_pct": 4.6,
+      "structural_stop": 118.07,
+      "stop_distance_pct": 5.2,
       "targets": [
         {
-          "target": 127.31,
-          "basis": "Trim candidate at nearest major resistance level ($127.95)",
-          "rr": 0.97
+          "target": 130.06,
+          "basis": "Trim candidate at nearest major resistance level ($130.71)",
+          "rr": 0.87
         },
         {
-          "target": 135.84,
-          "basis": "Extension at 2.5x per-share risk (+11.5%)",
+          "target": 140.54,
+          "basis": "Extension at 2.5x per-share risk (+12.9%)",
           "rr": 2.5
         },
         {
-          "target": 144.22,
-          "basis": "Extension at 4.0x per-share risk (+18.3%)"
+          "target": 150.17,
+          "basis": "Extension at 4.0x per-share risk (+20.6%)"
         }
       ],
-      "risk_reward_ratio": 0.97,
-      "planned_rr_t1": 0.97,
+      "risk_reward_ratio": 0.87,
+      "planned_rr_t1": 0.87,
       "planned_rr_t2": 2.5,
       "realized_rr_t1": null,
       "holding_period_desc": "POSITION \u2014 empirical winner distribution: 20\u201365 sessions (median 38)",
       "invalidation_predicates": [
         {
           "predicate": "DAILY_CLOSE_BELOW_LEVEL",
-          "level": 116.27,
-          "description": "Daily closing price finishes below structural stop loss of $116.27"
+          "level": 118.07,
+          "description": "Daily closing price finishes below structural stop loss of $118.07"
         },
         {
           "predicate": "BREAKOUT_FAILURE_CONSECUTIVE_CLOSES",
-          "level": 121.86,
+          "level": 124.49,
           "cycles": 2,
-          "description": "Two consecutive closes back below $121.86 on declining volume"
+          "description": "Two consecutive closes back below $124.49 on declining volume"
         },
         {
           "predicate": "RELATIVE_STRENGTH_COLLAPSE",
@@ -2319,15 +1364,15 @@
         }
       ],
       "risk_notes": [
-        "Volatility Sizing: 14-day ATR is 2.1%; position sizing must calibrate to $5.59/share risk.",
-        "Structural Risk: Stop loss is positioned 4.6% below preferred entry price.",
+        "Volatility Sizing: 14-day ATR is 2.1%; position sizing must calibrate to $6.42/share risk.",
+        "Structural Risk: Stop loss is positioned 5.2% below preferred entry price.",
         "Macro Regime Context: Operating in WEAK_BULL regime with regime multiplier applied.",
         "Data Gap Note: Non-reported concepts: Revenues, NetIncomeLoss, OperatingIncome, OperatingCashFlow, StockholdersEquity, TotalAssets, TotalDebt, DilutedSharesOutstanding, DividendsPaid. Weights renormalized."
       ],
       "rationale": {
         "technical": [
-          "Setup Type: TREND CONTINUATION verified with 14-day RSI at 70.0.",
-          "Volume participation: 20-day RVOL at 0.99x average daily volume."
+          "Setup Type: TREND CONTINUATION verified with 14-day RSI at 74.5.",
+          "Volume participation: 20-day RVOL at 0.82x average daily volume."
         ],
         "fundamental": [
           "Fundamental Quality Score: 50/100 with Valuation Score at 50/100.",
@@ -2358,51 +1403,51 @@
       "exchange": "TSX",
       "name": "Dollarama Inc.",
       "currency": "CAD",
-      "composite_score": 65,
+      "composite_score": 63,
       "confidence_tier": "B",
       "direction": "LONG",
       "stance": "POTENTIAL LONG SETUP",
-      "setup_type": "BASE_BREAKOUT",
-      "preferred_entry": 224.24,
-      "alt_entry": 220.84,
+      "setup_type": "BREAKOUT",
+      "preferred_entry": 223.37,
+      "alt_entry": 220.22,
       "entry_zone": [
-        222.55,
-        225.08
+        222.19,
+        224.94
       ],
-      "structural_stop": 214.95,
-      "stop_distance_pct": 4.1,
+      "structural_stop": 214.72,
+      "stop_distance_pct": 3.9,
       "targets": [
         {
-          "target": 225.64,
-          "basis": "Trim candidate at nearest major resistance level ($226.77)",
-          "rr": 0.15
+          "target": 225.7,
+          "basis": "Trim candidate at nearest major resistance level ($226.83)",
+          "rr": 0.27
         },
         {
-          "target": 247.47,
-          "basis": "Extension at 2.5x per-share risk (+10.4%)",
+          "target": 245.0,
+          "basis": "Extension at 2.5x per-share risk (+9.7%)",
           "rr": 2.5
         },
         {
-          "target": 261.4,
-          "basis": "Extension at 4.0x per-share risk (+16.6%)"
+          "target": 257.97,
+          "basis": "Extension at 4.0x per-share risk (+15.5%)"
         }
       ],
-      "risk_reward_ratio": 0.15,
-      "planned_rr_t1": 0.15,
+      "risk_reward_ratio": 0.27,
+      "planned_rr_t1": 0.27,
       "planned_rr_t2": 2.5,
       "realized_rr_t1": null,
       "holding_period_desc": "POSITION \u2014 empirical winner distribution: 20\u201365 sessions (median 38)",
       "invalidation_predicates": [
         {
           "predicate": "DAILY_CLOSE_BELOW_LEVEL",
-          "level": 214.95,
-          "description": "Daily closing price finishes below structural stop loss of $214.95"
+          "level": 214.72,
+          "description": "Daily closing price finishes below structural stop loss of $214.72"
         },
         {
           "predicate": "BREAKOUT_FAILURE_CONSECUTIVE_CLOSES",
-          "level": 224.24,
+          "level": 223.37,
           "cycles": 2,
-          "description": "Two consecutive closes back below $224.24 on declining volume"
+          "description": "Two consecutive closes back below $223.37 on declining volume"
         },
         {
           "predicate": "RELATIVE_STRENGTH_COLLAPSE",
@@ -2425,15 +1470,15 @@
         }
       ],
       "risk_notes": [
-        "Volatility Sizing: 14-day ATR is 1.9%; position sizing must calibrate to $9.29/share risk.",
-        "Structural Risk: Stop loss is positioned 4.1% below preferred entry price.",
+        "Volatility Sizing: 14-day ATR is 1.8%; position sizing must calibrate to $8.65/share risk.",
+        "Structural Risk: Stop loss is positioned 3.9% below preferred entry price.",
         "Macro Regime Context: Operating in WEAK_BULL regime with regime multiplier applied.",
         "Data Gap Note: Non-reported concepts: Revenues, NetIncomeLoss, OperatingIncome, OperatingCashFlow, StockholdersEquity, TotalAssets, TotalDebt, DilutedSharesOutstanding, DividendsPaid. Weights renormalized."
       ],
       "rationale": {
         "technical": [
-          "Setup Type: BASE BREAKOUT verified with 14-day RSI at 63.0.",
-          "Volume participation: 20-day RVOL at 1.11x average daily volume."
+          "Setup Type: BREAKOUT verified with 14-day RSI at 59.5.",
+          "Volume participation: 20-day RVOL at 1.35x average daily volume."
         ],
         "fundamental": [
           "Fundamental Quality Score: 50/100 with Valuation Score at 50/100.",
@@ -2464,51 +1509,51 @@
       "exchange": "TSX",
       "name": "Emera Incorporated",
       "currency": "CAD",
-      "composite_score": 54,
+      "composite_score": 56,
       "confidence_tier": "B",
       "direction": "LONG",
       "stance": "POTENTIAL LONG SETUP",
-      "setup_type": "TREND_CONTINUATION",
-      "preferred_entry": 75.32,
-      "alt_entry": 73.37,
+      "setup_type": "PULLBACK",
+      "preferred_entry": 74.34,
+      "alt_entry": 73.42,
       "entry_zone": [
-        74.88,
-        75.54
+        73.78,
+        74.56
       ],
-      "structural_stop": 72.89,
-      "stop_distance_pct": 3.2,
+      "structural_stop": 71.89,
+      "stop_distance_pct": 3.3,
       "targets": [
         {
-          "target": 75.42,
-          "basis": "Trim candidate at nearest major resistance level ($75.80)",
-          "rr": 0.04
+          "target": 74.4,
+          "basis": "Trim candidate at nearest major resistance level ($74.77)",
+          "rr": 0.02
         },
         {
-          "target": 81.39,
-          "basis": "Extension at 2.5x per-share risk (+8.1%)",
+          "target": 80.47,
+          "basis": "Extension at 2.5x per-share risk (+8.2%)",
           "rr": 2.5
         },
         {
-          "target": 85.04,
-          "basis": "Extension at 4.0x per-share risk (+12.9%)"
+          "target": 84.14,
+          "basis": "Extension at 4.0x per-share risk (+13.2%)"
         }
       ],
-      "risk_reward_ratio": 0.04,
-      "planned_rr_t1": 0.04,
+      "risk_reward_ratio": 0.02,
+      "planned_rr_t1": 0.02,
       "planned_rr_t2": 2.5,
       "realized_rr_t1": null,
       "holding_period_desc": "POSITION \u2014 empirical winner distribution: 20\u201365 sessions (median 38)",
       "invalidation_predicates": [
         {
           "predicate": "DAILY_CLOSE_BELOW_LEVEL",
-          "level": 72.89,
-          "description": "Daily closing price finishes below structural stop loss of $72.89"
+          "level": 71.89,
+          "description": "Daily closing price finishes below structural stop loss of $71.89"
         },
         {
           "predicate": "BREAKOUT_FAILURE_CONSECUTIVE_CLOSES",
-          "level": 75.32,
+          "level": 74.34,
           "cycles": 2,
-          "description": "Two consecutive closes back below $75.32 on declining volume"
+          "description": "Two consecutive closes back below $74.34 on declining volume"
         },
         {
           "predicate": "RELATIVE_STRENGTH_COLLAPSE",
@@ -2531,15 +1576,15 @@
         }
       ],
       "risk_notes": [
-        "Volatility Sizing: 14-day ATR is 1.5%; position sizing must calibrate to $2.43/share risk.",
-        "Structural Risk: Stop loss is positioned 3.2% below preferred entry price.",
+        "Volatility Sizing: 14-day ATR is 1.5%; position sizing must calibrate to $2.45/share risk.",
+        "Structural Risk: Stop loss is positioned 3.3% below preferred entry price.",
         "Macro Regime Context: Operating in WEAK_BULL regime with regime multiplier applied.",
         "Data Gap Note: Non-reported concepts: Revenues, NetIncomeLoss, OperatingIncome, OperatingCashFlow, StockholdersEquity, TotalAssets, TotalDebt, DilutedSharesOutstanding, DividendsPaid. Weights renormalized."
       ],
       "rationale": {
         "technical": [
-          "Setup Type: TREND CONTINUATION verified with 14-day RSI at 70.0.",
-          "Volume participation: 20-day RVOL at 0.64x average daily volume."
+          "Setup Type: PULLBACK verified with 14-day RSI at 59.9.",
+          "Volume participation: 20-day RVOL at 0.73x average daily volume."
         ],
         "fundamental": [
           "Fundamental Quality Score: 50/100 with Valuation Score at 50/100.",
@@ -2570,51 +1615,51 @@
       "exchange": "TSX",
       "name": "Fairfax Financial Holdings Limited",
       "currency": "CAD",
-      "composite_score": 64,
+      "composite_score": 60,
       "confidence_tier": "B",
       "direction": "LONG",
       "stance": "POTENTIAL LONG SETUP",
-      "setup_type": "PULLBACK",
-      "preferred_entry": 2768.82,
-      "alt_entry": 2705.48,
+      "setup_type": "TREND_CONTINUATION",
+      "preferred_entry": 2804.65,
+      "alt_entry": 2728.99,
       "entry_zone": [
-        2738.92,
-        2780.78
+        2782.08,
+        2815.94
       ],
-      "structural_stop": 2637.26,
-      "stop_distance_pct": 4.8,
+      "structural_stop": 2680.51,
+      "stop_distance_pct": 4.4,
       "targets": [
         {
-          "target": 2771.76,
-          "basis": "Trim candidate at nearest major resistance level ($2785.69)",
-          "rr": 0.02
+          "target": 2930.16,
+          "basis": "Trim candidate at nearest major resistance level ($2944.88)",
+          "rr": 1.01
         },
         {
-          "target": 3097.72,
-          "basis": "Extension at 2.5x per-share risk (+11.9%)",
+          "target": 3115.0,
+          "basis": "Extension at 2.5x per-share risk (+11.1%)",
           "rr": 2.5
         },
         {
-          "target": 3295.06,
-          "basis": "Extension at 4.0x per-share risk (+19.0%)"
+          "target": 3301.21,
+          "basis": "Extension at 4.0x per-share risk (+17.7%)"
         }
       ],
-      "risk_reward_ratio": 0.02,
-      "planned_rr_t1": 0.02,
+      "risk_reward_ratio": 1.01,
+      "planned_rr_t1": 1.01,
       "planned_rr_t2": 2.5,
       "realized_rr_t1": null,
       "holding_period_desc": "POSITION \u2014 empirical winner distribution: 20\u201365 sessions (median 38)",
       "invalidation_predicates": [
         {
           "predicate": "DAILY_CLOSE_BELOW_LEVEL",
-          "level": 2637.26,
-          "description": "Daily closing price finishes below structural stop loss of $2637.26"
+          "level": 2680.51,
+          "description": "Daily closing price finishes below structural stop loss of $2680.51"
         },
         {
           "predicate": "BREAKOUT_FAILURE_CONSECUTIVE_CLOSES",
-          "level": 2768.82,
+          "level": 2804.65,
           "cycles": 2,
-          "description": "Two consecutive closes back below $2768.82 on declining volume"
+          "description": "Two consecutive closes back below $2804.65 on declining volume"
         },
         {
           "predicate": "RELATIVE_STRENGTH_COLLAPSE",
@@ -2637,15 +1682,15 @@
         }
       ],
       "risk_notes": [
-        "Volatility Sizing: 14-day ATR is 2.2%; position sizing must calibrate to $131.56/share risk.",
-        "Structural Risk: Stop loss is positioned 4.8% below preferred entry price.",
+        "Volatility Sizing: 14-day ATR is 2.0%; position sizing must calibrate to $124.14/share risk.",
+        "Structural Risk: Stop loss is positioned 4.4% below preferred entry price.",
         "Macro Regime Context: Operating in WEAK_BULL regime with regime multiplier applied.",
         "Data Gap Note: Non-reported concepts: Revenues, NetIncomeLoss, OperatingIncome, OperatingCashFlow, StockholdersEquity, TotalAssets, TotalDebt, DilutedSharesOutstanding, DividendsPaid. Weights renormalized."
       ],
       "rationale": {
         "technical": [
-          "Setup Type: PULLBACK verified with 14-day RSI at 65.6.",
-          "Volume participation: 20-day RVOL at 1.06x average daily volume."
+          "Setup Type: TREND CONTINUATION verified with 14-day RSI at 67.8.",
+          "Volume participation: 20-day RVOL at 0.92x average daily volume."
         ],
         "fundamental": [
           "Fundamental Quality Score: 50/100 with Valuation Score at 50/100.",
@@ -2676,51 +1721,51 @@
       "exchange": "TSX",
       "name": "FirstService Corporation",
       "currency": "CAD",
-      "composite_score": 60,
+      "composite_score": 58,
       "confidence_tier": "B",
       "direction": "LONG",
       "stance": "POTENTIAL LONG SETUP",
-      "setup_type": "PULLBACK",
-      "preferred_entry": 228.37,
-      "alt_entry": 222.91,
+      "setup_type": "TREND_CONTINUATION",
+      "preferred_entry": 231.34,
+      "alt_entry": 225.58,
       "entry_zone": [
-        225.94,
-        229.34
+        229.5,
+        232.26
       ],
-      "structural_stop": 217.69,
-      "stop_distance_pct": 4.7,
+      "structural_stop": 221.24,
+      "stop_distance_pct": 4.4,
       "targets": [
         {
-          "target": 230.89,
-          "basis": "Trim candidate at nearest major resistance level ($232.05)",
-          "rr": 0.24
+          "target": 231.64,
+          "basis": "Trim candidate at nearest major resistance level ($232.80)",
+          "rr": 0.03
         },
         {
-          "target": 255.07,
-          "basis": "Extension at 2.5x per-share risk (+11.7%)",
+          "target": 256.59,
+          "basis": "Extension at 2.5x per-share risk (+10.9%)",
           "rr": 2.5
         },
         {
-          "target": 271.09,
-          "basis": "Extension at 4.0x per-share risk (+18.7%)"
+          "target": 271.74,
+          "basis": "Extension at 4.0x per-share risk (+17.5%)"
         }
       ],
-      "risk_reward_ratio": 0.24,
-      "planned_rr_t1": 0.24,
+      "risk_reward_ratio": 0.03,
+      "planned_rr_t1": 0.03,
       "planned_rr_t2": 2.5,
       "realized_rr_t1": null,
       "holding_period_desc": "POSITION \u2014 empirical winner distribution: 20\u201365 sessions (median 38)",
       "invalidation_predicates": [
         {
           "predicate": "DAILY_CLOSE_BELOW_LEVEL",
-          "level": 217.69,
-          "description": "Daily closing price finishes below structural stop loss of $217.69"
+          "level": 221.24,
+          "description": "Daily closing price finishes below structural stop loss of $221.24"
         },
         {
           "predicate": "BREAKOUT_FAILURE_CONSECUTIVE_CLOSES",
-          "level": 228.37,
+          "level": 231.34,
           "cycles": 2,
-          "description": "Two consecutive closes back below $228.37 on declining volume"
+          "description": "Two consecutive closes back below $231.34 on declining volume"
         },
         {
           "predicate": "RELATIVE_STRENGTH_COLLAPSE",
@@ -2743,15 +1788,15 @@
         }
       ],
       "risk_notes": [
-        "Volatility Sizing: 14-day ATR is 2.1%; position sizing must calibrate to $10.68/share risk.",
-        "Structural Risk: Stop loss is positioned 4.7% below preferred entry price.",
+        "Volatility Sizing: 14-day ATR is 2.0%; position sizing must calibrate to $10.10/share risk.",
+        "Structural Risk: Stop loss is positioned 4.4% below preferred entry price.",
         "Macro Regime Context: Operating in WEAK_BULL regime with regime multiplier applied.",
         "Data Gap Note: Non-reported concepts: Revenues, NetIncomeLoss, OperatingIncome, OperatingCashFlow, StockholdersEquity, TotalAssets, TotalDebt, DilutedSharesOutstanding, DividendsPaid. Weights renormalized."
       ],
       "rationale": {
         "technical": [
-          "Setup Type: PULLBACK verified with 14-day RSI at 63.0.",
-          "Volume participation: 20-day RVOL at 0.45x average daily volume."
+          "Setup Type: TREND CONTINUATION verified with 14-day RSI at 65.7.",
+          "Volume participation: 20-day RVOL at 0.86x average daily volume."
         ],
         "fundamental": [
           "Fundamental Quality Score: 50/100 with Valuation Score at 50/100.",
@@ -2778,267 +1823,55 @@
       }
     },
     {
-      "symbol": "FNV",
+      "symbol": "FTS",
       "exchange": "TSX",
-      "name": "Franco-Nevada Corporation",
-      "currency": "CAD",
-      "composite_score": 52,
-      "confidence_tier": "B",
-      "direction": "LONG",
-      "stance": "POTENTIAL LONG SETUP",
-      "setup_type": "TREND_CONTINUATION",
-      "preferred_entry": 382.45,
-      "alt_entry": 354.81,
-      "entry_zone": [
-        377.28,
-        385.04
-      ],
-      "structural_stop": 353.99,
-      "stop_distance_pct": 7.4,
-      "targets": [
-        {
-          "target": 399.56,
-          "basis": "Trim candidate at nearest major resistance level ($401.57)",
-          "rr": 0.6
-        },
-        {
-          "target": 453.6,
-          "basis": "Extension at 2.5x per-share risk (+18.6%)",
-          "rr": 2.5
-        },
-        {
-          "target": 496.29,
-          "basis": "Extension at 4.0x per-share risk (+29.8%)"
-        }
-      ],
-      "risk_reward_ratio": 0.6,
-      "planned_rr_t1": 0.6,
-      "planned_rr_t2": 2.5,
-      "realized_rr_t1": null,
-      "holding_period_desc": "POSITION \u2014 empirical winner distribution: 20\u201365 sessions (median 38)",
-      "invalidation_predicates": [
-        {
-          "predicate": "DAILY_CLOSE_BELOW_LEVEL",
-          "level": 353.99,
-          "description": "Daily closing price finishes below structural stop loss of $353.99"
-        },
-        {
-          "predicate": "BREAKOUT_FAILURE_CONSECUTIVE_CLOSES",
-          "level": 382.45,
-          "cycles": 2,
-          "description": "Two consecutive closes back below $382.45 on declining volume"
-        },
-        {
-          "predicate": "RELATIVE_STRENGTH_COLLAPSE",
-          "threshold_percentile": 40,
-          "description": "Relative strength rank vs sector benchmark drops below the 40th percentile"
-        },
-        {
-          "predicate": "MATERIAL_ADVERSE_NEWS_EVENT",
-          "min_materiality": 4,
-          "description": "Unresolved Materiality 4+ regulatory, accounting, or going-concern disclosure"
-        },
-        {
-          "predicate": "REGIME_SHIFT_CRISIS",
-          "gated_regimes": [
-            "HIGH_VOLATILITY",
-            "BEARISH",
-            "CRISIS"
-          ],
-          "description": "Macro regime deterioration to High Volatility, Bearish, or Crisis state"
-        }
-      ],
-      "risk_notes": [
-        "Volatility Sizing: 14-day ATR is 3.4%; position sizing must calibrate to $28.46/share risk.",
-        "Structural Risk: Stop loss is positioned 7.4% below preferred entry price.",
-        "Macro Regime Context: Operating in WEAK_BULL regime with regime multiplier applied.",
-        "Data Gap Note: Non-reported concepts: Revenues, NetIncomeLoss, OperatingIncome, OperatingCashFlow, StockholdersEquity, TotalAssets, TotalDebt, DilutedSharesOutstanding, DividendsPaid. Weights renormalized."
-      ],
-      "rationale": {
-        "technical": [
-          "Setup Type: TREND CONTINUATION verified with 14-day RSI at 64.6.",
-          "Volume participation: 20-day RVOL at 0.59x average daily volume."
-        ],
-        "fundamental": [
-          "Fundamental Quality Score: 50/100 with Valuation Score at 50/100.",
-          "Point-in-Time status: LOW_DATA."
-        ],
-        "news_catalysts": [
-          "Recent verified disclosures: 0 continuous filing events recorded."
-        ],
-        "macro": [
-          "Operating within WEAK_BULL regime context."
-        ],
-        "sector": [
-          "Sector alignment within Materials."
-        ],
-        "regime": [
-          "Positive forward expectancy across empirical walk-forward historical analogues in WEAK_BULL regime."
-        ]
-      },
-      "data_lineage": {
-        "price_source": "PRIMARY_EXCHANGE_CANONICAL_EOD",
-        "fundamentals_source": "SEC_EDGAR_XBRL",
-        "news_source": "OFFICIAL_REGULATORY_FILINGS",
-        "point_in_time_verified": true
-      }
-    },
-    {
-      "symbol": "WN",
-      "exchange": "TSX",
-      "name": "George Weston Limited",
-      "currency": "CAD",
-      "composite_score": 61,
-      "confidence_tier": "B",
-      "direction": "LONG",
-      "stance": "POTENTIAL LONG SETUP",
-      "setup_type": "TREND_CONTINUATION",
-      "preferred_entry": 118.37,
-      "alt_entry": 114.39,
-      "entry_zone": [
-        117.33,
-        118.89
-      ],
-      "structural_stop": 112.67,
-      "stop_distance_pct": 4.8,
-      "targets": [
-        {
-          "target": 119.1,
-          "basis": "Trim candidate at nearest major resistance level ($119.70)",
-          "rr": 0.13
-        },
-        {
-          "target": 132.62,
-          "basis": "Extension at 2.5x per-share risk (+12.0%)",
-          "rr": 2.5
-        },
-        {
-          "target": 141.17,
-          "basis": "Extension at 4.0x per-share risk (+19.3%)"
-        }
-      ],
-      "risk_reward_ratio": 0.13,
-      "planned_rr_t1": 0.13,
-      "planned_rr_t2": 2.5,
-      "realized_rr_t1": null,
-      "holding_period_desc": "POSITION \u2014 empirical winner distribution: 20\u201365 sessions (median 38)",
-      "invalidation_predicates": [
-        {
-          "predicate": "DAILY_CLOSE_BELOW_LEVEL",
-          "level": 112.67,
-          "description": "Daily closing price finishes below structural stop loss of $112.67"
-        },
-        {
-          "predicate": "BREAKOUT_FAILURE_CONSECUTIVE_CLOSES",
-          "level": 118.37,
-          "cycles": 2,
-          "description": "Two consecutive closes back below $118.37 on declining volume"
-        },
-        {
-          "predicate": "RELATIVE_STRENGTH_COLLAPSE",
-          "threshold_percentile": 40,
-          "description": "Relative strength rank vs sector benchmark drops below the 40th percentile"
-        },
-        {
-          "predicate": "MATERIAL_ADVERSE_NEWS_EVENT",
-          "min_materiality": 4,
-          "description": "Unresolved Materiality 4+ regulatory, accounting, or going-concern disclosure"
-        },
-        {
-          "predicate": "REGIME_SHIFT_CRISIS",
-          "gated_regimes": [
-            "HIGH_VOLATILITY",
-            "BEARISH",
-            "CRISIS"
-          ],
-          "description": "Macro regime deterioration to High Volatility, Bearish, or Crisis state"
-        }
-      ],
-      "risk_notes": [
-        "Volatility Sizing: 14-day ATR is 2.2%; position sizing must calibrate to $5.70/share risk.",
-        "Structural Risk: Stop loss is positioned 4.8% below preferred entry price.",
-        "Macro Regime Context: Operating in WEAK_BULL regime with regime multiplier applied.",
-        "Data Gap Note: Non-reported concepts: Revenues, NetIncomeLoss, OperatingIncome, OperatingCashFlow, StockholdersEquity, TotalAssets, TotalDebt, DilutedSharesOutstanding, DividendsPaid. Weights renormalized."
-      ],
-      "rationale": {
-        "technical": [
-          "Setup Type: TREND CONTINUATION verified with 14-day RSI at 67.3.",
-          "Volume participation: 20-day RVOL at 0.96x average daily volume."
-        ],
-        "fundamental": [
-          "Fundamental Quality Score: 50/100 with Valuation Score at 50/100.",
-          "Point-in-Time status: LOW_DATA."
-        ],
-        "news_catalysts": [
-          "Recent verified disclosures: 0 continuous filing events recorded."
-        ],
-        "macro": [
-          "Operating within WEAK_BULL regime context."
-        ],
-        "sector": [
-          "Sector alignment within Consumer Staples."
-        ],
-        "regime": [
-          "Positive forward expectancy across empirical walk-forward historical analogues in WEAK_BULL regime."
-        ]
-      },
-      "data_lineage": {
-        "price_source": "PRIMARY_EXCHANGE_CANONICAL_EOD",
-        "fundamentals_source": "SEC_EDGAR_XBRL",
-        "news_source": "OFFICIAL_REGULATORY_FILINGS",
-        "point_in_time_verified": true
-      }
-    },
-    {
-      "symbol": "H",
-      "exchange": "TSX",
-      "name": "Hydro One Limited",
+      "name": "Fortis Inc.",
       "currency": "CAD",
       "composite_score": 59,
       "confidence_tier": "B",
       "direction": "LONG",
       "stance": "POTENTIAL LONG SETUP",
-      "setup_type": "BREAKOUT",
-      "preferred_entry": 58.65,
-      "alt_entry": 57.95,
+      "setup_type": "PULLBACK",
+      "preferred_entry": 85.07,
+      "alt_entry": 84.41,
       "entry_zone": [
-        58.39,
-        59.0
+        84.7,
+        85.26
       ],
-      "structural_stop": 56.72,
-      "stop_distance_pct": 3.3,
+      "structural_stop": 82.78,
+      "stop_distance_pct": 2.7,
       "targets": [
         {
-          "target": 59.07,
-          "basis": "Trim candidate at nearest major resistance level ($59.37)",
-          "rr": 0.22
+          "target": 85.69,
+          "basis": "Trim candidate at nearest major resistance level ($86.12)",
+          "rr": 0.27
         },
         {
-          "target": 63.48,
-          "basis": "Extension at 2.5x per-share risk (+8.2%)",
+          "target": 90.79,
+          "basis": "Extension at 2.5x per-share risk (+6.7%)",
           "rr": 2.5
         },
         {
-          "target": 66.37,
-          "basis": "Extension at 4.0x per-share risk (+13.2%)"
+          "target": 94.23,
+          "basis": "Extension at 4.0x per-share risk (+10.8%)"
         }
       ],
-      "risk_reward_ratio": 0.22,
-      "planned_rr_t1": 0.22,
+      "risk_reward_ratio": 0.27,
+      "planned_rr_t1": 0.27,
       "planned_rr_t2": 2.5,
       "realized_rr_t1": null,
       "holding_period_desc": "POSITION \u2014 empirical winner distribution: 20\u201365 sessions (median 38)",
       "invalidation_predicates": [
         {
           "predicate": "DAILY_CLOSE_BELOW_LEVEL",
-          "level": 56.72,
-          "description": "Daily closing price finishes below structural stop loss of $56.72"
+          "level": 82.78,
+          "description": "Daily closing price finishes below structural stop loss of $82.78"
         },
         {
           "predicate": "BREAKOUT_FAILURE_CONSECUTIVE_CLOSES",
-          "level": 58.65,
+          "level": 85.07,
           "cycles": 2,
-          "description": "Two consecutive closes back below $58.65 on declining volume"
+          "description": "Two consecutive closes back below $85.07 on declining volume"
         },
         {
           "predicate": "RELATIVE_STRENGTH_COLLAPSE",
@@ -3061,15 +1894,15 @@
         }
       ],
       "risk_notes": [
-        "Volatility Sizing: 14-day ATR is 1.5%; position sizing must calibrate to $1.93/share risk.",
-        "Structural Risk: Stop loss is positioned 3.3% below preferred entry price.",
+        "Volatility Sizing: 14-day ATR is 1.1%; position sizing must calibrate to $2.29/share risk.",
+        "Structural Risk: Stop loss is positioned 2.7% below preferred entry price.",
         "Macro Regime Context: Operating in WEAK_BULL regime with regime multiplier applied.",
         "Data Gap Note: Non-reported concepts: Revenues, NetIncomeLoss, OperatingIncome, OperatingCashFlow, StockholdersEquity, TotalAssets, TotalDebt, DilutedSharesOutstanding, DividendsPaid. Weights renormalized."
       ],
       "rationale": {
         "technical": [
-          "Setup Type: BREAKOUT verified with 14-day RSI at 66.7.",
-          "Volume participation: 20-day RVOL at 2.88x average daily volume."
+          "Setup Type: PULLBACK verified with 14-day RSI at 59.0.",
+          "Volume participation: 20-day RVOL at 0.43x average daily volume."
         ],
         "fundamental": [
           "Fundamental Quality Score: 50/100 with Valuation Score at 50/100.",
@@ -3096,55 +1929,55 @@
       }
     },
     {
-      "symbol": "IFC",
+      "symbol": "FNV",
       "exchange": "TSX",
-      "name": "Intact Financial Corporation",
+      "name": "Franco-Nevada Corporation",
       "currency": "CAD",
-      "composite_score": 53,
+      "composite_score": 52,
       "confidence_tier": "B",
       "direction": "LONG",
       "stance": "POTENTIAL LONG SETUP",
-      "setup_type": "PULLBACK",
-      "preferred_entry": 279.78,
-      "alt_entry": 276.84,
+      "setup_type": "TREND_CONTINUATION",
+      "preferred_entry": 388.55,
+      "alt_entry": 357.73,
       "entry_zone": [
-        278.39,
-        280.81
+        383.77,
+        390.94
       ],
-      "structural_stop": 268.44,
-      "stop_distance_pct": 4.1,
+      "structural_stop": 362.24,
+      "stop_distance_pct": 6.8,
       "targets": [
         {
-          "target": 282.4,
-          "basis": "Trim candidate at nearest major resistance level ($283.82)",
-          "rr": 0.23
+          "target": 405.94,
+          "basis": "Trim candidate at nearest major resistance level ($407.98)",
+          "rr": 0.66
         },
         {
-          "target": 308.13,
-          "basis": "Extension at 2.5x per-share risk (+10.1%)",
+          "target": 454.32,
+          "basis": "Extension at 2.5x per-share risk (+16.9%)",
           "rr": 2.5
         },
         {
-          "target": 325.14,
-          "basis": "Extension at 4.0x per-share risk (+16.2%)"
+          "target": 493.79,
+          "basis": "Extension at 4.0x per-share risk (+27.1%)"
         }
       ],
-      "risk_reward_ratio": 0.23,
-      "planned_rr_t1": 0.23,
+      "risk_reward_ratio": 0.66,
+      "planned_rr_t1": 0.66,
       "planned_rr_t2": 2.5,
       "realized_rr_t1": null,
       "holding_period_desc": "POSITION \u2014 empirical winner distribution: 20\u201365 sessions (median 38)",
       "invalidation_predicates": [
         {
           "predicate": "DAILY_CLOSE_BELOW_LEVEL",
-          "level": 268.44,
-          "description": "Daily closing price finishes below structural stop loss of $268.44"
+          "level": 362.24,
+          "description": "Daily closing price finishes below structural stop loss of $362.24"
         },
         {
           "predicate": "BREAKOUT_FAILURE_CONSECUTIVE_CLOSES",
-          "level": 279.78,
+          "level": 388.55,
           "cycles": 2,
-          "description": "Two consecutive closes back below $279.78 on declining volume"
+          "description": "Two consecutive closes back below $388.55 on declining volume"
         },
         {
           "predicate": "RELATIVE_STRENGTH_COLLAPSE",
@@ -3167,15 +2000,15 @@
         }
       ],
       "risk_notes": [
-        "Volatility Sizing: 14-day ATR is 1.8%; position sizing must calibrate to $11.34/share risk.",
-        "Structural Risk: Stop loss is positioned 4.0% below preferred entry price.",
+        "Volatility Sizing: 14-day ATR is 3.1%; position sizing must calibrate to $26.31/share risk.",
+        "Structural Risk: Stop loss is positioned 6.8% below preferred entry price.",
         "Macro Regime Context: Operating in WEAK_BULL regime with regime multiplier applied.",
         "Data Gap Note: Non-reported concepts: Revenues, NetIncomeLoss, OperatingIncome, OperatingCashFlow, StockholdersEquity, TotalAssets, TotalDebt, DilutedSharesOutstanding, DividendsPaid. Weights renormalized."
       ],
       "rationale": {
         "technical": [
-          "Setup Type: PULLBACK verified with 14-day RSI at 59.1.",
-          "Volume participation: 20-day RVOL at 0.60x average daily volume."
+          "Setup Type: TREND CONTINUATION verified with 14-day RSI at 66.1.",
+          "Volume participation: 20-day RVOL at 0.80x average daily volume."
         ],
         "fundamental": [
           "Fundamental Quality Score: 50/100 with Valuation Score at 50/100.",
@@ -3188,7 +2021,113 @@
           "Operating within WEAK_BULL regime context."
         ],
         "sector": [
-          "Sector alignment within Financials."
+          "Sector alignment within Materials."
+        ],
+        "regime": [
+          "Positive forward expectancy across empirical walk-forward historical analogues in WEAK_BULL regime."
+        ]
+      },
+      "data_lineage": {
+        "price_source": "PRIMARY_EXCHANGE_CANONICAL_EOD",
+        "fundamentals_source": "SEC_EDGAR_XBRL",
+        "news_source": "OFFICIAL_REGULATORY_FILINGS",
+        "point_in_time_verified": true
+      }
+    },
+    {
+      "symbol": "H",
+      "exchange": "TSX",
+      "name": "Hydro One Limited",
+      "currency": "CAD",
+      "composite_score": 56,
+      "confidence_tier": "B",
+      "direction": "LONG",
+      "stance": "POTENTIAL LONG SETUP",
+      "setup_type": "PULLBACK",
+      "preferred_entry": 57.99,
+      "alt_entry": 57.22,
+      "entry_zone": [
+        57.54,
+        58.17
+      ],
+      "structural_stop": 55.64,
+      "stop_distance_pct": 4.1,
+      "targets": [
+        {
+          "target": 58.05,
+          "basis": "Trim candidate at nearest major resistance level ($58.34)",
+          "rr": 0.03
+        },
+        {
+          "target": 63.87,
+          "basis": "Extension at 2.5x per-share risk (+10.1%)",
+          "rr": 2.5
+        },
+        {
+          "target": 67.39,
+          "basis": "Extension at 4.0x per-share risk (+16.2%)"
+        }
+      ],
+      "risk_reward_ratio": 0.03,
+      "planned_rr_t1": 0.03,
+      "planned_rr_t2": 2.5,
+      "realized_rr_t1": null,
+      "holding_period_desc": "POSITION \u2014 empirical winner distribution: 20\u201365 sessions (median 38)",
+      "invalidation_predicates": [
+        {
+          "predicate": "DAILY_CLOSE_BELOW_LEVEL",
+          "level": 55.64,
+          "description": "Daily closing price finishes below structural stop loss of $55.64"
+        },
+        {
+          "predicate": "BREAKOUT_FAILURE_CONSECUTIVE_CLOSES",
+          "level": 57.99,
+          "cycles": 2,
+          "description": "Two consecutive closes back below $57.99 on declining volume"
+        },
+        {
+          "predicate": "RELATIVE_STRENGTH_COLLAPSE",
+          "threshold_percentile": 40,
+          "description": "Relative strength rank vs sector benchmark drops below the 40th percentile"
+        },
+        {
+          "predicate": "MATERIAL_ADVERSE_NEWS_EVENT",
+          "min_materiality": 4,
+          "description": "Unresolved Materiality 4+ regulatory, accounting, or going-concern disclosure"
+        },
+        {
+          "predicate": "REGIME_SHIFT_CRISIS",
+          "gated_regimes": [
+            "HIGH_VOLATILITY",
+            "BEARISH",
+            "CRISIS"
+          ],
+          "description": "Macro regime deterioration to High Volatility, Bearish, or Crisis state"
+        }
+      ],
+      "risk_notes": [
+        "Volatility Sizing: 14-day ATR is 1.5%; position sizing must calibrate to $2.35/share risk.",
+        "Structural Risk: Stop loss is positioned 4.0% below preferred entry price.",
+        "Macro Regime Context: Operating in WEAK_BULL regime with regime multiplier applied.",
+        "Data Gap Note: Non-reported concepts: Revenues, NetIncomeLoss, OperatingIncome, OperatingCashFlow, StockholdersEquity, TotalAssets, TotalDebt, DilutedSharesOutstanding, DividendsPaid. Weights renormalized."
+      ],
+      "rationale": {
+        "technical": [
+          "Setup Type: PULLBACK verified with 14-day RSI at 59.1.",
+          "Volume participation: 20-day RVOL at 0.71x average daily volume."
+        ],
+        "fundamental": [
+          "Fundamental Quality Score: 50/100 with Valuation Score at 50/100.",
+          "Point-in-Time status: LOW_DATA."
+        ],
+        "news_catalysts": [
+          "Recent verified disclosures: 0 continuous filing events recorded."
+        ],
+        "macro": [
+          "Operating within WEAK_BULL regime context."
+        ],
+        "sector": [
+          "Sector alignment within Utilities."
         ],
         "regime": [
           "Positive forward expectancy across empirical walk-forward historical analogues in WEAK_BULL regime."
@@ -3206,51 +2145,51 @@
       "exchange": "TSX",
       "name": "Loblaw Companies Limited",
       "currency": "CAD",
-      "composite_score": 62,
+      "composite_score": 63,
       "confidence_tier": "B",
       "direction": "LONG",
       "stance": "POTENTIAL LONG SETUP",
-      "setup_type": "PULLBACK",
-      "preferred_entry": 71.27,
-      "alt_entry": 70.41,
+      "setup_type": "BASE_BREAKOUT",
+      "preferred_entry": 70.08,
+      "alt_entry": 69.03,
       "entry_zone": [
-        70.87,
-        71.57
+        69.51,
+        70.36
       ],
-      "structural_stop": 67.94,
-      "stop_distance_pct": 4.7,
+      "structural_stop": 66.95,
+      "stop_distance_pct": 4.5,
       "targets": [
         {
-          "target": 73.25,
-          "basis": "Trim candidate at nearest major resistance level ($73.62)",
-          "rr": 0.59
+          "target": 70.44,
+          "basis": "Trim candidate at nearest major resistance level ($70.79)",
+          "rr": 0.12
         },
         {
-          "target": 79.59,
-          "basis": "Extension at 2.5x per-share risk (+11.7%)",
+          "target": 77.91,
+          "basis": "Extension at 2.5x per-share risk (+11.2%)",
           "rr": 2.5
         },
         {
-          "target": 84.59,
-          "basis": "Extension at 4.0x per-share risk (+18.7%)"
+          "target": 82.6,
+          "basis": "Extension at 4.0x per-share risk (+17.9%)"
         }
       ],
-      "risk_reward_ratio": 0.59,
-      "planned_rr_t1": 0.59,
+      "risk_reward_ratio": 0.12,
+      "planned_rr_t1": 0.12,
       "planned_rr_t2": 2.5,
       "realized_rr_t1": null,
       "holding_period_desc": "POSITION \u2014 empirical winner distribution: 20\u201365 sessions (median 38)",
       "invalidation_predicates": [
         {
           "predicate": "DAILY_CLOSE_BELOW_LEVEL",
-          "level": 67.94,
-          "description": "Daily closing price finishes below structural stop loss of $67.94"
+          "level": 66.95,
+          "description": "Daily closing price finishes below structural stop loss of $66.95"
         },
         {
           "predicate": "BREAKOUT_FAILURE_CONSECUTIVE_CLOSES",
-          "level": 71.27,
+          "level": 70.08,
           "cycles": 2,
-          "description": "Two consecutive closes back below $71.27 on declining volume"
+          "description": "Two consecutive closes back below $70.08 on declining volume"
         },
         {
           "predicate": "RELATIVE_STRENGTH_COLLAPSE",
@@ -3273,15 +2212,15 @@
         }
       ],
       "risk_notes": [
-        "Volatility Sizing: 14-day ATR is 2.1%; position sizing must calibrate to $3.33/share risk.",
-        "Structural Risk: Stop loss is positioned 4.7% below preferred entry price.",
+        "Volatility Sizing: 14-day ATR is 2.0%; position sizing must calibrate to $3.13/share risk.",
+        "Structural Risk: Stop loss is positioned 4.5% below preferred entry price.",
         "Macro Regime Context: Operating in WEAK_BULL regime with regime multiplier applied.",
         "Data Gap Note: Non-reported concepts: Revenues, NetIncomeLoss, OperatingIncome, OperatingCashFlow, StockholdersEquity, TotalAssets, TotalDebt, DilutedSharesOutstanding, DividendsPaid. Weights renormalized."
       ],
       "rationale": {
         "technical": [
-          "Setup Type: PULLBACK verified with 14-day RSI at 56.5.",
-          "Volume participation: 20-day RVOL at 0.99x average daily volume."
+          "Setup Type: BASE BREAKOUT verified with 14-day RSI at 48.4.",
+          "Volume participation: 20-day RVOL at 1.17x average daily volume."
         ],
         "fundamental": [
           "Fundamental Quality Score: 50/100 with Valuation Score at 50/100.",
@@ -3308,55 +2247,55 @@
       }
     },
     {
-      "symbol": "PPL",
+      "symbol": "MG",
       "exchange": "TSX",
-      "name": "Pembina Pipeline Corporation",
+      "name": "Magna International Inc.",
       "currency": "CAD",
-      "composite_score": 56,
+      "composite_score": 54,
       "confidence_tier": "B",
       "direction": "LONG",
       "stance": "POTENTIAL LONG SETUP",
-      "setup_type": "TREND_CONTINUATION",
-      "preferred_entry": 73.75,
-      "alt_entry": 70.87,
+      "setup_type": "BASE_BREAKOUT",
+      "preferred_entry": 90.81,
+      "alt_entry": 89.22,
       "entry_zone": [
-        73.2,
-        74.02
+        89.8,
+        91.31
       ],
-      "structural_stop": 70.73,
-      "stop_distance_pct": 4.1,
+      "structural_stop": 85.28,
+      "stop_distance_pct": 6.1,
       "targets": [
         {
-          "target": 77.05,
-          "basis": "Trim candidate at nearest major resistance level ($77.44)",
-          "rr": 1.09
+          "target": 92.14,
+          "basis": "Trim candidate at nearest major resistance level ($92.60)",
+          "rr": 0.24
         },
         {
-          "target": 81.3,
-          "basis": "Extension at 2.5x per-share risk (+10.2%)",
+          "target": 104.64,
+          "basis": "Extension at 2.5x per-share risk (+15.2%)",
           "rr": 2.5
         },
         {
-          "target": 85.83,
-          "basis": "Extension at 4.0x per-share risk (+16.4%)"
+          "target": 112.93,
+          "basis": "Extension at 4.0x per-share risk (+24.4%)"
         }
       ],
-      "risk_reward_ratio": 1.09,
-      "planned_rr_t1": 1.09,
+      "risk_reward_ratio": 0.24,
+      "planned_rr_t1": 0.24,
       "planned_rr_t2": 2.5,
       "realized_rr_t1": null,
       "holding_period_desc": "POSITION \u2014 empirical winner distribution: 20\u201365 sessions (median 38)",
       "invalidation_predicates": [
         {
           "predicate": "DAILY_CLOSE_BELOW_LEVEL",
-          "level": 70.73,
-          "description": "Daily closing price finishes below structural stop loss of $70.73"
+          "level": 85.28,
+          "description": "Daily closing price finishes below structural stop loss of $85.28"
         },
         {
           "predicate": "BREAKOUT_FAILURE_CONSECUTIVE_CLOSES",
-          "level": 73.75,
+          "level": 90.81,
           "cycles": 2,
-          "description": "Two consecutive closes back below $73.75 on declining volume"
+          "description": "Two consecutive closes back below $90.81 on declining volume"
         },
         {
           "predicate": "RELATIVE_STRENGTH_COLLAPSE",
@@ -3379,15 +2318,121 @@
         }
       ],
       "risk_notes": [
-        "Volatility Sizing: 14-day ATR is 1.9%; position sizing must calibrate to $3.02/share risk.",
-        "Structural Risk: Stop loss is positioned 4.1% below preferred entry price.",
+        "Volatility Sizing: 14-day ATR is 2.8%; position sizing must calibrate to $5.53/share risk.",
+        "Structural Risk: Stop loss is positioned 6.1% below preferred entry price.",
         "Macro Regime Context: Operating in WEAK_BULL regime with regime multiplier applied.",
         "Data Gap Note: Non-reported concepts: Revenues, NetIncomeLoss, OperatingIncome, OperatingCashFlow, StockholdersEquity, TotalAssets, TotalDebt, DilutedSharesOutstanding, DividendsPaid. Weights renormalized."
       ],
       "rationale": {
         "technical": [
-          "Setup Type: TREND CONTINUATION verified with 14-day RSI at 66.1.",
-          "Volume participation: 20-day RVOL at 0.55x average daily volume."
+          "Setup Type: BASE BREAKOUT verified with 14-day RSI at 52.8.",
+          "Volume participation: 20-day RVOL at 1.23x average daily volume."
+        ],
+        "fundamental": [
+          "Fundamental Quality Score: 50/100 with Valuation Score at 50/100.",
+          "Point-in-Time status: LOW_DATA."
+        ],
+        "news_catalysts": [
+          "Recent verified disclosures: 0 continuous filing events recorded."
+        ],
+        "macro": [
+          "Operating within WEAK_BULL regime context."
+        ],
+        "sector": [
+          "Sector alignment within Consumer Discretionary."
+        ],
+        "regime": [
+          "Positive forward expectancy across empirical walk-forward historical analogues in WEAK_BULL regime."
+        ]
+      },
+      "data_lineage": {
+        "price_source": "PRIMARY_EXCHANGE_CANONICAL_EOD",
+        "fundamentals_source": "SEC_EDGAR_XBRL",
+        "news_source": "OFFICIAL_REGULATORY_FILINGS",
+        "point_in_time_verified": true
+      }
+    },
+    {
+      "symbol": "PPL",
+      "exchange": "TSX",
+      "name": "Pembina Pipeline Corporation",
+      "currency": "CAD",
+      "composite_score": 58,
+      "confidence_tier": "B",
+      "direction": "LONG",
+      "stance": "POTENTIAL LONG SETUP",
+      "setup_type": "BREAKOUT",
+      "preferred_entry": 74.72,
+      "alt_entry": 73.72,
+      "entry_zone": [
+        74.35,
+        75.22
+      ],
+      "structural_stop": 71.56,
+      "stop_distance_pct": 4.2,
+      "targets": [
+        {
+          "target": 78.07,
+          "basis": "Trim candidate at nearest major resistance level ($78.46)",
+          "rr": 1.06
+        },
+        {
+          "target": 82.62,
+          "basis": "Extension at 2.5x per-share risk (+10.6%)",
+          "rr": 2.5
+        },
+        {
+          "target": 87.36,
+          "basis": "Extension at 4.0x per-share risk (+16.9%)"
+        }
+      ],
+      "risk_reward_ratio": 1.06,
+      "planned_rr_t1": 1.06,
+      "planned_rr_t2": 2.5,
+      "realized_rr_t1": null,
+      "holding_period_desc": "POSITION \u2014 empirical winner distribution: 20\u201365 sessions (median 38)",
+      "invalidation_predicates": [
+        {
+          "predicate": "DAILY_CLOSE_BELOW_LEVEL",
+          "level": 71.56,
+          "description": "Daily closing price finishes below structural stop loss of $71.56"
+        },
+        {
+          "predicate": "BREAKOUT_FAILURE_CONSECUTIVE_CLOSES",
+          "level": 74.72,
+          "cycles": 2,
+          "description": "Two consecutive closes back below $74.72 on declining volume"
+        },
+        {
+          "predicate": "RELATIVE_STRENGTH_COLLAPSE",
+          "threshold_percentile": 40,
+          "description": "Relative strength rank vs sector benchmark drops below the 40th percentile"
+        },
+        {
+          "predicate": "MATERIAL_ADVERSE_NEWS_EVENT",
+          "min_materiality": 4,
+          "description": "Unresolved Materiality 4+ regulatory, accounting, or going-concern disclosure"
+        },
+        {
+          "predicate": "REGIME_SHIFT_CRISIS",
+          "gated_regimes": [
+            "HIGH_VOLATILITY",
+            "BEARISH",
+            "CRISIS"
+          ],
+          "description": "Macro regime deterioration to High Volatility, Bearish, or Crisis state"
+        }
+      ],
+      "risk_notes": [
+        "Volatility Sizing: 14-day ATR is 1.7%; position sizing must calibrate to $3.16/share risk.",
+        "Structural Risk: Stop loss is positioned 4.2% below preferred entry price.",
+        "Macro Regime Context: Operating in WEAK_BULL regime with regime multiplier applied.",
+        "Data Gap Note: Non-reported concepts: Revenues, NetIncomeLoss, OperatingIncome, OperatingCashFlow, StockholdersEquity, TotalAssets, TotalDebt, DilutedSharesOutstanding, DividendsPaid. Weights renormalized."
+      ],
+      "rationale": {
+        "technical": [
+          "Setup Type: BREAKOUT verified with 14-day RSI at 69.4.",
+          "Volume participation: 20-day RVOL at 1.21x average daily volume."
         ],
         "fundamental": [
           "Fundamental Quality Score: 50/100 with Valuation Score at 50/100.",
@@ -3422,47 +2467,47 @@
       "confidence_tier": "B",
       "direction": "LONG",
       "stance": "POTENTIAL LONG SETUP",
-      "setup_type": "PULLBACK",
-      "preferred_entry": 95.79,
-      "alt_entry": 93.55,
+      "setup_type": "BASE_BREAKOUT",
+      "preferred_entry": 96.02,
+      "alt_entry": 94.5,
       "entry_zone": [
-        94.73,
-        96.22
+        95.19,
+        96.43
       ],
-      "structural_stop": 91.1,
-      "stop_distance_pct": 4.9,
+      "structural_stop": 91.47,
+      "stop_distance_pct": 4.7,
       "targets": [
         {
-          "target": 100.08,
-          "basis": "Trim candidate at nearest major resistance level ($100.58)",
-          "rr": 0.91
+          "target": 100.32,
+          "basis": "Trim candidate at nearest major resistance level ($100.82)",
+          "rr": 0.95
         },
         {
-          "target": 107.52,
-          "basis": "Extension at 2.5x per-share risk (+12.2%)",
+          "target": 107.39,
+          "basis": "Extension at 2.5x per-share risk (+11.8%)",
           "rr": 2.5
         },
         {
-          "target": 114.55,
-          "basis": "Extension at 4.0x per-share risk (+19.6%)"
+          "target": 114.22,
+          "basis": "Extension at 4.0x per-share risk (+19.0%)"
         }
       ],
-      "risk_reward_ratio": 0.91,
-      "planned_rr_t1": 0.91,
+      "risk_reward_ratio": 0.95,
+      "planned_rr_t1": 0.95,
       "planned_rr_t2": 2.5,
       "realized_rr_t1": null,
       "holding_period_desc": "POSITION \u2014 empirical winner distribution: 20\u201365 sessions (median 38)",
       "invalidation_predicates": [
         {
           "predicate": "DAILY_CLOSE_BELOW_LEVEL",
-          "level": 91.1,
-          "description": "Daily closing price finishes below structural stop loss of $91.10"
+          "level": 91.47,
+          "description": "Daily closing price finishes below structural stop loss of $91.47"
         },
         {
           "predicate": "BREAKOUT_FAILURE_CONSECUTIVE_CLOSES",
-          "level": 95.79,
+          "level": 96.02,
           "cycles": 2,
-          "description": "Two consecutive closes back below $95.79 on declining volume"
+          "description": "Two consecutive closes back below $96.02 on declining volume"
         },
         {
           "predicate": "RELATIVE_STRENGTH_COLLAPSE",
@@ -3485,15 +2530,15 @@
         }
       ],
       "risk_notes": [
-        "Volatility Sizing: 14-day ATR is 2.2%; position sizing must calibrate to $4.69/share risk.",
-        "Structural Risk: Stop loss is positioned 4.9% below preferred entry price.",
+        "Volatility Sizing: 14-day ATR is 2.2%; position sizing must calibrate to $4.55/share risk.",
+        "Structural Risk: Stop loss is positioned 4.7% below preferred entry price.",
         "Macro Regime Context: Operating in WEAK_BULL regime with regime multiplier applied.",
         "Data Gap Note: Non-reported concepts: Revenues, NetIncomeLoss, OperatingIncome, OperatingCashFlow, StockholdersEquity, TotalAssets, TotalDebt, DilutedSharesOutstanding, DividendsPaid. Weights renormalized."
       ],
       "rationale": {
         "technical": [
-          "Setup Type: PULLBACK verified with 14-day RSI at 55.7.",
-          "Volume participation: 20-day RVOL at 0.46x average daily volume."
+          "Setup Type: BASE BREAKOUT verified with 14-day RSI at 55.4.",
+          "Volume participation: 20-day RVOL at 1.11x average daily volume."
         ],
         "fundamental": [
           "Fundamental Quality Score: 50/100 with Valuation Score at 50/100.",
@@ -3524,51 +2569,51 @@
       "exchange": "TSX",
       "name": "Restaurant Brands International Inc.",
       "currency": "CAD",
-      "composite_score": 54,
+      "composite_score": 58,
       "confidence_tier": "B",
       "direction": "LONG",
       "stance": "POTENTIAL LONG SETUP",
-      "setup_type": "BREAKOUT",
-      "preferred_entry": 114.83,
-      "alt_entry": 112.93,
+      "setup_type": "TREND_CONTINUATION",
+      "preferred_entry": 113.46,
+      "alt_entry": 108.99,
       "entry_zone": [
-        114.12,
-        115.78
+        112.54,
+        113.92
       ],
-      "structural_stop": 109.6,
-      "stop_distance_pct": 4.6,
+      "structural_stop": 108.4,
+      "stop_distance_pct": 4.5,
       "targets": [
         {
-          "target": 119.97,
-          "basis": "Trim candidate at nearest major resistance level ($120.57)",
-          "rr": 0.98
+          "target": 115.94,
+          "basis": "Trim candidate at nearest major resistance level ($116.52)",
+          "rr": 0.49
         },
         {
-          "target": 127.91,
-          "basis": "Extension at 2.5x per-share risk (+11.4%)",
+          "target": 126.11,
+          "basis": "Extension at 2.5x per-share risk (+11.1%)",
           "rr": 2.5
         },
         {
-          "target": 135.75,
-          "basis": "Extension at 4.0x per-share risk (+18.2%)"
+          "target": 133.7,
+          "basis": "Extension at 4.0x per-share risk (+17.8%)"
         }
       ],
-      "risk_reward_ratio": 0.98,
-      "planned_rr_t1": 0.98,
+      "risk_reward_ratio": 0.49,
+      "planned_rr_t1": 0.49,
       "planned_rr_t2": 2.5,
       "realized_rr_t1": null,
       "holding_period_desc": "POSITION \u2014 empirical winner distribution: 20\u201365 sessions (median 38)",
       "invalidation_predicates": [
         {
           "predicate": "DAILY_CLOSE_BELOW_LEVEL",
-          "level": 109.6,
-          "description": "Daily closing price finishes below structural stop loss of $109.60"
+          "level": 108.4,
+          "description": "Daily closing price finishes below structural stop loss of $108.40"
         },
         {
           "predicate": "BREAKOUT_FAILURE_CONSECUTIVE_CLOSES",
-          "level": 114.83,
+          "level": 113.46,
           "cycles": 2,
-          "description": "Two consecutive closes back below $114.83 on declining volume"
+          "description": "Two consecutive closes back below $113.46 on declining volume"
         },
         {
           "predicate": "RELATIVE_STRENGTH_COLLAPSE",
@@ -3591,15 +2636,15 @@
         }
       ],
       "risk_notes": [
-        "Volatility Sizing: 14-day ATR is 2.1%; position sizing must calibrate to $5.23/share risk.",
+        "Volatility Sizing: 14-day ATR is 2.0%; position sizing must calibrate to $5.06/share risk.",
         "Structural Risk: Stop loss is positioned 4.5% below preferred entry price.",
         "Macro Regime Context: Operating in WEAK_BULL regime with regime multiplier applied.",
         "Data Gap Note: Non-reported concepts: Revenues, NetIncomeLoss, OperatingIncome, OperatingCashFlow, StockholdersEquity, TotalAssets, TotalDebt, DilutedSharesOutstanding, DividendsPaid. Weights renormalized."
       ],
       "rationale": {
         "technical": [
-          "Setup Type: BREAKOUT verified with 14-day RSI at 69.8.",
-          "Volume participation: 20-day RVOL at 1.48x average daily volume."
+          "Setup Type: TREND CONTINUATION verified with 14-day RSI at 63.9.",
+          "Volume participation: 20-day RVOL at 1.12x average daily volume."
         ],
         "fundamental": [
           "Fundamental Quality Score: 50/100 with Valuation Score at 50/100.",
@@ -3630,51 +2675,51 @@
       "exchange": "TSX",
       "name": "Saputo Inc.",
       "currency": "CAD",
-      "composite_score": 65,
+      "composite_score": 61,
       "confidence_tier": "B",
       "direction": "LONG",
       "stance": "POTENTIAL LONG SETUP",
       "setup_type": "PULLBACK",
-      "preferred_entry": 45.19,
-      "alt_entry": 44.71,
+      "preferred_entry": 44.95,
+      "alt_entry": 44.85,
       "entry_zone": [
-        44.97,
-        45.36
+        45.09,
+        45.11
       ],
-      "structural_stop": 43.3,
-      "stop_distance_pct": 4.2,
+      "structural_stop": 43.21,
+      "stop_distance_pct": 3.9,
       "targets": [
         {
-          "target": 45.88,
-          "basis": "Trim candidate at nearest major resistance level ($46.11)",
-          "rr": 0.37
+          "target": 45.8,
+          "basis": "Trim candidate at nearest major resistance level ($46.03)",
+          "rr": 0.49
         },
         {
-          "target": 49.91,
-          "basis": "Extension at 2.5x per-share risk (+10.4%)",
+          "target": 49.3,
+          "basis": "Extension at 2.5x per-share risk (+9.7%)",
           "rr": 2.5
         },
         {
-          "target": 52.75,
-          "basis": "Extension at 4.0x per-share risk (+16.7%)"
+          "target": 51.91,
+          "basis": "Extension at 4.0x per-share risk (+15.5%)"
         }
       ],
-      "risk_reward_ratio": 0.37,
-      "planned_rr_t1": 0.37,
+      "risk_reward_ratio": 0.49,
+      "planned_rr_t1": 0.49,
       "planned_rr_t2": 2.5,
       "realized_rr_t1": null,
       "holding_period_desc": "POSITION \u2014 empirical winner distribution: 20\u201365 sessions (median 38)",
       "invalidation_predicates": [
         {
           "predicate": "DAILY_CLOSE_BELOW_LEVEL",
-          "level": 43.3,
-          "description": "Daily closing price finishes below structural stop loss of $43.30"
+          "level": 43.21,
+          "description": "Daily closing price finishes below structural stop loss of $43.21"
         },
         {
           "predicate": "BREAKOUT_FAILURE_CONSECUTIVE_CLOSES",
-          "level": 45.19,
+          "level": 44.95,
           "cycles": 2,
-          "description": "Two consecutive closes back below $45.19 on declining volume"
+          "description": "Two consecutive closes back below $44.95 on declining volume"
         },
         {
           "predicate": "RELATIVE_STRENGTH_COLLAPSE",
@@ -3697,15 +2742,15 @@
         }
       ],
       "risk_notes": [
-        "Volatility Sizing: 14-day ATR is 1.9%; position sizing must calibrate to $1.89/share risk.",
-        "Structural Risk: Stop loss is positioned 4.2% below preferred entry price.",
+        "Volatility Sizing: 14-day ATR is 1.8%; position sizing must calibrate to $1.74/share risk.",
+        "Structural Risk: Stop loss is positioned 3.9% below preferred entry price.",
         "Macro Regime Context: Operating in WEAK_BULL regime with regime multiplier applied.",
         "Data Gap Note: Non-reported concepts: Revenues, NetIncomeLoss, OperatingIncome, OperatingCashFlow, StockholdersEquity, TotalAssets, TotalDebt, DilutedSharesOutstanding, DividendsPaid. Weights renormalized."
       ],
       "rationale": {
         "technical": [
-          "Setup Type: PULLBACK verified with 14-day RSI at 62.5.",
-          "Volume participation: 20-day RVOL at 0.74x average daily volume."
+          "Setup Type: PULLBACK verified with 14-day RSI at 58.5.",
+          "Volume participation: 20-day RVOL at 0.96x average daily volume."
         ],
         "fundamental": [
           "Fundamental Quality Score: 50/100 with Valuation Score at 50/100.",
@@ -3732,55 +2777,55 @@
       }
     },
     {
-      "symbol": "TRP",
+      "symbol": "SU",
       "exchange": "TSX",
-      "name": "TC Energy Corporation",
+      "name": "Suncor Energy Inc.",
       "currency": "CAD",
-      "composite_score": 54,
+      "composite_score": 52,
       "confidence_tier": "B",
       "direction": "LONG",
       "stance": "POTENTIAL LONG SETUP",
       "setup_type": "TREND_CONTINUATION",
-      "preferred_entry": 95.47,
-      "alt_entry": 91.33,
+      "preferred_entry": 98.99,
+      "alt_entry": 95.19,
       "entry_zone": [
-        94.74,
-        95.83
+        98.25,
+        99.36
       ],
-      "structural_stop": 91.47,
-      "stop_distance_pct": 4.2,
+      "structural_stop": 94.11,
+      "stop_distance_pct": 4.9,
       "targets": [
         {
-          "target": 96.27,
-          "basis": "Trim candidate at nearest major resistance level ($96.75)",
-          "rr": 0.2
+          "target": 99.11,
+          "basis": "Trim candidate at nearest major resistance level ($99.61)",
+          "rr": 0.02
         },
         {
-          "target": 105.47,
-          "basis": "Extension at 2.5x per-share risk (+10.5%)",
+          "target": 111.19,
+          "basis": "Extension at 2.5x per-share risk (+12.3%)",
           "rr": 2.5
         },
         {
-          "target": 111.47,
-          "basis": "Extension at 4.0x per-share risk (+16.8%)"
+          "target": 118.51,
+          "basis": "Extension at 4.0x per-share risk (+19.7%)"
         }
       ],
-      "risk_reward_ratio": 0.2,
-      "planned_rr_t1": 0.2,
+      "risk_reward_ratio": 0.02,
+      "planned_rr_t1": 0.02,
       "planned_rr_t2": 2.5,
       "realized_rr_t1": null,
       "holding_period_desc": "POSITION \u2014 empirical winner distribution: 20\u201365 sessions (median 38)",
       "invalidation_predicates": [
         {
           "predicate": "DAILY_CLOSE_BELOW_LEVEL",
-          "level": 91.47,
-          "description": "Daily closing price finishes below structural stop loss of $91.47"
+          "level": 94.11,
+          "description": "Daily closing price finishes below structural stop loss of $94.11"
         },
         {
           "predicate": "BREAKOUT_FAILURE_CONSECUTIVE_CLOSES",
-          "level": 95.47,
+          "level": 98.99,
           "cycles": 2,
-          "description": "Two consecutive closes back below $95.47 on declining volume"
+          "description": "Two consecutive closes back below $98.99 on declining volume"
         },
         {
           "predicate": "RELATIVE_STRENGTH_COLLAPSE",
@@ -3803,15 +2848,15 @@
         }
       ],
       "risk_notes": [
-        "Volatility Sizing: 14-day ATR is 1.9%; position sizing must calibrate to $4.00/share risk.",
-        "Structural Risk: Stop loss is positioned 4.2% below preferred entry price.",
+        "Volatility Sizing: 14-day ATR is 1.9%; position sizing must calibrate to $4.88/share risk.",
+        "Structural Risk: Stop loss is positioned 4.9% below preferred entry price.",
         "Macro Regime Context: Operating in WEAK_BULL regime with regime multiplier applied.",
         "Data Gap Note: Non-reported concepts: Revenues, NetIncomeLoss, OperatingIncome, OperatingCashFlow, StockholdersEquity, TotalAssets, TotalDebt, DilutedSharesOutstanding, DividendsPaid. Weights renormalized."
       ],
       "rationale": {
         "technical": [
-          "Setup Type: TREND CONTINUATION verified with 14-day RSI at 70.8.",
-          "Volume participation: 20-day RVOL at 1.01x average daily volume."
+          "Setup Type: TREND CONTINUATION verified with 14-day RSI at 56.4.",
+          "Volume participation: 20-day RVOL at 1.36x average daily volume."
         ],
         "fundamental": [
           "Fundamental Quality Score: 50/100 with Valuation Score at 50/100.",
@@ -3838,55 +2883,55 @@
       }
     },
     {
-      "symbol": "WCN",
+      "symbol": "TRP",
       "exchange": "TSX",
-      "name": "Waste Connections Inc.",
+      "name": "TC Energy Corporation",
       "currency": "CAD",
-      "composite_score": 53,
+      "composite_score": 58,
       "confidence_tier": "B",
       "direction": "LONG",
       "stance": "POTENTIAL LONG SETUP",
       "setup_type": "TREND_CONTINUATION",
-      "preferred_entry": 256.94,
-      "alt_entry": 253.09,
+      "preferred_entry": 95.59,
+      "alt_entry": 92.1,
       "entry_zone": [
-        254.28,
-        258.27
+        94.88,
+        95.94
       ],
-      "structural_stop": 242.33,
-      "stop_distance_pct": 5.7,
+      "structural_stop": 91.71,
+      "stop_distance_pct": 4.1,
       "targets": [
         {
-          "target": 261.8,
-          "basis": "Trim candidate at nearest major resistance level ($263.12)",
-          "rr": 0.33
+          "target": 96.11,
+          "basis": "Trim candidate at nearest major resistance level ($96.59)",
+          "rr": 0.13
         },
         {
-          "target": 293.46,
-          "basis": "Extension at 2.5x per-share risk (+14.2%)",
+          "target": 105.29,
+          "basis": "Extension at 2.5x per-share risk (+10.1%)",
           "rr": 2.5
         },
         {
-          "target": 315.38,
-          "basis": "Extension at 4.0x per-share risk (+22.7%)"
+          "target": 111.11,
+          "basis": "Extension at 4.0x per-share risk (+16.2%)"
         }
       ],
-      "risk_reward_ratio": 0.33,
-      "planned_rr_t1": 0.33,
+      "risk_reward_ratio": 0.13,
+      "planned_rr_t1": 0.13,
       "planned_rr_t2": 2.5,
       "realized_rr_t1": null,
       "holding_period_desc": "POSITION \u2014 empirical winner distribution: 20\u201365 sessions (median 38)",
       "invalidation_predicates": [
         {
           "predicate": "DAILY_CLOSE_BELOW_LEVEL",
-          "level": 242.33,
-          "description": "Daily closing price finishes below structural stop loss of $242.33"
+          "level": 91.71,
+          "description": "Daily closing price finishes below structural stop loss of $91.71"
         },
         {
           "predicate": "BREAKOUT_FAILURE_CONSECUTIVE_CLOSES",
-          "level": 256.94,
+          "level": 95.59,
           "cycles": 2,
-          "description": "Two consecutive closes back below $256.94 on declining volume"
+          "description": "Two consecutive closes back below $95.59 on declining volume"
         },
         {
           "predicate": "RELATIVE_STRENGTH_COLLAPSE",
@@ -3909,15 +2954,227 @@
         }
       ],
       "risk_notes": [
-        "Volatility Sizing: 14-day ATR is 2.6%; position sizing must calibrate to $14.61/share risk.",
-        "Structural Risk: Stop loss is positioned 5.7% below preferred entry price.",
+        "Volatility Sizing: 14-day ATR is 1.8%; position sizing must calibrate to $3.88/share risk.",
+        "Structural Risk: Stop loss is positioned 4.1% below preferred entry price.",
         "Macro Regime Context: Operating in WEAK_BULL regime with regime multiplier applied.",
         "Data Gap Note: Non-reported concepts: Revenues, NetIncomeLoss, OperatingIncome, OperatingCashFlow, StockholdersEquity, TotalAssets, TotalDebt, DilutedSharesOutstanding, DividendsPaid. Weights renormalized."
       ],
       "rationale": {
         "technical": [
-          "Setup Type: TREND CONTINUATION verified with 14-day RSI at 47.3.",
-          "Volume participation: 20-day RVOL at 0.85x average daily volume."
+          "Setup Type: TREND CONTINUATION verified with 14-day RSI at 69.4.",
+          "Volume participation: 20-day RVOL at 1.58x average daily volume."
+        ],
+        "fundamental": [
+          "Fundamental Quality Score: 50/100 with Valuation Score at 50/100.",
+          "Point-in-Time status: LOW_DATA."
+        ],
+        "news_catalysts": [
+          "Recent verified disclosures: 0 continuous filing events recorded."
+        ],
+        "macro": [
+          "Operating within WEAK_BULL regime context."
+        ],
+        "sector": [
+          "Sector alignment within Energy."
+        ],
+        "regime": [
+          "Positive forward expectancy across empirical walk-forward historical analogues in WEAK_BULL regime."
+        ]
+      },
+      "data_lineage": {
+        "price_source": "PRIMARY_EXCHANGE_CANONICAL_EOD",
+        "fundamentals_source": "SEC_EDGAR_XBRL",
+        "news_source": "OFFICIAL_REGULATORY_FILINGS",
+        "point_in_time_verified": true
+      }
+    },
+    {
+      "symbol": "TRI",
+      "exchange": "TSX",
+      "name": "Thomson Reuters Corporation",
+      "currency": "CAD",
+      "composite_score": 52,
+      "confidence_tier": "B",
+      "direction": "LONG",
+      "stance": "POTENTIAL LONG SETUP",
+      "setup_type": "TREND_CONTINUATION",
+      "preferred_entry": 159.48,
+      "alt_entry": 153.54,
+      "entry_zone": [
+        157.36,
+        160.54
+      ],
+      "structural_stop": 147.83,
+      "stop_distance_pct": 7.3,
+      "targets": [
+        {
+          "target": 159.78,
+          "basis": "Trim candidate at nearest major resistance level ($160.58)",
+          "rr": 0.03
+        },
+        {
+          "target": 188.6,
+          "basis": "Extension at 2.5x per-share risk (+18.3%)",
+          "rr": 2.5
+        },
+        {
+          "target": 206.08,
+          "basis": "Extension at 4.0x per-share risk (+29.2%)"
+        }
+      ],
+      "risk_reward_ratio": 0.03,
+      "planned_rr_t1": 0.03,
+      "planned_rr_t2": 2.5,
+      "realized_rr_t1": null,
+      "holding_period_desc": "POSITION \u2014 empirical winner distribution: 20\u201365 sessions (median 38)",
+      "invalidation_predicates": [
+        {
+          "predicate": "DAILY_CLOSE_BELOW_LEVEL",
+          "level": 147.83,
+          "description": "Daily closing price finishes below structural stop loss of $147.83"
+        },
+        {
+          "predicate": "BREAKOUT_FAILURE_CONSECUTIVE_CLOSES",
+          "level": 159.48,
+          "cycles": 2,
+          "description": "Two consecutive closes back below $159.48 on declining volume"
+        },
+        {
+          "predicate": "RELATIVE_STRENGTH_COLLAPSE",
+          "threshold_percentile": 40,
+          "description": "Relative strength rank vs sector benchmark drops below the 40th percentile"
+        },
+        {
+          "predicate": "MATERIAL_ADVERSE_NEWS_EVENT",
+          "min_materiality": 4,
+          "description": "Unresolved Materiality 4+ regulatory, accounting, or going-concern disclosure"
+        },
+        {
+          "predicate": "REGIME_SHIFT_CRISIS",
+          "gated_regimes": [
+            "HIGH_VOLATILITY",
+            "BEARISH",
+            "CRISIS"
+          ],
+          "description": "Macro regime deterioration to High Volatility, Bearish, or Crisis state"
+        }
+      ],
+      "risk_notes": [
+        "Volatility Sizing: 14-day ATR is 3.3%; position sizing must calibrate to $11.65/share risk.",
+        "Structural Risk: Stop loss is positioned 7.3% below preferred entry price.",
+        "Macro Regime Context: Operating in WEAK_BULL regime with regime multiplier applied.",
+        "Data Gap Note: Non-reported concepts: Revenues, NetIncomeLoss, OperatingIncome, OperatingCashFlow, StockholdersEquity, TotalAssets, TotalDebt, DilutedSharesOutstanding, DividendsPaid. Weights renormalized."
+      ],
+      "rationale": {
+        "technical": [
+          "Setup Type: TREND CONTINUATION verified with 14-day RSI at 56.1.",
+          "Volume participation: 20-day RVOL at 0.56x average daily volume."
+        ],
+        "fundamental": [
+          "Fundamental Quality Score: 50/100 with Valuation Score at 50/100.",
+          "Point-in-Time status: LOW_DATA."
+        ],
+        "news_catalysts": [
+          "Recent verified disclosures: 0 continuous filing events recorded."
+        ],
+        "macro": [
+          "Operating within WEAK_BULL regime context."
+        ],
+        "sector": [
+          "Sector alignment within Industrials."
+        ],
+        "regime": [
+          "Positive forward expectancy across empirical walk-forward historical analogues in WEAK_BULL regime."
+        ]
+      },
+      "data_lineage": {
+        "price_source": "PRIMARY_EXCHANGE_CANONICAL_EOD",
+        "fundamentals_source": "SEC_EDGAR_XBRL",
+        "news_source": "OFFICIAL_REGULATORY_FILINGS",
+        "point_in_time_verified": true
+      }
+    },
+    {
+      "symbol": "WCN",
+      "exchange": "TSX",
+      "name": "Waste Connections Inc.",
+      "currency": "CAD",
+      "composite_score": 51,
+      "confidence_tier": "B",
+      "direction": "LONG",
+      "stance": "POTENTIAL LONG SETUP",
+      "setup_type": "TREND_CONTINUATION",
+      "preferred_entry": 257.69,
+      "alt_entry": 253.82,
+      "entry_zone": [
+        255.71,
+        258.68
+      ],
+      "structural_stop": 246.79,
+      "stop_distance_pct": 4.2,
+      "targets": [
+        {
+          "target": 261.8,
+          "basis": "Trim candidate at nearest major resistance level ($263.12)",
+          "rr": 0.38
+        },
+        {
+          "target": 284.94,
+          "basis": "Extension at 2.5x per-share risk (+10.6%)",
+          "rr": 2.5
+        },
+        {
+          "target": 301.29,
+          "basis": "Extension at 4.0x per-share risk (+16.9%)"
+        }
+      ],
+      "risk_reward_ratio": 0.38,
+      "planned_rr_t1": 0.38,
+      "planned_rr_t2": 2.5,
+      "realized_rr_t1": null,
+      "holding_period_desc": "POSITION \u2014 empirical winner distribution: 20\u201365 sessions (median 38)",
+      "invalidation_predicates": [
+        {
+          "predicate": "DAILY_CLOSE_BELOW_LEVEL",
+          "level": 246.79,
+          "description": "Daily closing price finishes below structural stop loss of $246.79"
+        },
+        {
+          "predicate": "BREAKOUT_FAILURE_CONSECUTIVE_CLOSES",
+          "level": 257.69,
+          "cycles": 2,
+          "description": "Two consecutive closes back below $257.69 on declining volume"
+        },
+        {
+          "predicate": "RELATIVE_STRENGTH_COLLAPSE",
+          "threshold_percentile": 40,
+          "description": "Relative strength rank vs sector benchmark drops below the 40th percentile"
+        },
+        {
+          "predicate": "MATERIAL_ADVERSE_NEWS_EVENT",
+          "min_materiality": 4,
+          "description": "Unresolved Materiality 4+ regulatory, accounting, or going-concern disclosure"
+        },
+        {
+          "predicate": "REGIME_SHIFT_CRISIS",
+          "gated_regimes": [
+            "HIGH_VOLATILITY",
+            "BEARISH",
+            "CRISIS"
+          ],
+          "description": "Macro regime deterioration to High Volatility, Bearish, or Crisis state"
+        }
+      ],
+      "risk_notes": [
+        "Volatility Sizing: 14-day ATR is 1.9%; position sizing must calibrate to $10.90/share risk.",
+        "Structural Risk: Stop loss is positioned 4.2% below preferred entry price.",
+        "Macro Regime Context: Operating in WEAK_BULL regime with regime multiplier applied.",
+        "Data Gap Note: Non-reported concepts: Revenues, NetIncomeLoss, OperatingIncome, OperatingCashFlow, StockholdersEquity, TotalAssets, TotalDebt, DilutedSharesOutstanding, DividendsPaid. Weights renormalized."
+      ],
+      "rationale": {
+        "technical": [
+          "Setup Type: TREND CONTINUATION verified with 14-day RSI at 48.3.",
+          "Volume participation: 20-day RVOL at 0.40x average daily volume."
         ],
         "fundamental": [
           "Fundamental Quality Score: 50/100 with Valuation Score at 50/100.",

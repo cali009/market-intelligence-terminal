@@ -244,6 +244,24 @@ The six regimes above come from the macro/volatility/credit state machine. `tren
 
 Both describe "a dip inside an uptrend", but on different objects and against different reference averages. They are separate fields with separate producers.
 
+### 4.5 Secular (long-horizon geometric) trend — the per-security growth path
+
+`trend_type` (§4.4) is the **market's** trend state. It is computed on the benchmark and fanned out, so by construction it cannot distinguish a healthy name from a broken one inside a healthy market. The **secular trend** is the per-security companion: it asks whether *this* name has broken away from *its own* long-run compound growth path.
+
+The measure is a trailing log-linear regression of `log(price)` on session index over 500 sessions. On a logarithmic axis a straight line is a constant compound growth rate, so the fitted line *is* the security's own growth path, and the deviation from it says how far the security has broken away:
+
+```
+secular_line(t)        = exp( ybar + slope · xbar )
+deviation_pct(t)       = (close(t) / secular_line(t) − 1) × 100
+compound_growth_pct(t) = (exp(slope · 252) − 1) × 100
+```
+
+The break flag is set at **−10%** deviation — a **measured** threshold, not an assumed one. Over 167,822 sessions across 161 securities (2022-10-12 → 2026-12-09, date-clustered bootstrap), being at or below that threshold raises the probability of a 20-day forward crash by **+8.75pp** [+6.94, +10.57], and the effect holds *inside* the market trend label: `Bull` +18.60pp, `Overextended` +22.55pp, `Pullback` +12.08pp, `Bear` +5.89pp, all significant.
+
+**It is a risk measure, not a direction call.** It does not move the Layer 3 verdict, the composite score, the trade plan or position sizing; it is published alongside them as context. Two elements of the source method were measured and **rejected**: the 50/200 death cross as a risk signal (−0.11pp, CI [−1.07, +0.87] — it measures nothing), and the secular measure computed on the benchmark and fanned out (on the benchmark's own forward risk the relationship does not hold). Full method, controls, stability splits, and the rejected alternatives: [`secular_trend_validation.md`](secular_trend_validation.md). Implementation: `src/engine/secular_trend.py`; universe screen: `/api/secular_trend.json`.
+
+**What is NOT published:** a per-security drawdown-depth or recovery-duration forecast. The platform's own drawdown-episode history (6,220 episodes; ≥40% deep: median −51.6%, median recovery 397 sessions) is published as a distribution, because a five-year panel cannot support a per-name projection.
+
 ---
 
 ## 5. AI NEWS & EVENT ENGINE

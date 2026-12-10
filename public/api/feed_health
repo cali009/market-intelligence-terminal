@@ -6,20 +6,20 @@
       "market": "US",
       "primary_source": "Yahoo Finance via the unofficial chart API (query1.finance.yahoo.com), end-of-day",
       "status": "HEALTHY",
-      "freshness_hours": 93.7,
-      "staleness_badge": "UNVERIFIED_GAP",
-      "staleness_reason": "1 weekday(s) have passed since the newest bar and lie beyond the end of the ingested history (2026-12-07). None of them is a holiday under the exchange's published holiday rule, so either the exchange closed ad hoc -- which no rule can predict -- or a close was missed. Which cannot be established from the data held, so this is reported as unverified rather than excused as a closed market.",
-      "market_closed": false,
-      "market_state": "AFTER_HOURS",
+      "freshness_hours": 30.1,
+      "staleness_badge": "CLOSED_MARKET",
+      "staleness_reason": "No completed session since the 2026-12-09 close as of 2026-12-10 01:07 EST. Data is current; the next close has not happened yet.",
+      "market_closed": true,
+      "market_state": "PRE_MARKET",
       "market_state_detail": {
-        "local_time": "2026-12-07 16:42 EST",
+        "local_time": "2026-12-10 01:07 EST",
         "session_local": "NYSE/Nasdaq regular session 09:30-16:00 ET",
         "holiday_modelled": true,
         "sessions_completed_since_last_bar": 0,
-        "weekdays_unverified": 1
+        "weekdays_unverified": 0
       },
-      "last_synced_at": "2026-12-04 (exchange close, end-of-day)",
-      "records_count": 128492,
+      "last_synced_at": "2026-12-09 (exchange close, end-of-day)",
+      "records_count": 128801,
       "coverage_pct": 98.9,
       "survivorship_biased": true,
       "notes": "103 US symbols, all currently listed large caps. The universe is survivorship-biased: delisted and acquired constituents are not present, so results computed over it are optimistically biased."
@@ -30,20 +30,20 @@
       "market": "CA",
       "primary_source": "Yahoo Finance via the unofficial chart API (query1.finance.yahoo.com), end-of-day",
       "status": "HEALTHY",
-      "freshness_hours": 93.7,
-      "staleness_badge": "UNVERIFIED_GAP",
-      "staleness_reason": "1 weekday(s) have passed since the newest bar and lie beyond the end of the ingested history (2026-12-07). None of them is a holiday under the exchange's published holiday rule, so either the exchange closed ad hoc -- which no rule can predict -- or a close was missed. Which cannot be established from the data held, so this is reported as unverified rather than excused as a closed market.",
-      "market_closed": false,
-      "market_state": "AFTER_HOURS",
+      "freshness_hours": 30.1,
+      "staleness_badge": "CLOSED_MARKET",
+      "staleness_reason": "No completed session since the 2026-12-09 close as of 2026-12-10 01:07 EST. Data is current; the next close has not happened yet.",
+      "market_closed": true,
+      "market_state": "PRE_MARKET",
       "market_state_detail": {
-        "local_time": "2026-12-07 16:42 EST",
+        "local_time": "2026-12-10 01:07 EST",
         "session_local": "TSX regular session 09:30-16:00 ET",
         "holiday_modelled": true,
         "sessions_completed_since_last_bar": 0,
-        "weekdays_unverified": 1
+        "weekdays_unverified": 0
       },
-      "last_synced_at": "2026-12-04 (exchange close, end-of-day)",
-      "records_count": 75402,
+      "last_synced_at": "2026-12-09 (exchange close, end-of-day)",
+      "records_count": 75578,
       "coverage_pct": 99.7,
       "survivorship_biased": true,
       "notes": "60 TSX symbols, CAD denominated, all currently listed. Also survivorship-biased for the same reason as the US universe. No TMX Datalinx subscription; this platform is not a certified reseller of TMX data."
@@ -54,9 +54,9 @@
       "market": "US",
       "primary_source": "SEC EDGAR (data.sec.gov submissions and companyfacts APIs), public XBRL",
       "status": "HEALTHY",
-      "freshness_hours": 1579.4,
+      "freshness_hours": 1635.8,
       "staleness_badge": "STALE",
-      "last_synced_at": "2026-12-07 21:42:00 EST",
+      "last_synced_at": "2026-12-10 06:07:18 EST",
       "records_count": 67,
       "coverage_pct": null,
       "notes": "Strict 10 req/s rate-limited ingestion with declared User-Agent."
@@ -67,9 +67,9 @@
       "market": "MACRO",
       "primary_source": "Bank of Canada Valet REST API (public, free)",
       "status": "HEALTHY",
-      "freshness_hours": 21.7,
-      "staleness_badge": "FRESH",
-      "last_synced_at": "2026-12-07 16:35:00 EST",
+      "freshness_hours": 30.1,
+      "staleness_badge": "AGING",
+      "last_synced_at": "2026-12-09 16:35:00 EST",
       "records_count": 120,
       "coverage_pct": null,
       "notes": "Overnight policy rate, GoC benchmark bond yields, and CAD/USD exchange rate."
@@ -116,5 +116,5 @@
       "resolution_notes": "Automated validation gate passed."
     }
   ],
-  "generated_at": "2026-12-07 21:42:00 EST"
+  "generated_at": "2026-12-10 06:07:18 EST"
 }
